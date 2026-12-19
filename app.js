@@ -45,32 +45,63 @@ const PRODUCTS = [
 ].map(p=>({...p,img:`img/tee${String(p.id).padStart(2,"0")}.jpg`,sizes:SIZES,desc:p.desc||DESC[p.cat]}));
 
 /* ====== ESTADO ====== */
+const prod=id=>PRODUCTS.find(p=>p.id===id);
 const $=s=>document.querySelector(s);
 const money=n=>"$"+n.toLocaleString("es-CO");
 let cart=[];try{cart=JSON.parse(localStorage.getItem("xo_cart2")||"[]")}catch(e){}
 let filter="Todo",current=null,size=null;
 const save=()=>{try{localStorage.setItem("xo_cart2",JSON.stringify(cart))}catch(e){}};
 $("#year").textContent=new Date().getFullYear();
-$("#waLink").href="https://wa.me/"+CONFIG.whatsapp;
+$("#waLink").href=$("#waLink2").href="https://wa.me/"+CONFIG.whatsapp;
 
 /* ====== CATÁLOGO ====== */
+let query="",sortBy="feat";
+const card=p=>`
+  <article class="card" data-id="${p.id}" tabindex="0">
+    <div class="art"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="flag">${p.badge==="NUEVO"?"Lo último":p.badge==="TOP"?"Más vendido":p.badge==="LIMITADO"?"Edición limitada":p.badge}</span>`:""}</div>
+    <div class="info">${p.badge==="NUEVO"?'<div class="tag">Lo último</div>':p.badge==="TOP"?'<div class="tag">Más vendido</div>':'<div class="tag">&nbsp;</div>'}<h3>${p.name}</h3><div class="sub2">${p.cat} · ${p.color}</div><div class="price">${money(p.price)}</div></div>
+  </article>`;
 function renderFilters(){
   const cats=["Todo",...new Set(PRODUCTS.map(p=>p.cat))];
   $("#filters").innerHTML=cats.map(c=>`<button class="chip ${c===filter?"on":""}" data-c="${c}">${c}</button>`).join("");
 }
 function renderGrid(){
-  $("#grid").innerHTML=PRODUCTS.filter(p=>filter==="Todo"||p.cat===filter).map(p=>`
-  <article class="card" data-id="${p.id}" tabindex="0">
-    <div class="art">${p.badge?`<span class="badge">${p.badge}</span>`:""}<img src="${p.img}" alt="${p.name}" loading="lazy"><div class="add">+ AGREGAR A LA BOLSA</div></div>
-    <div class="meta"><div><h3>${p.name}</h3><small>${p.color}</small></div><div class="price">${money(p.price)}</div></div>
-  </article>`).join("");
+  let list=PRODUCTS.filter(p=>(filter==="Todo"||p.cat===filter)&&(!query||(p.name+" "+p.color+" "+p.cat+" "+p.desc).toLowerCase().includes(query)));
+  if(sortBy==="az")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
+  if(sortBy==="za")list=[...list].sort((a,b)=>b.name.localeCompare(a.name));
+  $("#grid").innerHTML=list.map(card).join("");
+  $("#count").textContent=`(${list.length})`;$("#none").hidden=list.length>0;
 }
-function setFilter(c){filter=c;renderFilters();renderGrid()}
+function setFilter(c,scroll){filter=c;renderFilters();renderGrid();if(scroll)$("#tienda").scrollIntoView({behavior:"smooth"})}
 renderFilters();renderGrid();
 $("#filters").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c)setFilter(c.dataset.c)});
-document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.go)));
-$("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)});
-$("#grid").addEventListener("keydown",e=>{if(e.key==="Enter"){const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)}});
+$("#q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderGrid();if(query)$("#tienda").scrollIntoView({behavior:"smooth"})});
+$("#sort").addEventListener("change",e=>{sortBy=e.target.value;renderGrid()});
+for(const id of ["#grid","#newRow"]){
+  $(id).addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)});
+  $(id).addEventListener("keydown",e=>{if(e.key==="Enter"){const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)}});
+}
+/* Lo último */
+$("#newRow").innerHTML=[...PRODUCTS].sort((a,b)=>(b.badge?1:0)-(a.badge?1:0)||b.id-a.id).slice(0,10).map(card).join("");
+/* Compra por estilo */
+const TILES=[["Logo pecho",2],["Wordmark",5],["Vertical",10],["Espalda",12],["Estampados",16]];
+$("#tiles").innerHTML=TILES.map(([c,id])=>`<a class="tile" href="#tienda" data-go="${c}"><img src="${prod(id).img}" alt="${c}" loading="lazy"><span>${c}</span></a>`).join("");
+$("#tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t){e.preventDefault();setFilter(t.dataset.go,true)}});
+/* Compra el look */
+const LOOKS=[["img/model-a.jpg","Blanca · Vertical","Vertical"],["img/look01.jpg","Negra · Vertical","Vertical"],["img/look02.jpg","Azul marino · Logo","Logo pecho"],["img/look03.jpg","Verde militar · Wordmark","Wordmark"],["img/look04.jpg","Vino · E. grande","Estampados"],["img/look05.jpg","Lila · Tagline","Estampados"],["img/look06.jpg","Crema · Vertical","Vertical"],["img/look07.jpg","Negra · Cargo blanco","Vertical"]];
+$("#lookRow").innerHTML=LOOKS.map(([src,l,c])=>`<div class="look-card" data-go="${c}"><img src="${src}" alt="Look ${l}" loading="lazy"><div class="lbl"><span>${l}</span><i>→</i></div></div>`).join("");
+$("#lookRow").addEventListener("click",e=>{const t=e.target.closest(".look-card");if(t)setFilter(t.dataset.go,true)});
+/* Carruseles */
+const scrollBy=(el,d)=>el.scrollBy({left:d*el.clientWidth*.8,behavior:"smooth"});
+$("#pv").onclick=()=>scrollBy($("#newRow"),-1);$("#nx").onclick=()=>scrollBy($("#newRow"),1);
+$("#lpv").onclick=()=>scrollBy($("#lookRow"),-1);$("#lnx").onclick=()=>scrollBy($("#lookRow"),1);
+/* Hero: cambia de look cada 5 s */
+const slides=[...document.querySelectorAll(".slide")];let si=0,st;
+$("#dots").innerHTML=slides.map((_,i)=>`<button data-i="${i}" aria-label="Foto ${i+1}"></button>`).join("");
+function showSlide(i){si=i;slides.forEach((s,k)=>s.classList.toggle("on",k===i));[...$("#dots").children].forEach((d,k)=>d.classList.toggle("on",k===i))}
+function loop(){clearInterval(st);st=setInterval(()=>showSlide((si+1)%slides.length),5000)}
+$("#dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b){showSlide(+b.dataset.i);loop()}});
+showSlide(0);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)loop();
 
 /* ====== PRODUCTO ====== */
 function openProduct(id){
@@ -95,7 +126,6 @@ $("#addBtn").onclick=()=>{
 };
 
 /* ====== BOLSA ====== */
-const prod=id=>PRODUCTS.find(p=>p.id===id);
 function totals(){
   const sub=cart.reduce((s,i)=>s+prod(i.id).price*i.qty,0);
   const ship=sub===0||sub>=CONFIG.freeShippingFrom?0:CONFIG.shippingCost;
