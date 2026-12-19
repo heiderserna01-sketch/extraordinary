@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXTRAORDINARY — More than a brand</title>
+<meta name="description" content="EXTRAORDINARY. Camisetas oversize de algodón premium. Envíos a toda Colombia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">ENVÍOS A TODA COLOMBIA · NUEVA COLECCIÓN DISPONIBLE</div>
+
+<header class="nav">
+  <a href="#" class="logo"><b>EXTRA</b><span>ORDINARY</span><small>MORE THAN A BRAND</small></a>
+  <nav>
+    <a href="#tienda">Novedades</a>
+    <a href="#tienda" data-go="Logo pecho">Colección</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#nosotros">Nosotros</a>
+  </nav>
+  <div class="nav-r">
+    <button class="cart-btn" id="openCart" aria-label="Abrir bolsa">BOLSA <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-img" src="img/model-a.jpg" alt="Modelo con camiseta Extraordinary y cargo negro">
+  <div class="hero-shade"></div>
+  <div class="hero-text">
+    <p class="kicker">COLECCIÓN 2026 / 01</p>
+    <h1>NO SIGAS<br><em>EL MOLDE.</em></h1>
+    <p class="lead">Viste diferente. Exprésate sin límites. Una nueva forma de llevar tu propia historia.</p>
+    <a href="#tienda" class="btn-w">DESCUBRIR COLECCIÓN <i>↗</i></a>
+  </div>
+  <div class="vert">EXTRAORDINARY — DESDE 2026</div>
+</section>
+
+<div class="features">
+  <div>Algodón premium</div><div>Tela suave y fresca</div><div>Diseño moderno</div><div>Alta durabilidad</div>
+</div>
+
+<section id="tienda" class="shop">
+  <div class="section-head">
+    <div><p class="kicker dark">CAMISETAS OVERSIZE</p><h2>LA COLECCIÓN</h2></div>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="lookbook" class="look">
+  <div class="look-grid">
+    <figure><img src="img/model-b.jpg" alt="Look urbano con camiseta negra vertical" loading="lazy"><figcaption>LOOK 01 — Negro vertical + cargo blanco</figcaption></figure>
+    <div class="look-text">
+      <p class="kicker dark">LOOKBOOK</p>
+      <h2>HECHA PARA<br>LA CALLE.</h2>
+      <p>Cortes boxy, hombro caído y un logo que se nota sin gritar. Combínala con cargo, jean o lo que te represente.</p>
+      <a href="#tienda" class="btn-b" data-go="Vertical">VER LA CAMISETA VERTICAL ↗</a>
+    </div>
+    <figure><img src="img/model-a.jpg" alt="Look urbano con camiseta blanca vertical" loading="lazy"><figcaption>LOOK 02 — Blanca vertical + cargo negro</figcaption></figure>
+  </div>
+</section>
+
+<section id="nosotros" class="about">
+  <h2>MORE THAN<br><em>A BRAND.</em></h2>
+  <div>
+    <p>EXTRAORDINARY nace para quienes no quieren verse como todos. Camisetas oversize en algodón premium, costuras reforzadas y etiqueta tejida en cada prenda.</p>
+    <ul>
+      <li><b>01</b> Algodón premium</li>
+      <li><b>02</b> Series limitadas</li>
+      <li><b>03</b> Cambios en 15 días</li>
+      <li><b>04</b> Envíos a toda Colombia</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo"><b>EXTRA</b>ORDINARY</div>
+  <div class="foot-cols">
+    <div><h4>Tienda</h4><a href="#tienda">Colección</a><a href="#lookbook">Lookbook</a></div>
+    <div><h4>Ayuda</h4><a href="#nosotros">Envíos</a><a href="#nosotros">Cambios</a></div>
+    <div><h4>Contacto</h4><a href="#" id="waLink">WhatsApp</a><a href="#">Instagram</a></div>
+  </div>
+  <p class="copy">© <span id="year"></span> EXTRAORDINARY — Colombia</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <button class="close" id="closeModal" aria-label="Cerrar">✕</button>
+    <div class="m-art"><img id="mImg" alt=""></div>
+    <div class="m-info">
+      <p class="kicker dark" id="mCat"></p>
+      <h3 id="mName"></h3>
+      <p class="price" id="mPrice"></p>
+      <p id="mDesc" class="desc"></p>
+      <h5>TALLA</h5><div class="sizes" id="mSizes"></div>
+      <p id="mErr" class="err"></p>
+      <button class="btn-b full" id="addBtn">AGREGAR A LA BOLSA</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="d-head"><h3>TU BOLSA</h3><button class="close" id="closeCart" aria-label="Cerrar">✕</button></div>
+  <div class="d-body" id="cartItems"></div>
+  <div class="d-foot">
+    <div class="ship" id="shipBar"></div>
+    <div class="row"><span>Subtotal</span><b id="subtotal"></b></div>
+    <div class="row"><span>Envío</span><b id="shipping"></b></div>
+    <div class="row total"><span>Total</span><b id="total"></b></div>
+    <div id="checkout" hidden>
+      <input id="cName" placeholder="Nombre completo">
+      <input id="cPhone" placeholder="Teléfono">
+      <input id="cCity" placeholder="Ciudad">
+      <input id="cAddr" placeholder="Dirección de entrega">
+      <p id="cErr" class="err"></p>
+    </div>
+    <button class="btn-b full" id="goBtn">FINALIZAR PEDIDO</button>
+    <p class="small">El pedido se envía por WhatsApp y pagas al recibir.</p>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

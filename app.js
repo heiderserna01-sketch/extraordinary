@@ -1,0 +1,126 @@
+/* ====== CONFIGURA TU TIENDA ====== */
+const CONFIG = {
+  whatsapp: "573000000000",   // tu número con código de país (57 = Colombia), sin + ni espacios
+  freeShippingFrom: 200000,
+  shippingCost: 12000
+};
+
+/* ====== PRODUCTOS (una camiseta por foto de img/) ====== */
+const SIZES = ["S","M","L","XL"];
+const DESC = {
+  "Logo pecho":"Camiseta oversize 100% algodón premium con logo bordado en el pecho, etiqueta tejida en la manga y en el ruedo.",
+  "Wordmark":"Camiseta oversize con el logo y la palabra EXTRAORDINARY al frente. Tela suave, fresca y de alta durabilidad.",
+  "Vertical":"Camiseta oversize con el logo vertical sobre el pecho. Hombro caído y corte boxy.",
+  "Espalda":"Camiseta oversize con gran logo E. en la espalda. Una prenda que se nota desde cualquier lado."
+};
+const PRODUCTS = [
+  {id:1, name:"Navy Classic",    color:"Azul marino", cat:"Logo pecho", price:79900},
+  {id:2, name:"Olive Classic",   color:"Verde militar",cat:"Logo pecho", price:79900, badge:"NUEVO"},
+  {id:3, name:"Sand Classic",    color:"Beige",       cat:"Logo pecho", price:79900},
+  {id:4, name:"Burgundy Classic",color:"Vino",        cat:"Logo pecho", price:79900},
+  {id:5, name:"Carbon Wordmark", color:"Carbón lavado",cat:"Wordmark",  price:89900, badge:"TOP"},
+  {id:6, name:"Steel Wordmark",  color:"Azul acero",  cat:"Wordmark",   price:89900},
+  {id:7, name:"Forest Wordmark", color:"Verde bosque",cat:"Wordmark",   price:89900},
+  {id:8, name:"Lilac Wordmark",  color:"Lila",        cat:"Wordmark",   price:89900, badge:"NUEVO"},
+  {id:9, name:"Cream Vertical",  color:"Crema",       cat:"Vertical",   price:94900},
+  {id:10,name:"Black Vertical",  color:"Negro",       cat:"Vertical",   price:94900, badge:"TOP"},
+  {id:11,name:"Sand Back Print", color:"Beige",       cat:"Espalda",    price:99900},
+  {id:12,name:"Olive Back Print",color:"Verde militar",cat:"Espalda",   price:99900, badge:"LIMITADO"}
+].map(p=>({...p,img:`img/tee${String(p.id).padStart(2,"0")}.jpg`,sizes:SIZES,desc:DESC[p.cat]}));
+
+/* ====== ESTADO ====== */
+const $=s=>document.querySelector(s);
+const money=n=>"$"+n.toLocaleString("es-CO");
+let cart=[];try{cart=JSON.parse(localStorage.getItem("xo_cart2")||"[]")}catch(e){}
+let filter="Todo",current=null,size=null;
+const save=()=>{try{localStorage.setItem("xo_cart2",JSON.stringify(cart))}catch(e){}};
+$("#year").textContent=new Date().getFullYear();
+$("#waLink").href="https://wa.me/"+CONFIG.whatsapp;
+
+/* ====== CATÁLOGO ====== */
+function renderFilters(){
+  const cats=["Todo",...new Set(PRODUCTS.map(p=>p.cat))];
+  $("#filters").innerHTML=cats.map(c=>`<button class="chip ${c===filter?"on":""}" data-c="${c}">${c}</button>`).join("");
+}
+function renderGrid(){
+  $("#grid").innerHTML=PRODUCTS.filter(p=>filter==="Todo"||p.cat===filter).map(p=>`
+  <article class="card" data-id="${p.id}" tabindex="0">
+    <div class="art">${p.badge?`<span class="badge">${p.badge}</span>`:""}<img src="${p.img}" alt="${p.name}" loading="lazy"><div class="add">+ AGREGAR A LA BOLSA</div></div>
+    <div class="meta"><div><h3>${p.name}</h3><small>${p.color}</small></div><div class="price">${money(p.price)}</div></div>
+  </article>`).join("");
+}
+function setFilter(c){filter=c;renderFilters();renderGrid()}
+renderFilters();renderGrid();
+$("#filters").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c)setFilter(c.dataset.c)});
+document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.go)));
+$("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)});
+$("#grid").addEventListener("keydown",e=>{if(e.key==="Enter"){const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)}});
+
+/* ====== PRODUCTO ====== */
+function openProduct(id){
+  current=PRODUCTS.find(p=>p.id===id);size=null;
+  $("#mImg").src=current.img;$("#mImg").alt=current.name;
+  $("#mCat").textContent=(current.cat+" · "+current.color).toUpperCase();
+  $("#mName").textContent=current.name;
+  $("#mPrice").textContent=money(current.price);
+  $("#mDesc").textContent=current.desc;$("#mErr").textContent="";
+  paintSizes();$("#modal").hidden=false;document.body.style.overflow="hidden";
+}
+function paintSizes(){$("#mSizes").innerHTML=current.sizes.map(s=>`<button class="sz ${s===size?"on":""}" data-s="${s}">${s}</button>`).join("")}
+$("#mSizes").addEventListener("click",e=>{const b=e.target.closest(".sz");if(b){size=b.dataset.s;$("#mErr").textContent="";paintSizes()}});
+function closeModal(){$("#modal").hidden=true;document.body.style.overflow=""}
+$("#closeModal").onclick=closeModal;
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+$("#addBtn").onclick=()=>{
+  if(!size){$("#mErr").textContent="Elige una talla para continuar.";return}
+  const key=`${current.id}|${size}`,ex=cart.find(i=>i.key===key);
+  ex?ex.qty++:cart.push({key,id:current.id,size,qty:1});
+  save();renderCart();closeModal();toast("Agregado a la bolsa ✓");openCart();
+};
+
+/* ====== BOLSA ====== */
+const prod=id=>PRODUCTS.find(p=>p.id===id);
+function totals(){
+  const sub=cart.reduce((s,i)=>s+prod(i.id).price*i.qty,0);
+  const ship=sub===0||sub>=CONFIG.freeShippingFrom?0:CONFIG.shippingCost;
+  return{sub,ship,total:sub+ship};
+}
+function renderCart(){
+  cart=cart.filter(i=>prod(i.id));
+  $("#cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);
+  $("#cartItems").innerHTML=cart.length?cart.map(i=>{const p=prod(i.id);return`
+   <div class="item"><img src="${p.img}" alt="">
+   <div><h4>${p.name}</h4><small>${p.color} · Talla ${i.size}</small><br>
+   <span class="qty"><button data-a="dec" data-k="${i.key}">−</button>${i.qty}<button data-a="inc" data-k="${i.key}">+</button></span></div>
+   <div style="text-align:right"><b class="price">${money(p.price*i.qty)}</b><br><button class="rm" data-a="rm" data-k="${i.key}">Quitar</button></div></div>`}).join(""):`<div class="empty">Tu bolsa está vacía.<br>Elige algo extraordinario.</div>`;
+  $("#goBtn").disabled=!cart.length;$("#goBtn").style.opacity=cart.length?1:.4;
+  const t=totals(),left=CONFIG.freeShippingFrom-t.sub;
+  $("#subtotal").textContent=money(t.sub);$("#shipping").textContent=t.ship?money(t.ship):"Gratis";$("#total").textContent=money(t.total);
+  $("#shipBar").innerHTML=t.sub===0?"":(left>0?`Te faltan ${money(left)} para envío gratis`:"¡Tienes envío gratis!")+`<i><u style="width:${Math.min(100,t.sub/CONFIG.freeShippingFrom*100)}%"></u></i>`;
+}
+$("#cartItems").addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const i=cart.find(x=>x.key===b.dataset.k);if(!i)return;
+  if(b.dataset.a==="inc")i.qty++;if(b.dataset.a==="dec")i.qty--;
+  if(b.dataset.a==="rm"||i.qty<=0)cart=cart.filter(x=>x!==i);
+  save();renderCart();
+});
+function openCart(){$("#drawer").classList.add("open");$("#overlay").hidden=false;$("#drawer").setAttribute("aria-hidden","false")}
+function closeCart(){$("#drawer").classList.remove("open");$("#overlay").hidden=true;$("#drawer").setAttribute("aria-hidden","true");$("#checkout").hidden=true;$("#goBtn").textContent="FINALIZAR PEDIDO"}
+$("#openCart").onclick=openCart;$("#closeCart").onclick=closeCart;$("#overlay").onclick=closeCart;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeCart()}});
+
+$("#goBtn").onclick=()=>{
+  const co=$("#checkout");
+  if(co.hidden){co.hidden=false;$("#goBtn").textContent="ENVIAR PEDIDO POR WHATSAPP";return}
+  const v=id=>$(id).value.trim(),name=v("#cName"),phone=v("#cPhone"),city=v("#cCity"),addr=v("#cAddr");
+  if(!name||!phone||!city||!addr){$("#cErr").textContent="Completa todos los datos de envío.";return}
+  $("#cErr").textContent="";
+  const t=totals();
+  const lines=cart.map(i=>{const p=prod(i.id);return`• ${i.qty}x ${p.name} (${p.color}, talla ${i.size}) — ${money(p.price*i.qty)}`});
+  const msg=`Hola EXTRAORDINARY! Quiero hacer este pedido:\n\n${lines.join("\n")}\n\nSubtotal: ${money(t.sub)}\nEnvío: ${t.ship?money(t.ship):"Gratis"}\nTOTAL: ${money(t.total)}\n\nNombre: ${name}\nTeléfono: ${phone}\nCiudad: ${city}\nDirección: ${addr}`;
+  window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg),"_blank");
+  cart=[];save();renderCart();closeCart();toast("¡Pedido enviado! Te confirmamos por WhatsApp");
+};
+renderCart();
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
