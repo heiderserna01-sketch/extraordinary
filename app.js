@@ -88,7 +88,7 @@ const TILES=[["Logo pecho",2],["Wordmark",5],["Vertical",10],["Espalda",12],["Es
 $("#tiles").innerHTML=TILES.map(([c,id])=>`<a class="tile" href="#tienda" data-go="${c}"><img src="${prod(id).img}" alt="${c}" loading="lazy"><span>${c}</span></a>`).join("");
 $("#tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t){e.preventDefault();setFilter(t.dataset.go,true)}});
 /* Compra el look */
-const LOOKS=[["img/model-a.jpg","Blanca · Vertical","Vertical"],["img/look01.jpg","Negra · Vertical","Vertical"],["img/look02.jpg","Azul marino · Logo","Logo pecho"],["img/look03.jpg","Verde militar · Wordmark","Wordmark"],["img/look04.jpg","Vino · E. grande","Estampados"],["img/look05.jpg","Lila · Tagline","Estampados"],["img/look06.jpg","Crema · Vertical","Vertical"],["img/look07.jpg","Negra · Cargo blanco","Vertical"]];
+const LOOKS=[["img/model-a.jpg","Blanca · Vertical","Vertical"],["img/look01.jpg","Negra · Vertical","Vertical"],["img/look02.jpg","Azul marino · Logo","Logo pecho"],["img/look03.jpg","Verde militar · Wordmark","Wordmark"],["img/look04.jpg","Vino · E. grande","Estampados"],["img/look05.jpg","Lila · Tagline","Estampados"],["img/look06.jpg","Crema · Vertical","Vertical"]];
 $("#lookRow").innerHTML=LOOKS.map(([src,l,c])=>`<div class="look-card" data-go="${c}"><img src="${src}" alt="Look ${l}" loading="lazy"><div class="lbl"><span>${l}</span><i>→</i></div></div>`).join("");
 $("#lookRow").addEventListener("click",e=>{const t=e.target.closest(".look-card");if(t)setFilter(t.dataset.go,true)});
 /* Carruseles */
