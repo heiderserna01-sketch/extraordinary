@@ -7,9 +7,9 @@ const CONFIG = {
 
 /* ====== PRECIO ======
    Costo: docena $200.000 + logo y bolsa $40.000 = $240.000 -> $20.000 por camisa.
-   MARGEN = ganancia sobre el costo (0 = vender al costo, 1 = 100% = $40.000). */
-const COSTO_DOCENA = 200000, PERSONALIZACION = 40000, MARGEN = 0;
-const PRECIO = Math.round((COSTO_DOCENA + PERSONALIZACION) / 12 * (1 + MARGEN) / 100) * 100;
+   GANANCIA = lo que ganas por camisa. Precio de venta = costo + ganancia. */
+const COSTO_DOCENA = 200000, PERSONALIZACION = 40000, GANANCIA = 40000;
+const PRECIO = (COSTO_DOCENA + PERSONALIZACION) / 12 + GANANCIA;
 
 /* ====== PRODUCTOS (una camiseta por foto de img/) ====== */
 const SIZES = ["S","M","L","XL"];
