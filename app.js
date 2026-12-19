@@ -11,7 +11,7 @@ const CONFIG = {
 const COSTO_DOCENA = 200000, PERSONALIZACION = 40000, GANANCIA = 40000;
 const PRECIO = (COSTO_DOCENA + PERSONALIZACION) / 12 + GANANCIA;
 
-/* ====== PRODUCTOS (una camiseta por foto de img/) ====== */
+/* ====== PRODUCTOS (una camiseta por imagen de img/teeNN.jpg) ====== */
 const SIZES = ["S","M","L","XL"];
 const DESC = {
   "Logo pecho":"Camiseta oversize 100% algodón premium con logo bordado en el pecho, etiqueta tejida en la manga y en el ruedo.",
@@ -31,8 +31,20 @@ const PRODUCTS = [
   {id:9, name:"Cream Vertical",  color:"Crema",       cat:"Vertical",   price:PRECIO},
   {id:10,name:"Black Vertical",  color:"Negro",       cat:"Vertical",   price:PRECIO, badge:"TOP"},
   {id:11,name:"Sand Back Print", color:"Beige",       cat:"Espalda",    price:PRECIO},
-  {id:12,name:"Olive Back Print",color:"Verde militar",cat:"Espalda",   price:PRECIO, badge:"LIMITADO"}
-].map(p=>({...p,img:`img/tee${String(p.id).padStart(2,"0")}.jpg`,sizes:SIZES,desc:DESC[p.cat]}));
+  {id:12,name:"Olive Back Print",color:"Verde militar",cat:"Espalda",   price:PRECIO, badge:"LIMITADO"},
+  {id:13,name:"Black Mega E",       color:"Negro",        cat:"Espalda",    badge:"NUEVO", price:PRECIO, desc:"Camiseta oversize negra con la E. gigante en la espalda y el nombre EXTRAORDINARY debajo."},
+  {id:14,name:"Cloud Tagline",      color:"Blanco hueso", cat:"Estampados", price:PRECIO, desc:"Blanca con el logo y la frase MORE THAN A BRAND bordada en el pecho. Minimalista y limpia."},
+  {id:15,name:"Sport Stripe",       color:"Blanco hueso", cat:"Estampados", badge:"NUEVO", price:PRECIO, desc:"Logo en el pecho y rayas verde lima y negro en las mangas. Look deportivo."},
+  {id:16,name:"Lime Mega E",        color:"Negro",        cat:"Estampados", badge:"TOP", price:PRECIO, desc:"Negra con la E. gigante en verde lima y el nombre de la marca al frente. Llama la atención."},
+  {id:17,name:"Sand Monogram",      color:"Arena",        cat:"Estampados", price:PRECIO, desc:"Estampado completo con el monograma E. repetido en todo el frente."},
+  {id:18,name:"Navy Seal",          color:"Azul marino",  cat:"Espalda",    price:PRECIO, desc:"Sello circular EXTRAORDINARY · MORE THAN A BRAND con la E. al centro, en la espalda."},
+  {id:19,name:"Split Duo",          color:"Gris y negro", cat:"Estampados", badge:"LIMITADO", price:PRECIO, desc:"Diseño bicolor dividido a la mitad con la E. invertida en cada lado."},
+  {id:20,name:"Team 01",            color:"Rojo",         cat:"Estampados", badge:"TOP", price:PRECIO, desc:"Estilo universitario con el número 01 grande y el nombre EXTRAORDINARY."},
+  {id:21,name:"Pocket Mark",        color:"Crema",        cat:"Estampados", price:PRECIO, desc:"Camiseta crema con bolsillo en el pecho y el logo de la marca."},
+  {id:22,name:"Lilac Badge",        color:"Lila",         cat:"Estampados", price:PRECIO, desc:"Lila con círculo negro y la E. en verde lima. Fuerte y juvenil."},
+  {id:23,name:"Forest Spine",       color:"Verde bosque", cat:"Espalda",    price:PRECIO, desc:"Nombre EXTRAORDINARY en vertical sobre la espalda y la E. en verde lima."},
+  {id:24,name:"Lime Type",          color:"Negro",        cat:"Estampados", badge:"NUEVO", price:PRECIO, desc:"Tipografía grande EXTRA / ORDINARY en el pecho, con la frase MORE THAN A BRAND y la E."}
+].map(p=>({...p,img:`img/tee${String(p.id).padStart(2,"0")}.jpg`,sizes:SIZES,desc:p.desc||DESC[p.cat]}));
 
 /* ====== ESTADO ====== */
 const $=s=>document.querySelector(s);
