@@ -20,6 +20,18 @@ const DESC = {
   "Espalda":"Camiseta oversize con gran logo E. en la espalda. Una prenda que se nota desde cualquier lado."
 };
 const PRODUCTS = [
+  {id:25,name:"Silver Dragon",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art01.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con un dragón plateado en el costado, estrellas y la E. de la marca en el pecho."},
+  {id:26,name:"Sakura Bloom",color:"Blanco",cat:"Diseños",price:PRECIO,img:"img/art02.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con ramas de cerezo en el costado y el nombre EXTRAORDINARY al frente."},
+  {id:27,name:"Silver Flame",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art03.jpg",photo:true,badge:"TOP",desc:"Camiseta oversize negra con llamas plateadas en el costado y la E. en el pecho."},
+  {id:28,name:"Ink Dragon",color:"Blanco",cat:"Diseños",price:PRECIO,img:"img/art04.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con un dragón negro al frente y el nombre EXTRAORDINARY en vertical sobre la manga."},
+  {id:29,name:"Butterfly Star",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art05.jpg",photo:true,desc:"Camiseta oversize negra con una mariposa plateada entre estrellas y la E. de la marca."},
+  {id:30,name:"Ink Splash",color:"Blanco",cat:"Diseños",price:PRECIO,img:"img/art06.jpg",photo:true,desc:"Camiseta oversize blanca con salpicadura de tinta negra en el costado y el nombre al frente."},
+  {id:31,name:"Red Dragon",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art07.jpg",photo:true,badge:"TOP",desc:"Camiseta oversize negra con un dragón rojo y plateado entre nubes. Detalle de manga en estrella."},
+  {id:32,name:"Angel Statue",color:"Blanco",cat:"Diseños",price:PRECIO,img:"img/art08.jpg",photo:true,badge:"LIMITADO",desc:"Camiseta oversize blanca con una estatua de ángel en tonos grises y el nombre en vertical."},
+  {id:33,name:"Storm",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art09.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con rayos plateados y el nombre EXTRAORDINARY en letra gótica."},
+  {id:34,name:"Black Rose",color:"Blanco",cat:"Diseños",price:PRECIO,img:"img/art10.jpg",photo:true,desc:"Camiseta oversize blanca con rosas negras que suben por la manga y la E. en el pecho."},
+  {id:35,name:"Crimson Serpent",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art11.jpg",photo:true,badge:"TOP",desc:"Camiseta oversize negra con una serpiente roja y plateada, rosas y el nombre en vertical."},
+  {id:36,name:"Chrome Flames",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art12.jpg",photo:true,desc:"Camiseta oversize negra con llamas plateadas en la parte baja y el nombre en la manga."},
   {id:1, name:"Navy Classic",    color:"Azul marino", cat:"Logo pecho", price:PRECIO},
   {id:2, name:"Olive Classic",   color:"Verde militar",cat:"Logo pecho", price:PRECIO, badge:"NUEVO"},
   {id:3, name:"Sand Classic",    color:"Beige",       cat:"Logo pecho", price:PRECIO},
@@ -42,7 +54,7 @@ const PRODUCTS = [
   {id:22,name:"Forest Badge",color:"Verde bosque",cat:"Estampados",price:PRECIO,desc:"Verde bosque con círculo verde lima, la E. y el nombre EXTRA al frente."},
   {id:23,name:"Navy Spine",color:"Azul marino",cat:"Estampados",price:PRECIO,desc:"Azul marino con el nombre EXTRAORDINARY en vertical y la E. en verde lima."},
   {id:24,name:"Lime Type",color:"Negro",cat:"Estampados",price:PRECIO,badge:"NUEVO",desc:"Negra con tipografía grande EXTRA / ORDINARY y la frase MORE THAN A BRAND."}
-].map(p=>({...p,img:`img/tee${String(p.id).padStart(2,"0")}.jpg`,sizes:SIZES,desc:p.desc||DESC[p.cat]}));
+].map(p=>({...p,img:p.img||`img/tee${String(p.id).padStart(2,"0")}.jpg`,sizes:SIZES,desc:p.desc||DESC[p.cat]}));
 
 /* ====== ESTADO ====== */
 const prod=id=>PRODUCTS.find(p=>p.id===id);
@@ -58,7 +70,7 @@ $("#waLink").href=$("#waLink2").href="https://wa.me/"+CONFIG.whatsapp;
 let query="",sortBy="feat";
 const card=p=>`
   <article class="card" data-id="${p.id}" tabindex="0">
-    <div class="art"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="flag">${p.badge==="NUEVO"?"Lo último":p.badge==="TOP"?"Más vendido":p.badge==="LIMITADO"?"Edición limitada":p.badge}</span>`:""}</div>
+    <div class="art"><img class="${p.photo?"ph":""}" src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="flag">${p.badge==="NUEVO"?"Lo último":p.badge==="TOP"?"Más vendido":p.badge==="LIMITADO"?"Edición limitada":p.badge}</span>`:""}</div>
     <div class="info">${p.badge==="NUEVO"?'<div class="tag">Lo último</div>':p.badge==="TOP"?'<div class="tag">Más vendido</div>':'<div class="tag">&nbsp;</div>'}<h3>${p.name}</h3><div class="sub2">${p.cat} · ${p.color}</div><div class="price">${money(p.price)}</div></div>
   </article>`;
 function renderFilters(){
@@ -84,13 +96,12 @@ for(const id of ["#grid","#newRow"]){
 /* Lo último */
 $("#newRow").innerHTML=[...PRODUCTS].sort((a,b)=>(b.badge?1:0)-(a.badge?1:0)||b.id-a.id).slice(0,10).map(card).join("");
 /* Compra por estilo */
-const TILES=[["Logo pecho",2],["Wordmark",5],["Vertical",10],["Espalda",12],["Estampados",16]];
+const TILES=[["Logo pecho",2],["Wordmark",5],["Vertical",10],["Espalda",12],["Estampados",16],["Diseños",25]];
 $("#tiles").innerHTML=TILES.map(([c,id])=>`<a class="tile" href="#tienda" data-go="${c}"><img src="${prod(id).img}" alt="${c}" loading="lazy"><span>${c}</span></a>`).join("");
 $("#tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t){e.preventDefault();setFilter(t.dataset.go,true)}});
 /* Compra el look */
-const LOOKS=[["img/model-a.jpg","Blanca · Vertical","Vertical"],["img/look01.jpg","Negra · Vertical","Vertical"],["img/look02.jpg","Azul marino · Logo","Logo pecho"],["img/look03.jpg","Verde militar · Wordmark","Wordmark"],["img/look04.jpg","Vino · E. grande","Estampados"],["img/look05.jpg","Lila · Tagline","Estampados"],["img/look06.jpg","Crema · Vertical","Vertical"]];
-$("#lookRow").innerHTML=LOOKS.map(([src,l,c])=>`<div class="look-card" data-go="${c}"><img src="${src}" alt="Look ${l}" loading="lazy"><div class="lbl"><span>${l}</span><i>→</i></div></div>`).join("");
-$("#lookRow").addEventListener("click",e=>{const t=e.target.closest(".look-card");if(t)setFilter(t.dataset.go,true)});
+$("#lookRow").innerHTML=PRODUCTS.filter(p=>p.photo).map(p=>`<div class="look-card" data-id="${p.id}"><img src="${p.img}" alt="Look ${p.name}" loading="lazy"><div class="lbl"><span>${p.name}</span><i>→</i></div></div>`).join("");
+$("#lookRow").addEventListener("click",e=>{const t=e.target.closest(".look-card");if(t)openProduct(+t.dataset.id)});
 /* Carruseles */
 const scrollBy=(el,d)=>el.scrollBy({left:d*el.clientWidth*.8,behavior:"smooth"});
 $("#pv").onclick=()=>scrollBy($("#newRow"),-1);$("#nx").onclick=()=>scrollBy($("#newRow"),1);
@@ -106,7 +117,7 @@ showSlide(0);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)loop();
 /* ====== PRODUCTO ====== */
 function openProduct(id){
   current=PRODUCTS.find(p=>p.id===id);size=null;
-  $("#mImg").src=current.img;$("#mImg").alt=current.name;
+  $("#mImg").src=current.img;$("#mImg").className=current.photo?"ph":"";$("#mImg").alt=current.name;
   $("#mCat").textContent=(current.cat+" · "+current.color).toUpperCase();
   $("#mName").textContent=current.name;
   $("#mPrice").textContent=money(current.price);
