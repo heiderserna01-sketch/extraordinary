@@ -1,9 +1,15 @@
 /* ====== CONFIGURA TU TIENDA ====== */
 const CONFIG = {
-  whatsapp: "573000000000",   // tu número con código de país (57 = Colombia), sin + ni espacios
+  whatsapp: "573242465945",   // 57 (Colombia) + tu número, sin + ni espacios
   freeShippingFrom: 200000,
   shippingCost: 12000
 };
+
+/* ====== PRECIO ======
+   Costo: docena $200.000 + logo y bolsa $40.000 = $240.000 -> $20.000 por camisa.
+   MARGEN = ganancia sobre el costo (0 = vender al costo, 1 = 100% = $40.000). */
+const COSTO_DOCENA = 200000, PERSONALIZACION = 40000, MARGEN = 0;
+const PRECIO = Math.round((COSTO_DOCENA + PERSONALIZACION) / 12 * (1 + MARGEN) / 100) * 100;
 
 /* ====== PRODUCTOS (una camiseta por foto de img/) ====== */
 const SIZES = ["S","M","L","XL"];
@@ -14,18 +20,18 @@ const DESC = {
   "Espalda":"Camiseta oversize con gran logo E. en la espalda. Una prenda que se nota desde cualquier lado."
 };
 const PRODUCTS = [
-  {id:1, name:"Navy Classic",    color:"Azul marino", cat:"Logo pecho", price:79900},
-  {id:2, name:"Olive Classic",   color:"Verde militar",cat:"Logo pecho", price:79900, badge:"NUEVO"},
-  {id:3, name:"Sand Classic",    color:"Beige",       cat:"Logo pecho", price:79900},
-  {id:4, name:"Burgundy Classic",color:"Vino",        cat:"Logo pecho", price:79900},
-  {id:5, name:"Carbon Wordmark", color:"Carbón lavado",cat:"Wordmark",  price:89900, badge:"TOP"},
-  {id:6, name:"Steel Wordmark",  color:"Azul acero",  cat:"Wordmark",   price:89900},
-  {id:7, name:"Forest Wordmark", color:"Verde bosque",cat:"Wordmark",   price:89900},
-  {id:8, name:"Lilac Wordmark",  color:"Lila",        cat:"Wordmark",   price:89900, badge:"NUEVO"},
-  {id:9, name:"Cream Vertical",  color:"Crema",       cat:"Vertical",   price:94900},
-  {id:10,name:"Black Vertical",  color:"Negro",       cat:"Vertical",   price:94900, badge:"TOP"},
-  {id:11,name:"Sand Back Print", color:"Beige",       cat:"Espalda",    price:99900},
-  {id:12,name:"Olive Back Print",color:"Verde militar",cat:"Espalda",   price:99900, badge:"LIMITADO"}
+  {id:1, name:"Navy Classic",    color:"Azul marino", cat:"Logo pecho", price:PRECIO},
+  {id:2, name:"Olive Classic",   color:"Verde militar",cat:"Logo pecho", price:PRECIO, badge:"NUEVO"},
+  {id:3, name:"Sand Classic",    color:"Beige",       cat:"Logo pecho", price:PRECIO},
+  {id:4, name:"Burgundy Classic",color:"Vino",        cat:"Logo pecho", price:PRECIO},
+  {id:5, name:"Carbon Wordmark", color:"Carbón lavado",cat:"Wordmark",  price:PRECIO, badge:"TOP"},
+  {id:6, name:"Steel Wordmark",  color:"Azul acero",  cat:"Wordmark",   price:PRECIO},
+  {id:7, name:"Forest Wordmark", color:"Verde bosque",cat:"Wordmark",   price:PRECIO},
+  {id:8, name:"Lilac Wordmark",  color:"Lila",        cat:"Wordmark",   price:PRECIO, badge:"NUEVO"},
+  {id:9, name:"Cream Vertical",  color:"Crema",       cat:"Vertical",   price:PRECIO},
+  {id:10,name:"Black Vertical",  color:"Negro",       cat:"Vertical",   price:PRECIO, badge:"TOP"},
+  {id:11,name:"Sand Back Print", color:"Beige",       cat:"Espalda",    price:PRECIO},
+  {id:12,name:"Olive Back Print",color:"Verde militar",cat:"Espalda",   price:PRECIO, badge:"LIMITADO"}
 ].map(p=>({...p,img:`img/tee${String(p.id).padStart(2,"0")}.jpg`,sizes:SIZES,desc:DESC[p.cat]}));
 
 /* ====== ESTADO ====== */
