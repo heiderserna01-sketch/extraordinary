@@ -7,9 +7,11 @@ const CONFIG = {
 
 /* ====== PRECIO ======
    Costo: docena $200.000 + logo y bolsa $40.000 = $240.000 -> $20.000 por camisa.
-   GANANCIA = lo que ganas por camisa. Precio de venta = costo + ganancia. */
+   Los precios van entre 35.000 y 40.000 (costo por camisa: 20.000). */
 const COSTO_DOCENA = 200000, PERSONALIZACION = 40000, GANANCIA = 40000;
-const PRECIO = (COSTO_DOCENA + PERSONALIZACION) / 12 + GANANCIA;
+const COSTO = (COSTO_DOCENA + PERSONALIZACION) / 12; // 20.000 por camisa
+const PRECIO = 35000; // precio base (entre 35.000 y 40.000)
+const PRECIOS_CAT = {"Estampados":37000,"Diseños":38000,"Bodys y tops":40000}; // el resto usa PRECIO
 
 /* ====== PRODUCTOS (una camiseta por imagen de img/teeNN.jpg) ====== */
 const SIZES = ["S","M","L","XL"], SIZES_W = ["XS","S","M","L"];
@@ -126,7 +128,7 @@ const PRODUCTS = [
   {id:22,name:"Forest Badge",color:"Verde bosque",cat:"Estampados",price:PRECIO,desc:"Verde bosque con círculo verde lima, la E. y el nombre EXTRA al frente."},
   {id:23,name:"Navy Spine",color:"Azul marino",cat:"Estampados",price:PRECIO,desc:"Azul marino con el nombre EXTRAORDINARY en vertical y la E. en verde lima."},
   {id:24,name:"Lime Type",color:"Negro",cat:"Estampados",price:PRECIO,badge:"NUEVO",desc:"Negra con tipografía grande EXTRA / ORDINARY y la frase MORE THAN A BRAND."}
-].map(p=>({...p,img:p.img||`img/tee${String(p.id).padStart(2,"0")}.jpg`,sizes:p.gender==="mujer"?SIZES_W:SIZES,gender:p.gender||"hombre",desc:p.desc||DESC[p.cat]}));
+].map(p=>({...p,price:p.gender==="mujer"&&p.cat!=="Bodys y tops"?38000:(PRECIOS_CAT[p.cat]||PRECIO),img:p.img||`img/tee${String(p.id).padStart(2,"0")}.jpg`,sizes:p.gender==="mujer"?SIZES_W:SIZES,gender:p.gender||"hombre",desc:p.desc||DESC[p.cat]}));
 
 /* ====== ESTADO ====== */
 const prod=id=>PRODUCTS.find(p=>p.id===id);
