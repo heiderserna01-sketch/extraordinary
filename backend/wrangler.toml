@@ -1,0 +1,7 @@
+name = "extraordinary-wompi"
+main = "wompi-worker.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://heiderserna01-sketch.github.io"
+# El secreto de integridad NO va aquí. Se guarda con:  npx wrangler secret put WOMPI_INTEGRITY_SECRET

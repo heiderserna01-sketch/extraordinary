@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Estado de tu pago — EXTRAORDINARY</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#fff;font-family:Arial,Helvetica,sans-serif;padding:24px;box-sizing:border-box}
+main{max-width:460px;width:100%;text-align:center}img{height:52px;filter:invert(1);margin-bottom:22px}h1{font-size:clamp(30px,8vw,44px);margin:0 0 10px;text-transform:uppercase;line-height:1}
+p{color:#c9c9c9;line-height:1.5}.box{background:#1c1c1c;border-radius:14px;padding:16px;margin:18px 0;font-size:14px;text-align:left;color:#ddd}
+a,button{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:16px;border-radius:99px;border:0;font:700 15px Arial;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.go{background:#c6ff3d;color:#111}.alt{background:none;color:#fff;border:1px solid #666}.ok{color:#c6ff3d}.bad{color:#ff6b6b}</style></head>
+<body><main><img src="img/logo.png" alt="EXTRAORDINARY"><h1 id="t">Verificando pago…</h1><p id="m">Estamos consultando el estado con Wompi.</p><div class="box" id="box" hidden></div><div id="act"></div></main>
+<script>
+const WA="573242465945",$=id=>document.getElementById(id),q=new URLSearchParams(location.search);
+const id=q.get("id");let pend=null;try{pend=JSON.parse(localStorage.getItem("xo_pending")||"null")}catch(e){}
+const base=((q.get("env")||(pend&&pend.env)||"test")==="prod"||q.get("env")==="production")?"https://production.wompi.co":"https://sandbox.wompi.co";
+const money=c=>"$"+(c/100).toLocaleString("es-CO");
+function show(cls,t,m){$("t").className=cls;$("t").textContent=t;$("m").textContent=m}
+(async()=>{
+  if(!id){show("bad","Sin información de pago","No encontramos una transacción. Si pagaste, escríbenos por WhatsApp con tu comprobante.");$("act").innerHTML='<a class="go" href="https://wa.me/'+WA+'">Escribir por WhatsApp</a><a class="alt" href="./">Volver a la tienda</a>';return}
+  try{
+    const r=await fetch(base+"/v1/transactions/"+encodeURIComponent(id));if(!r.ok)throw 0;const tx=(await r.json()).data;
+    $("box").hidden=false;$("box").innerHTML="Referencia: <b>"+tx.reference+"</b><br>Valor: <b>"+money(tx.amount_in_cents)+"</b><br>Estado: <b>"+tx.status+"</b>";
+    const mine=pend&&pend.reference===tx.reference;
+    if(tx.status==="APPROVED"){
+      show("ok","¡Pago aprobado!","Gracias por tu compra. Envíanos tu pedido por WhatsApp para coordinar el despacho.");
+      let msg=mine?pend.msg:"Hola EXTRAORDINARY! Mi pago fue aprobado en Wompi. Referencia: "+tx.reference;
+      $("act").innerHTML='<a class="go" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'">Enviar pedido por WhatsApp</a><a class="alt" href="./">Volver a la tienda</a>';
+      if(mine){localStorage.removeItem("xo_cart2");localStorage.removeItem("xo_pending")}
+    }else if(tx.status==="PENDING"){show("","Pago en proceso","Tu pago aún está pendiente. Recarga esta página en unos minutos.");$("act").innerHTML='<a class="alt" href="">Actualizar estado</a>'}
+    else{show("bad","Pago no completado","El pago quedó como "+tx.status+". No se hizo ningún cobro aprobado. Tu carrito sigue guardado.");$("act").innerHTML='<a class="go" href="./">Intentar de nuevo</a><a class="alt" target="_blank" rel="noopener" href="https://wa.me/'+WA+'">Ayuda por WhatsApp</a>'}
+  }catch(e){show("bad","No pudimos verificar el pago","Si te cobraron, escríbenos con tu comprobante y lo revisamos.");$("act").innerHTML='<a class="go" target="_blank" rel="noopener" href="https://wa.me/'+WA+'">Escribir por WhatsApp</a><a class="alt" href="./">Volver a la tienda</a>'}
+})();
+</script></body></html>

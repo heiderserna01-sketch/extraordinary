@@ -2,7 +2,9 @@
 const CONFIG = {
   whatsapp: "573242465945",   // 57 (Colombia) + tu número, sin + ni espacios
   freeShippingFrom: 200000,
-  shippingCost: 12000
+  shippingCost: 12000,
+  // Wompi: se activa solo cuando completes estos 3 datos (ver backend/README.md)
+  wompi: { publicKey: "", env: "test", signatureEndpoint: "" }
 };
 
 /* ====== PRECIO ======
@@ -299,6 +301,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#drawer").cl
 
 const DEPS=["Amazonas","Antioquia","Arauca","Atlántico","Bogotá D.C.","Bolívar","Boyacá","Caldas","Caquetá","Casanare","Cauca","Cesar","Chocó","Córdoba","Cundinamarca","Guainía","Guaviare","Huila","La Guajira","Magdalena","Meta","Nariño","Norte de Santander","Putumayo","Quindío","Risaralda","San Andrés y Providencia","Santander","Sucre","Tolima","Valle del Cauca","Vaupés","Vichada"];
 $("#cDep").innerHTML+=DEPS.map(d=>`<option>${d}</option>`).join("");
+const WOMPI_ON=!!(CONFIG.wompi&&CONFIG.wompi.publicKey&&CONFIG.wompi.signatureEndpoint);
+if(WOMPI_ON)$("#cPay").insertAdjacentHTML("afterbegin",'<option value="WOMPI">Pagar en línea (tarjeta, PSE, Nequi) — Wompi</option>');
 const FIELDS=["#cName","#cPhone","#cMail","#cDep","#cCity","#cAddr"];
 FIELDS.forEach(f=>$(f).addEventListener("input",()=>$(f).classList.remove("bad")));
 $("#goBtn").onclick=()=>{
@@ -318,9 +322,24 @@ $("#goBtn").onclick=()=>{
   const t=totals();
   const lines=cart.map(i=>{const p=prod(i.id);return`• ${i.qty}x ${p.name} (${p.color}, talla ${i.size}) — ${money(p.price*i.qty)}`});
   const msg=`Hola EXTRAORDINARY! Quiero hacer este pedido:\n\n${lines.join("\n")}\n\nSubtotal: ${money(t.sub)}\nEnvío: ${t.ship?money(t.ship):"Gratis"}\nTOTAL: ${money(t.total)}\n\nMedio de pago: ${pay}\n\nNombre: ${name}\nTeléfono: ${phone}\nCorreo: ${mail}\nDepartamento: ${dep}\nCiudad: ${city}\nDirección: ${addr}${note?"\nNota: "+note:""}`;
+  if(pay==="WOMPI"){payWompi({name,phone,mail,dep,city,addr,msg,lines});return}
   const w=window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg),"_blank");
   if(!w){location.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg)}
   cart=[];save();renderCart();closeCart();toast("Abrimos WhatsApp para enviar tu pedido ✓");
 };
+async function payWompi(d){
+  const btn=$("#goBtn");btn.disabled=true;const txt=btn.textContent;btn.textContent="PREPARANDO PAGO…";
+  try{
+    const reference="EXTRA-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+    const r=await fetch(CONFIG.wompi.signatureEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference,items:cart.map(i=>({id:i.id,qty:i.qty}))})});
+    if(!r.ok)throw new Error("firma "+r.status);
+    const sg=await r.json();
+    localStorage.setItem("xo_pending",JSON.stringify({reference,env:CONFIG.wompi.env,amount:sg.amountInCents,msg:d.msg.replace("Quiero hacer este pedido:","Pedido PAGADO en línea con Wompi (ref. "+reference+"):"),ts:Date.now()}));
+    const q=new URLSearchParams({"public-key":CONFIG.wompi.publicKey,currency:sg.currency,"amount-in-cents":sg.amountInCents,reference:sg.reference,"signature:integrity":sg.signature,
+      "redirect-url":location.origin+location.pathname.replace(/[^/]*$/,"")+"pago.html","customer-data:email":d.mail,"customer-data:full-name":d.name,"customer-data:phone-number":d.phone.replace(/^\+?57/,""),"customer-data:phone-number-prefix":"+57",
+      "shipping-address:address-line-1":d.addr,"shipping-address:city":d.city,"shipping-address:region":d.dep,"shipping-address:country":"CO","shipping-address:phone-number":d.phone.replace(/^\+?57/,"")});
+    location.href="https://checkout.wompi.co/p/?"+q.toString();
+  }catch(e){$("#cErr").textContent="No pudimos iniciar el pago en línea. Intenta de nuevo o elige otro medio de pago.";btn.disabled=false;btn.textContent=txt}
+}
 renderCart();route();
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
