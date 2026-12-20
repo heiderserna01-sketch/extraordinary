@@ -8,6 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://heiderserna01-sketch.github.io/extraordinary/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:site_name" content="EXTRAORDINARY">
+<meta property="og:title" content="EXTRAORDINARY — No sigas el molde"><meta property="og:description" content="Camisetas oversize streetwear. Envíos a toda Colombia. MORE THAN A BRAND.">
+<meta property="og:url" content="https://heiderserna01-sketch.github.io/extraordinary/"><meta property="og:image" content="https://heiderserna01-sketch.github.io/extraordinary/img/art01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EXTRAORDINARY","slogan":"More than a brand","url":"https://heiderserna01-sketch.github.io/extraordinary/","sameAs":["https://www.instagram.com/extraordinar.y_/"],"areaServed":"CO"}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,6 +35,7 @@
   <div class="nav-r">
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar" autocomplete="off"></label>
     <a class="ig" href="https://www.instagram.com/extraordinar.y_/" target="_blank" rel="noopener" aria-label="Instagram @extraordinar.y_"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
     <button class="bag" id="openCart" aria-label="Abrir bolsa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 016 0"/></svg><span id="cartCount">0</span></button>
   </div>
 </header>
@@ -41,10 +49,10 @@
   <div class="slide"><img src="img/art09.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/art10.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/art11.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/art12.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"></div>
   <div class="hero-shade"></div>
   <div class="hero-in">
-    <p class="eyebrow">COLECCIÓN 2026 / 01</p>
+    <p class="eyebrow">EXTRAORDINARY · MORE THAN A BRAND.</p>
     <h1>NO SIGAS<br>EL MOLDE</h1>
-    <p class="sub">Camisetas oversize en algodón premium. Hechas para destacar.</p>
-    <div class="hero-cta"><a href="#tienda" class="pill white">Comprar ahora</a><a href="#looks" class="pill dark">Ver looks</a></div>
+    <p class="sub">Streetwear oversize hecho para destacar.</p>
+    <div class="hero-cta"><a href="#tienda" class="pill white">Explorar colección</a><a href="#looks" class="pill dark">Ver looks</a></div>
   </div>
   <div class="dots" id="dots"></div>
 </section>
@@ -52,6 +60,11 @@
 <section class="blk" id="nuevo">
   <div class="blk-head"><h2>LO ÚLTIMO</h2><div class="arrows"><button id="pv" aria-label="Anterior">←</button><button id="nx" aria-label="Siguiente">→</button></div></div>
   <div class="scroller" id="newRow"></div>
+</section>
+
+<section class="blk" id="destacados">
+  <div class="blk-head"><h2>DESTACADOS</h2><div class="arrows"><button id="dpv" aria-label="Anterior">←</button><button id="dnx" aria-label="Siguiente">→</button></div></div>
+  <div class="scroller" id="featRow"></div>
 </section>
 
 <section class="blk" id="estilos">
@@ -74,10 +87,22 @@
   <div class="gender" id="gender"><button class="on" data-g="todo">Todo</button><button data-g="hombre">Hombre</button><button data-g="mujer">Mujer</button></div>
   <div class="bar">
     <div class="filters" id="filters"></div>
-    <select id="sort" aria-label="Ordenar"><option value="feat">Destacados</option><option value="az">Nombre A–Z</option><option value="za">Nombre Z–A</option></select>
+    <select id="sort" aria-label="Ordenar"><option value="feat">Destacados</option><option value="new">Más recientes</option><option value="pa">Precio: menor a mayor</option><option value="pd">Precio: mayor a menor</option><option value="az">Nombre A–Z</option></select>
+  </div>
+  <div class="adv">
+    <select id="fSize" aria-label="Talla"><option value="">Talla: todas</option></select>
+    <select id="fColor" aria-label="Color"><option value="">Color: todos</option></select>
+    <select id="fPrice" aria-label="Precio"><option value="">Precio: todos</option><option value="a">Hasta $36.000</option><option value="b">$36.000 – $38.000</option><option value="c">Más de $38.000</option></select>
+    <button class="clear" id="fClear" type="button">Limpiar filtros</button>
   </div>
   <div class="grid" id="grid"></div>
   <p class="none" id="none" hidden>No encontramos camisetas con esa búsqueda.</p>
+</section>
+
+<section class="manifest" id="filosofia">
+  <p class="eyebrow">NUESTRA FILOSOFÍA</p>
+  <h2>MORE THAN A BRAND.</h2>
+  <p>EXTRAORDINARY nace para quienes no quieren verse como todos. Cada prenda lleva la E. brújula: una guía para trazar tu propio camino. No sigas el molde.</p>
 </section>
 
 <section class="perks" id="nosotros">
@@ -92,12 +117,14 @@
     <div class="foot-logo"><b>EXTRA</b>ORDINARY<small>MORE THAN A BRAND</small></div>
     <div class="foot-cols">
       <div><h4>Tienda</h4><a href="#nuevo">Lo nuevo</a><a href="#estilos">Estilos</a><a href="#tienda">Camisetas</a></div>
-      <div><h4>Ayuda</h4><a href="#ayuda">Envíos</a><a href="#ayuda">Cambios</a><a href="#ayuda">Tallas</a></div>
+      <div><h4>Ayuda</h4><a href="#nosotros">Envíos y pagos</a><a href="#" id="waLink3">Cambios y tallas (WhatsApp)</a></div>
       <div><h4>Contacto</h4><a href="#" id="waLink2">WhatsApp</a><a href="https://www.instagram.com/extraordinar.y_/" target="_blank" rel="noopener">Instagram @extraordinar.y_</a></div>
     </div>
   </div>
   <p class="copy">© <span id="year"></span> EXTRAORDINARY · Colombia</p>
 </footer>
+
+<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
 
 <div class="modal" id="modal" hidden>
   <div class="modal-box">

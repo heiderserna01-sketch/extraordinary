@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://heiderserna01-sketch.github.io/extraordinary/sitemap.xml
