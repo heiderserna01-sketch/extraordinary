@@ -20,6 +20,22 @@ const DESC = {
   "Espalda":"Camiseta oversize con gran logo E. en la espalda. Una prenda que se nota desde cualquier lado."
 };
 const PRODUCTS = [
+  {id:65,name:"Off Shoulder E",color:"Negro",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer29.jpg",photo:true,badge:"NUEVO",desc:"Body negro de manga larga y hombros descubiertos con la E. rosa y una estrella en el pecho."},
+  {id:66,name:"Corset Bow",color:"Rosa",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer30.jpg",photo:true,badge:"TOP",desc:"Top corsé rosa con tirante de lazo, el nombre EXTRAORDINARY y un lazo negro."},
+  {id:67,name:"Halter Orbit",color:"Blanco",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer31.jpg",photo:true,desc:"Body blanco con cuello halter y la E. en órbita al frente."},
+  {id:68,name:"Asymmetric Wine",color:"Vino",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer32.jpg",photo:true,badge:"NUEVO",desc:"Body vino asimétrico con aberturas y EXTRAORDINARY con estrella en el pecho."},
+  {id:69,name:"Bow Long Sleeve",color:"Blanco",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer33.jpg",photo:true,desc:"Body blanco de manga larga con un lazo rosa grande y la E. en la manga."},
+  {id:70,name:"Sheer Stars",color:"Negro",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer34.jpg",photo:true,badge:"LIMITADO",desc:"Body de malla transparente con estrellas rosas y la E. de la marca."},
+  {id:71,name:"Pink One Shoulder",color:"Rosa",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer35.jpg",photo:true,desc:"Top rosa de un hombro con EXTRAORDINARY y una estrella."},
+  {id:72,name:"Puff Bow",color:"Negro",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer36.jpg",photo:true,desc:"Body negro con mangas abullonadas, escote cuadrado y un pequeño lazo rosa."},
+  {id:73,name:"Lace Corset",color:"Vino",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer37.jpg",photo:true,badge:"TOP",desc:"Corsé de encaje vino strapless con la E. de la marca."},
+  {id:74,name:"Sport Piping",color:"Blanco",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer38.jpg",photo:true,desc:"Body blanco de manga corta con ribetes negros y EXTRAORDINARY con estrella."},
+  {id:75,name:"Cutout Halter",color:"Negro",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer39.jpg",photo:true,badge:"NUEVO",desc:"Body negro halter con abertura en la cintura y la E. rosa."},
+  {id:76,name:"Lilac Off Shoulder",color:"Lila",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer40.jpg",photo:true,desc:"Body lila de manga larga y hombros descubiertos con EXTRAORDINARY."},
+  {id:77,name:"Star Racer",color:"Negro",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer41.jpg",photo:true,desc:"Body negro sin mangas con paneles rosas y una estrella con la E."},
+  {id:78,name:"Bandeau Bow",color:"Blanco",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer42.jpg",photo:true,desc:"Bandeau blanco con un lazo dibujado y estrellas."},
+  {id:79,name:"Piping Long Sleeve",color:"Negro",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer43.jpg",photo:true,desc:"Body negro de cuello alto y manga larga con costuras rosas y EXTRAORDINARY."},
+  {id:80,name:"Butterfly Cami",color:"Rosa",cat:"Bodys y tops",gender:"mujer",price:PRECIO,img:"img/mujer44.jpg",photo:true,badge:"NUEVO",desc:"Body rosa de tirantes con una mariposa y el nombre EXTRAORDINARY."},
   {id:37,name:"Varsity Bow",color:"Negro",cat:"Logo E.",gender:"mujer",price:PRECIO,img:"img/mujer01.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con la E. universitaria en rosa, un lazo y el nombre en letra cursiva."},
   {id:38,name:"College Bow",color:"Blanco",cat:"Letras",gender:"mujer",price:PRECIO,img:"img/mujer02.jpg",photo:true,desc:"Crop top blanco con EXTRAORDINARY estilo universitario, EST. 2024 y un lazo."},
   {id:39,name:"Pink Initial",color:"Rosa",cat:"Logo E.",gender:"mujer",price:PRECIO,img:"img/mujer03.jpg",photo:true,desc:"Camiseta oversize rosa con la E. y una estrella en el pecho. Simple y suave."},
