@@ -149,20 +149,29 @@ const card=p=>`
     <div class="art${p.photo?" tall":""}${soldOut(p)?" sold":""}"><img class="${p.photo?"ph":""}" src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="flag">${p.badge==="NUEVO"?"Lo último":p.badge==="TOP"?"Destacado":p.badge==="LIMITADO"?"Edición limitada":p.badge}</span>`:""}</div>
     <div class="info">${p.badge==="NUEVO"?'<div class="tag">Lo último</div>':p.badge==="TOP"?'<div class="tag">Destacado</div>':'<div class="tag">&nbsp;</div>'}<h3>${p.name}</h3><div class="sub2">${p.cat} · ${p.color}</div><div class="price">${money(p.price)}</div></div>
   </article>`;
+const PR={a:p=>p.price<=36000,b:p=>p.price>36000&&p.price<=38000,c:p=>p.price>38000};
+// pass(p,skip): ¿el producto cumple todos los filtros (menos el indicado)? Sirve para contar resultados por opción.
+const pass=(p,skip)=>(skip==="g"||gender==="todo"||p.gender===gender)&&(skip==="c"||filter==="Todo"||p.cat===filter)&&(skip==="s"||!fSize||p.sizes.includes(fSize))&&(skip==="k"||!fColor||p.color===fColor)&&(skip==="p"||!fPrice||PR[fPrice](p))&&(skip==="q"||!query||(p.name+" "+p.color+" "+p.cat+" "+p.desc).toLowerCase().includes(query));
 function renderFilters(){
   const cats=["Todo",...new Set(PRODUCTS.filter(p=>gender==="todo"||p.gender===gender).map(p=>p.cat))];
   if(!cats.includes(filter))filter="Todo";
-  $("#filters").innerHTML=cats.map(c=>`<button class="chip ${c===filter?"on":""}" data-c="${c}">${c}</button>`).join("");
+  $("#filters").innerHTML=cats.map(c=>{const n=PRODUCTS.filter(p=>pass(p,"c")&&(c==="Todo"||p.cat===c)).length;return`<button class="chip ${c===filter?"on":""}" data-c="${c}" ${n===0&&c!==filter?"disabled":""}>${c} <small>${n}</small></button>`}).join("");
+}
+function renderFacets(){
+  const opt=(v,t,n,sel)=>`<option value="${v}" ${sel?"selected":""} ${n===0&&!sel?"disabled":""}>${t}${n==null?"":" ("+n+")"}</option>`;
+  $("#fSize").innerHTML=opt("","Talla: todas",null,!fSize)+["XS","S","M","L","XL"].map(z=>opt(z,"Talla "+z,PRODUCTS.filter(p=>pass(p,"s")&&p.sizes.includes(z)).length,fSize===z)).join("");
+  $("#fColor").innerHTML=opt("","Color: todos",null,!fColor)+[...new Set(PRODUCTS.map(p=>p.color))].sort().map(c=>opt(c,c,PRODUCTS.filter(p=>pass(p,"k")&&p.color===c).length,fColor===c)).join("");
+  $("#fPrice").innerHTML=opt("","Precio: todos",null,!fPrice)+[["a","Hasta $36.000"],["b","$36.000 – $38.000"],["c","Más de $38.000"]].map(([k,t])=>opt(k,t,PRODUCTS.filter(p=>pass(p,"p")&&PR[k](p)).length,fPrice===k)).join("");
 }
 function renderGrid(){
-  let list=PRODUCTS.filter(p=>(gender==="todo"||p.gender===gender)&&(filter==="Todo"||p.cat===filter)&&(!fSize||p.sizes.includes(fSize))&&(!fColor||p.color===fColor)&&(!fPrice||(fPrice==="a"?p.price<=36000:fPrice==="b"?p.price>36000&&p.price<=38000:p.price>38000))&&(!query||(p.name+" "+p.color+" "+p.cat+" "+p.desc).toLowerCase().includes(query)));
+  let list=PRODUCTS.filter(p=>pass(p));
   if(sortBy==="az")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
   if(sortBy==="new")list=[...list].sort((a,b)=>b.id-a.id);
   if(sortBy==="pa")list=[...list].sort((a,b)=>a.price-b.price||b.id-a.id);
   if(sortBy==="pd")list=[...list].sort((a,b)=>b.price-a.price||b.id-a.id);
   $("#grid").innerHTML=list.map(card).join("");
   $("#count").textContent=`(${list.length})`;$("#none").hidden=list.length>0;
-  renderActive();
+  renderFilters();renderFacets();renderActive();
   if($("#fShow"))$("#fShow").textContent=`Ver ${list.length} producto${list.length===1?"":"s"}`;
 }
 function activeList(){
@@ -189,15 +198,13 @@ function clearFilter(k){
   if(k==="all"||k==="q"){query="";$("#q").value=""}
   renderFilters();renderGrid();
 }
-function setGender(g,scroll){gender=g;filter="Todo";document.querySelectorAll("#gender button").forEach(b=>b.classList.toggle("on",b.dataset.g===g));renderFilters();renderGrid();if(scroll)$("#tienda").scrollIntoView({behavior:"smooth"})}
+function setGender(g,scroll){gender=g;filter="Todo";if(!PRODUCTS.some(p=>pass(p)))fSize=fColor=fPrice="";document.querySelectorAll("#gender button").forEach(b=>b.classList.toggle("on",b.dataset.g===g));renderFilters();renderGrid();if(scroll)$("#tienda").scrollIntoView({behavior:"smooth"})}
 document.querySelectorAll("#gender button").forEach(b=>b.addEventListener("click",()=>setGender(b.dataset.g)));
 document.querySelectorAll("[data-gender]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();setGender(a.dataset.gender,true)}));
 function setFilter(c,scroll){filter=c;renderFilters();renderGrid();if(scroll)$("#tienda").scrollIntoView({behavior:"smooth"})}
 renderFilters();renderGrid();
 /* Filtros avanzados */
 const uniq=arr=>[...new Set(arr)];
-$("#fSize").innerHTML+=["XS","S","M","L","XL"].map(s=>`<option>${s}</option>`).join("");
-$("#fColor").innerHTML+=uniq(PRODUCTS.map(p=>p.color)).sort().map(c=>`<option>${c}</option>`).join("");
 const fMap={fSize:v=>fSize=v,fColor:v=>fColor=v,fPrice:v=>fPrice=v};
 for(const id in fMap)$("#"+id).addEventListener("change",e=>{fMap[id](e.target.value);renderGrid()});
 $("#fClear").onclick=()=>clearFilter("all");
