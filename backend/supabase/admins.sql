@@ -27,7 +27,7 @@ begin
   insert into auth.users (instance_id,id,aud,role,email,encrypted_password,email_confirmed_at,
     raw_app_meta_data,raw_user_meta_data,created_at,updated_at,confirmation_token,recovery_token,email_change,email_change_token_new)
   values ('00000000-0000-0000-0000-000000000000',v_id,'authenticated','authenticated',v_email,
-    crypt(p_password, gen_salt('bf')),now(),'{"provider":"email","providers":["email"]}','{}',now(),now(),'','','','');
+    crypt(p_password, gen_salt('bf',10)),now(),'{"provider":"email","providers":["email"]}','{}',now(),now(),'','','','');
   insert into auth.identities (id,user_id,provider_id,identity_data,provider,last_sign_in_at,created_at,updated_at)
   values (gen_random_uuid(),v_id,v_id::text,jsonb_build_object('sub',v_id::text,'email',v_email,'email_verified',true),'email',now(),now(),now());
   insert into public.admins(user_id,name) values (v_id,v_name);
@@ -51,3 +51,15 @@ end $$;
 
 revoke all on function public.list_admins(), public.create_admin(text,text,text), public.set_admin_name(uuid,text), public.remove_admin(uuid) from public, anon;
 grant execute on function public.list_admins(), public.create_admin(text,text,text), public.set_admin_name(uuid,text), public.remove_admin(uuid) to authenticated;
+
+create or replace function public.reset_admin_password(p_user_id uuid, p_password text)
+returns void language plpgsql security definer set search_path = public, auth, extensions as $$
+begin
+  if not public.is_admin() then raise exception 'NO_AUTORIZADO'; end if;
+  if p_user_id = auth.uid() then raise exception 'USA_CAMBIAR_CLAVE'; end if;
+  if not exists (select 1 from public.admins where user_id = p_user_id) then raise exception 'NO_ES_ADMIN'; end if;
+  if length(coalesce(p_password,'')) < 10 then raise exception 'CLAVE_CORTA'; end if;
+  update auth.users set encrypted_password = crypt(p_password, gen_salt('bf',10)), updated_at = now() where id = p_user_id;
+end $$;
+revoke all on function public.reset_admin_password(uuid,text) from public, anon;
+grant execute on function public.reset_admin_password(uuid,text) to authenticated;
