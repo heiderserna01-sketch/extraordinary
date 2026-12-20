@@ -195,7 +195,17 @@ const VIEWS = {
     const S = await getSettings();
     const F = [["business_name", "Nombre comercial"], ["whatsapp", "WhatsApp (con 57, sin +)"], ["instagram", "Instagram (URL)"], ["free_shipping_from", "Envío gratis desde (COP)"], ["shipping_cost", "Costo de envío (COP)"], ["low_stock_threshold", "Alerta de inventario bajo (unidades)"]];
     view.innerHTML = `<h2>Configuración</h2><form class="panel form" id="sf">${F.map(([k, l]) => `<label>${l}<input name="${k}" value="${esc(S[k] ?? "")}"></label>`).join("")}<div class="full"><button class="btn" type="submit">Guardar</button></div></form>
+      <form class="panel form" id="pf"><div class="full"><b>Cambiar contraseña</b></div>
+        <label>Contraseña actual<input name="cur" type="password" autocomplete="current-password" required></label>
+        <label>Nueva contraseña (mínimo 10 caracteres)<input name="n1" type="password" autocomplete="new-password" minlength="10" required></label>
+        <label>Repetir nueva contraseña<input name="n2" type="password" autocomplete="new-password" minlength="10" required></label>
+        <div class="full"><button class="btn" type="submit">Cambiar contraseña</button></div></form>
       <div class="panel"><b>Medios de pago</b><p>Contraentrega, transferencia, Nequi y Daviplata se coordinan por WhatsApp. El pago en línea con Wompi se activa en <code>app.js → CONFIG.wompi</code> (ver backend/README.md). Los pagos Wompi aprobados cambian el pedido a «pagado» solos cuando el webhook está configurado.</p></div>`;
+    $("#pf").onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target), cur = f.get("cur"), n1 = f.get("n1"), n2 = f.get("n2");
+      if (n1 !== n2) return toast("Las contraseñas nuevas no coinciden");
+      if (n1.length < 10) return toast("La nueva contraseña debe tener al menos 10 caracteres");
+      if (n1 === cur) return toast("La nueva contraseña debe ser distinta de la actual");
+      guard(async () => { try { await SB.changePassword(cur, n1); e.target.reset(); toast("Contraseña cambiada ✓"); } catch (er) { if (er.status === 400 || er.status === 422) return toast(/invalid login/i.test(er.message) ? "La contraseña actual no es correcta" : "No se pudo cambiar: " + er.message); throw er; } }); };
     $("#sf").onsubmit = (e) => { e.preventDefault(); guard(async () => { const f = new FormData(e.target); await SB.upsert("settings", F.map(([k]) => ({ key: k, value: String(f.get(k) ?? "").trim() })), "key"); toast("Configuración guardada ✓"); }); };
   },
 };

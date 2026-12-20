@@ -23,6 +23,11 @@
       sessionStorage.setItem(TOK, JSON.stringify({ access_token: d.access_token, refresh_token: d.refresh_token, user: d.user, t: Date.now() + (d.expires_in || 3600) * 1000 }));
       return d.user;
     },
+    async changePassword(current, next) {
+      const s = sess(); if (!s || !s.user) throw new Error("Sesión vencida");
+      await this.login(s.user.email, current); // confirma la contraseña actual
+      await req("/auth/v1/user", { method: "PUT", headers: hdr({ "Content-Type": "application/json" }), body: JSON.stringify({ password: next }) });
+    },
     logout() { sessionStorage.removeItem(TOK); },
     select(table, params) { return req("/rest/v1/" + table + "?" + qs(params), { headers: hdr() }); },
     insert(table, rows, minimal) { return req("/rest/v1/" + table, { method: "POST", headers: hdr({ "Content-Type": "application/json", Prefer: minimal ? "return=minimal" : "return=representation" }), body: JSON.stringify(rows) }); },
