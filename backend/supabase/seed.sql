@@ -98,22 +98,6 @@ insert into public.products(id,name,color,cat,gender,price,img,photo,badge,descr
 (120,'Olive Emblem','Verde militar','Clásicos','hombre',35000,'img/art52.jpg',true,'NUEVO','Camiseta oversize verde militar con sello circular EXTRAORDINARY · NO SIGAS EL MOLDE en la espalda.'),
 (121,'Wine Mega E','Vino','Clásicos','hombre',35000,'img/art53.jpg',true,'NUEVO','Camiseta oversize vino con la E. brújula grande al frente.'),
 (122,'Green Mega E','Verde','Clásicos','hombre',35000,'img/art54.jpg',true,'NUEVO','Camiseta oversize verde con la E. brújula grande al frente.'),
-(123,'Purple Mega E','Morado','Clásicos','hombre',35000,'img/art55.jpg',true,'NUEVO','Camiseta oversize morada con la E. brújula grande al frente.'),
-(5,'Carbon Wordmark','Carbón lavado','Wordmark','hombre',35000,'img/tee05.jpg',false,'TOP','Camiseta oversize con el logo y la palabra EXTRAORDINARY al frente. Tela suave, fresca y de alta durabilidad.'),
-(6,'Steel Wordmark','Azul acero','Wordmark','hombre',35000,'img/tee06.jpg',false,null,'Camiseta oversize con el logo y la palabra EXTRAORDINARY al frente. Tela suave, fresca y de alta durabilidad.'),
-(7,'Forest Wordmark','Verde bosque','Wordmark','hombre',35000,'img/tee07.jpg',false,null,'Camiseta oversize con el logo y la palabra EXTRAORDINARY al frente. Tela suave, fresca y de alta durabilidad.'),
-(8,'Lilac Wordmark','Lila','Wordmark','hombre',35000,'img/tee08.jpg',false,'NUEVO','Camiseta oversize con el logo y la palabra EXTRAORDINARY al frente. Tela suave, fresca y de alta durabilidad.'),
-(9,'Cream Vertical','Crema','Vertical','hombre',35000,'img/tee09.jpg',false,null,'Camiseta oversize con el logo vertical sobre el pecho. Hombro caído y corte boxy.'),
-(10,'Black Vertical','Negro','Vertical','hombre',35000,'img/tee10.jpg',false,'TOP','Camiseta oversize con el logo vertical sobre el pecho. Hombro caído y corte boxy.'),
-(13,'Black Mega E','Negro','Estampados','hombre',37000,'img/tee13.jpg',false,'NUEVO','Camiseta oversize negra con la E. gigante al frente y el nombre EXTRAORDINARY debajo.'),
-(14,'Cloud Tagline','Crema','Estampados','hombre',37000,'img/tee14.jpg',false,null,'Crema con el logo y la frase MORE THAN A BRAND en el pecho. Minimalista y limpia.'),
-(15,'Sport Stripe','Azul marino','Estampados','hombre',37000,'img/tee15.jpg',false,'NUEVO','Azul marino con el nombre y una franja verde lima atravesando el pecho.'),
-(16,'Lime Mega E','Carbón','Estampados','hombre',37000,'img/tee16.jpg',false,'TOP','Carbón lavado con la E. gigante en verde lima y el nombre de la marca. Llama la atención.'),
-(18,'Olive Seal','Verde militar','Estampados','hombre',37000,'img/tee18.jpg',false,null,'Verde militar con sello circular EXTRAORDINARY · MORE THAN A BRAND y la E. al centro.'),
-(19,'Split Duo','Azul acero y negro','Estampados','hombre',37000,'img/tee19.jpg',false,'LIMITADO','Diseño bicolor dividido a la mitad, con la E. en cada lado.'),
-(21,'Lilac Pocket','Lila','Estampados','hombre',37000,'img/tee21.jpg',false,null,'Lila con bolsillo en el pecho y el logo EXTRAORDINARY.'),
-(22,'Forest Badge','Verde bosque','Estampados','hombre',37000,'img/tee22.jpg',false,null,'Verde bosque con círculo verde lima, la E. y el nombre EXTRA al frente.'),
-(23,'Navy Spine','Azul marino','Estampados','hombre',37000,'img/tee23.jpg',false,null,'Azul marino con el nombre EXTRAORDINARY en vertical y la E. en verde lima.'),
-(24,'Lime Type','Negro','Estampados','hombre',37000,'img/tee24.jpg',false,'NUEVO','Negra con tipografía grande EXTRA / ORDINARY y la frase MORE THAN A BRAND.')
+(123,'Purple Mega E','Morado','Clásicos','hombre',35000,'img/art55.jpg',true,'NUEVO','Camiseta oversize morada con la E. brújula grande al frente.')
 on conflict (id) do nothing;
 select setval(pg_get_serial_sequence('public.products','id'), (select max(id) from public.products));

@@ -123,22 +123,6 @@ const PRODUCTS = [
   {id:121,name:"Wine Mega E",color:"Vino",cat:"Clásicos",price:PRECIO,img:"img/art53.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize vino con la E. brújula grande al frente."},
   {id:122,name:"Green Mega E",color:"Verde",cat:"Clásicos",price:PRECIO,img:"img/art54.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize verde con la E. brújula grande al frente."},
   {id:123,name:"Purple Mega E",color:"Morado",cat:"Clásicos",price:PRECIO,img:"img/art55.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize morada con la E. brújula grande al frente."},
-  {id:5, name:"Carbon Wordmark", color:"Carbón lavado",cat:"Wordmark",  price:PRECIO, badge:"TOP"},
-  {id:6, name:"Steel Wordmark",  color:"Azul acero",  cat:"Wordmark",   price:PRECIO},
-  {id:7, name:"Forest Wordmark", color:"Verde bosque",cat:"Wordmark",   price:PRECIO},
-  {id:8, name:"Lilac Wordmark",  color:"Lila",        cat:"Wordmark",   price:PRECIO, badge:"NUEVO"},
-  {id:9, name:"Cream Vertical",  color:"Crema",       cat:"Vertical",   price:PRECIO},
-  {id:10,name:"Black Vertical",  color:"Negro",       cat:"Vertical",   price:PRECIO, badge:"TOP"},
-  {id:13,name:"Black Mega E",color:"Negro",cat:"Estampados",price:PRECIO,badge:"NUEVO",desc:"Camiseta oversize negra con la E. gigante al frente y el nombre EXTRAORDINARY debajo."},
-  {id:14,name:"Cloud Tagline",color:"Crema",cat:"Estampados",price:PRECIO,desc:"Crema con el logo y la frase MORE THAN A BRAND en el pecho. Minimalista y limpia."},
-  {id:15,name:"Sport Stripe",color:"Azul marino",cat:"Estampados",price:PRECIO,badge:"NUEVO",desc:"Azul marino con el nombre y una franja verde lima atravesando el pecho."},
-  {id:16,name:"Lime Mega E",color:"Carbón",cat:"Estampados",price:PRECIO,badge:"TOP",desc:"Carbón lavado con la E. gigante en verde lima y el nombre de la marca. Llama la atención."},
-  {id:18,name:"Olive Seal",color:"Verde militar",cat:"Estampados",price:PRECIO,desc:"Verde militar con sello circular EXTRAORDINARY · MORE THAN A BRAND y la E. al centro."},
-  {id:19,name:"Split Duo",color:"Azul acero y negro",cat:"Estampados",price:PRECIO,badge:"LIMITADO",desc:"Diseño bicolor dividido a la mitad, con la E. en cada lado."},
-  {id:21,name:"Lilac Pocket",color:"Lila",cat:"Estampados",price:PRECIO,desc:"Lila con bolsillo en el pecho y el logo EXTRAORDINARY."},
-  {id:22,name:"Forest Badge",color:"Verde bosque",cat:"Estampados",price:PRECIO,desc:"Verde bosque con círculo verde lima, la E. y el nombre EXTRA al frente."},
-  {id:23,name:"Navy Spine",color:"Azul marino",cat:"Estampados",price:PRECIO,desc:"Azul marino con el nombre EXTRAORDINARY en vertical y la E. en verde lima."},
-  {id:24,name:"Lime Type",color:"Negro",cat:"Estampados",price:PRECIO,badge:"NUEVO",desc:"Negra con tipografía grande EXTRA / ORDINARY y la frase MORE THAN A BRAND."}
 ].map(p=>({...p,price:p.gender==="mujer"&&p.cat!=="Bodys y tops"?38000:(PRECIOS_CAT[p.cat]||PRECIO),img:p.img||`img/tee${String(p.id).padStart(2,"0")}.jpg`,sizes:p.gender==="mujer"?SIZES_W:SIZES,gender:p.gender||"hombre",desc:p.desc||DESC[p.cat]}));
 
 /* ====== ESTADO ====== */
