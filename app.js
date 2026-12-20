@@ -214,27 +214,51 @@ function loop(){clearInterval(st);st=setInterval(()=>showSlide((si+1)%slides.len
 $("#dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b){showSlide(+b.dataset.i);loop()}});
 showSlide(0);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)loop();
 
-/* ====== PRODUCTO ====== */
-function openProduct(id){
-  current=PRODUCTS.find(p=>p.id===id);size=null;
-  $("#mImg").src=current.img;$("#mImg").className=current.photo?"ph":"";$("#mImg").alt=current.name;
-  $("#mCat").textContent=(current.cat+" · "+current.color).toUpperCase();
-  $("#mName").textContent=current.name;
-  $("#mPrice").textContent=money(current.price);
-  $("#mDesc").textContent=current.desc;$("#mErr").textContent="";
-  paintSizes();$("#modal").hidden=false;document.body.style.overflow="hidden";
+/* ====== PRODUCTO (página de detalle: #/producto/ID) ====== */
+/* Datos reales del producto: llénalos y aparecerán en la ficha. Vacío = no se muestra. */
+const DETALLES={material:"",cuidado:"",corte:"Oversize",guiaTallas:null}; // guiaTallas: [["S","ancho cm","largo cm"],…]
+let qty=1,fromSite=false;
+const pageURL=id=>location.origin+location.pathname+"#/producto/"+id;
+function openProduct(id){fromSite=true;location.hash="#/producto/"+id}
+function showPdp(id){
+  const p=prod(id);if(!p){location.hash="";return}
+  current=p;size=null;qty=1;
+  $("#pImg").src=p.img;$("#pImg").alt=p.name+" — EXTRAORDINARY";$("#zoom").classList.remove("on");
+  $("#pCat").textContent=(p.cat+" · "+p.color).toUpperCase();$("#pName").textContent=p.name;
+  $("#pPrice").textContent=money(p.price);$("#pDesc").textContent=p.desc;$("#pErr").textContent="";$("#qVal").textContent=1;
+  const rows=[["Color",p.color],["Corte",DETALLES.corte],["Material",DETALLES.material],["Cuidado",DETALLES.cuidado]].filter(r=>r[1]);
+  $("#pSpecs").innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  paintSizes();
+  $("#crumbs").innerHTML=`<a href="#" data-x="home">Inicio</a> › <a href="#tienda" data-x="shop">${p.gender==="mujer"?"Mujer":"Hombre"}</a> › <a href="#tienda" data-x="cat" data-c="${p.cat}">${p.cat}</a> › <span>${p.name}</span>`;
+  $("#pSizeHelp").href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Hola! Tengo dudas con la talla de "+p.name);
+  $("#shWa").href="https://wa.me/?text="+encodeURIComponent(p.name+" — EXTRAORDINARY "+pageURL(p.id));
+  const rel=PRODUCTS.filter(x=>x.id!==p.id&&x.gender===p.gender);
+  const same=rel.filter(x=>x.cat===p.cat);$("#related").innerHTML=[...same,...rel.filter(x=>x.cat!==p.cat)].slice(0,4).map(card).join("");
+  document.title=p.name+" — EXTRAORDINARY";
+  let ld=document.getElementById("ldp");if(!ld){ld=document.createElement("script");ld.type="application/ld+json";ld.id="ldp";document.head.appendChild(ld)}
+  ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product",name:p.name,description:p.desc,color:p.color,image:new URL(p.img,location.href).href,brand:{"@type":"Brand",name:"EXTRAORDINARY"},offers:{"@type":"Offer",priceCurrency:"COP",price:p.price,url:pageURL(p.id)}});
+  $("#pdp").hidden=false;$("#pdp").scrollTop=0;document.body.style.overflow="hidden";
 }
-function paintSizes(){$("#mSizes").innerHTML=current.sizes.map(s=>`<button class="sz ${s===size?"on":""}" data-s="${s}">${s}</button>`).join("")}
-$("#mSizes").addEventListener("click",e=>{const b=e.target.closest(".sz");if(b){size=b.dataset.s;$("#mErr").textContent="";paintSizes()}});
-function closeModal(){$("#modal").hidden=true;document.body.style.overflow=""}
-$("#closeModal").onclick=closeModal;
-$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
-$("#addBtn").onclick=()=>{
-  if(!size){$("#mErr").textContent="Elige una talla para continuar.";return}
+function hidePdp(){if($("#pdp").hidden)return;$("#pdp").hidden=true;document.body.style.overflow="";document.title="EXTRAORDINARY — More than a brand";document.getElementById("ldp")?.remove()}
+function route(){const m=location.hash.match(/^#\/producto\/(\d+)/);m?showPdp(+m[1]):hidePdp()}
+window.addEventListener("hashchange",route);
+$("#pdpClose").onclick=()=>{if(fromSite){fromSite=false;history.back()}else location.hash=""};
+$("#crumbs").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();location.hash="";if(a.dataset.x==="cat"){setGender(current.gender);setFilter(a.dataset.c,true)}else if(a.dataset.x==="shop"){setGender(current.gender,true)}else scrollTo(0,0)});
+$("#related").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)});
+$("#zoom").addEventListener("click",e=>{$("#zoom").classList.toggle("on");const r=$("#zoom").getBoundingClientRect();$("#pImg").style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%"});
+$("#zoom").addEventListener("mousemove",e=>{if(!$("#zoom").classList.contains("on"))return;const r=$("#zoom").getBoundingClientRect();$("#pImg").style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%"});
+function paintSizes(){$("#pSizes").innerHTML=current.sizes.map(s=>`<button class="sz ${s===size?"on":""}" data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join("")}
+$("#pSizes").addEventListener("click",e=>{const b=e.target.closest(".sz");if(b){size=b.dataset.s;$("#pErr").textContent="";paintSizes()}});
+$("#qDec").onclick=()=>{qty=Math.max(1,qty-1);$("#qVal").textContent=qty};$("#qInc").onclick=()=>{qty=Math.min(10,qty+1);$("#qVal").textContent=qty};
+function addCurrent(){
+  if(!size){$("#pErr").textContent="Elige una talla para continuar.";$("#pSizes").scrollIntoView({block:"center",behavior:"smooth"});return false}
   const key=`${current.id}|${size}`,ex=cart.find(i=>i.key===key);
-  ex?ex.qty++:cart.push({key,id:current.id,size,qty:1});
-  save();renderCart();closeModal();toast("Agregado a la bolsa ✓");openCart();
-};
+  ex?ex.qty=Math.min(10,ex.qty+qty):cart.push({key,id:current.id,size,qty});
+  save();renderCart();return true;
+}
+$("#pAdd").onclick=()=>{if(addCurrent()){toast("Agregado al carrito ✓");openCart()}};
+$("#pBuy").onclick=()=>{if(addCurrent()){openCart();$("#checkout").hidden=false;$("#goBtn").textContent="ENVIAR PEDIDO POR WHATSAPP"}};
+$("#shCopy").onclick=async()=>{try{await navigator.clipboard.writeText(pageURL(current.id));toast("Enlace copiado ✓")}catch(e){toast("No se pudo copiar. Copia la dirección del navegador.")}};
 
 /* ====== BOLSA ====== */
 function totals(){
@@ -265,19 +289,32 @@ $("#cartItems").addEventListener("click",e=>{
 function openCart(){$("#drawer").classList.add("open");$("#overlay").hidden=false;$("#drawer").setAttribute("aria-hidden","false")}
 function closeCart(){$("#drawer").classList.remove("open");$("#overlay").hidden=true;$("#drawer").setAttribute("aria-hidden","true");$("#checkout").hidden=true;$("#goBtn").textContent="FINALIZAR PEDIDO"}
 $("#openCart").onclick=openCart;$("#closeCart").onclick=closeCart;$("#overlay").onclick=closeCart;
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeCart()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#drawer").classList.contains("open")&&!$("#pdp").hidden)$("#pdpClose").click();closeCart()}});
 
+const DEPS=["Amazonas","Antioquia","Arauca","Atlántico","Bogotá D.C.","Bolívar","Boyacá","Caldas","Caquetá","Casanare","Cauca","Cesar","Chocó","Córdoba","Cundinamarca","Guainía","Guaviare","Huila","La Guajira","Magdalena","Meta","Nariño","Norte de Santander","Putumayo","Quindío","Risaralda","San Andrés y Providencia","Santander","Sucre","Tolima","Valle del Cauca","Vaupés","Vichada"];
+$("#cDep").innerHTML+=DEPS.map(d=>`<option>${d}</option>`).join("");
+const FIELDS=["#cName","#cPhone","#cMail","#cDep","#cCity","#cAddr"];
+FIELDS.forEach(f=>$(f).addEventListener("input",()=>$(f).classList.remove("bad")));
 $("#goBtn").onclick=()=>{
   const co=$("#checkout");
   if(co.hidden){co.hidden=false;$("#goBtn").textContent="ENVIAR PEDIDO POR WHATSAPP";return}
-  const v=id=>$(id).value.trim(),name=v("#cName"),phone=v("#cPhone"),city=v("#cCity"),addr=v("#cAddr");
-  if(!name||!phone||!city||!addr){$("#cErr").textContent="Completa todos los datos de envío.";return}
+  const v=id=>$(id).value.trim(),name=v("#cName"),phone=v("#cPhone").replace(/[\s-]/g,""),mail=v("#cMail"),dep=v("#cDep"),city=v("#cCity"),addr=v("#cAddr"),note=v("#cNote"),pay=v("#cPay");
+  const bad=[];
+  if(name.split(/\s+/).length<2)bad.push(["#cName","Escribe tu nombre y apellido."]);
+  if(!/^(\+?57)?3\d{9}$/.test(phone))bad.push(["#cPhone","Escribe un celular colombiano válido (10 dígitos, empieza por 3)."]);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))bad.push(["#cMail","Escribe un correo válido."]);
+  if(!dep)bad.push(["#cDep","Selecciona el departamento."]);
+  if(city.length<2)bad.push(["#cCity","Escribe la ciudad."]);
+  if(addr.length<6)bad.push(["#cAddr","Escribe la dirección completa."]);
+  FIELDS.forEach(f=>$(f).classList.toggle("bad",bad.some(b=>b[0]===f)));
+  if(bad.length){$("#cErr").textContent=bad[0][1];$(bad[0][0]).focus();return}
   $("#cErr").textContent="";
   const t=totals();
   const lines=cart.map(i=>{const p=prod(i.id);return`• ${i.qty}x ${p.name} (${p.color}, talla ${i.size}) — ${money(p.price*i.qty)}`});
-  const msg=`Hola EXTRAORDINARY! Quiero hacer este pedido:\n\n${lines.join("\n")}\n\nSubtotal: ${money(t.sub)}\nEnvío: ${t.ship?money(t.ship):"Gratis"}\nTOTAL: ${money(t.total)}\n\nNombre: ${name}\nTeléfono: ${phone}\nCiudad: ${city}\nDirección: ${addr}`;
-  window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg),"_blank");
-  cart=[];save();renderCart();closeCart();toast("¡Pedido enviado! Te confirmamos por WhatsApp");
+  const msg=`Hola EXTRAORDINARY! Quiero hacer este pedido:\n\n${lines.join("\n")}\n\nSubtotal: ${money(t.sub)}\nEnvío: ${t.ship?money(t.ship):"Gratis"}\nTOTAL: ${money(t.total)}\n\nMedio de pago: ${pay}\n\nNombre: ${name}\nTeléfono: ${phone}\nCorreo: ${mail}\nDepartamento: ${dep}\nCiudad: ${city}\nDirección: ${addr}${note?"\nNota: "+note:""}`;
+  const w=window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg),"_blank");
+  if(!w){location.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg)}
+  cart=[];save();renderCart();closeCart();toast("Abrimos WhatsApp para enviar tu pedido ✓");
 };
-renderCart();
+renderCart();route();
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
