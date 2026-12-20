@@ -12,7 +12,7 @@ const COSTO_DOCENA = 200000, PERSONALIZACION = 40000, GANANCIA = 40000;
 const PRECIO = (COSTO_DOCENA + PERSONALIZACION) / 12 + GANANCIA;
 
 /* ====== PRODUCTOS (una camiseta por imagen de img/teeNN.jpg) ====== */
-const SIZES = ["S","M","L","XL"];
+const SIZES = ["S","M","L","XL"], SIZES_W = ["XS","S","M","L"];
 const DESC = {
   "Logo pecho":"Camiseta oversize 100% algodón premium con logo bordado en el pecho, etiqueta tejida en la manga y en el ruedo.",
   "Wordmark":"Camiseta oversize con el logo y la palabra EXTRAORDINARY al frente. Tela suave, fresca y de alta durabilidad.",
@@ -20,6 +20,34 @@ const DESC = {
   "Espalda":"Camiseta oversize con gran logo E. en la espalda. Una prenda que se nota desde cualquier lado."
 };
 const PRODUCTS = [
+  {id:37,name:"Varsity Bow",color:"Negro",cat:"Logo E.",gender:"mujer",price:PRECIO,img:"img/mujer01.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con la E. universitaria en rosa, un lazo y el nombre en letra cursiva."},
+  {id:38,name:"College Bow",color:"Blanco",cat:"Letras",gender:"mujer",price:PRECIO,img:"img/mujer02.jpg",photo:true,desc:"Crop top blanco con EXTRAORDINARY estilo universitario, EST. 2024 y un lazo."},
+  {id:39,name:"Pink Initial",color:"Rosa",cat:"Logo E.",gender:"mujer",price:PRECIO,img:"img/mujer03.jpg",photo:true,desc:"Camiseta oversize rosa con la E. y una estrella en el pecho. Simple y suave."},
+  {id:40,name:"Ribbon Bow",color:"Negro",cat:"Lazos",gender:"mujer",price:PRECIO,img:"img/mujer04.jpg",photo:true,badge:"TOP",desc:"Camiseta oversize negra con un gran lazo rosa y el nombre EXTRAORDINARY."},
+  {id:41,name:"Graffiti Star",color:"Blanco",cat:"Gráficos",gender:"mujer",price:PRECIO,img:"img/mujer05.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con EXTRAORDINARY en grafiti rosa y una estrella dibujada."},
+  {id:42,name:"Mini E",color:"Negro",cat:"Logo E.",gender:"mujer",price:PRECIO,img:"img/mujer06.jpg",photo:true,desc:"Crop top negro ajustado con una E. rosa pequeña y una estrella en el pecho."},
+  {id:43,name:"Orbit E",color:"Blanco",cat:"Logo E.",gender:"mujer",price:PRECIO,img:"img/mujer07.jpg",photo:true,desc:"Camiseta oversize blanca con la E. en órbita, EXTRAORDINARY y la frase DREAM BIG."},
+  {id:44,name:"Pink Mini Bow",color:"Rosa",cat:"Lazos",gender:"mujer",price:PRECIO,img:"img/mujer08.jpg",photo:true,desc:"Crop top rosa con EXTRAORDINARY y un lazo negro pequeño."},
+  {id:45,name:"Sketch Bow",color:"Negro",cat:"Lazos",gender:"mujer",price:PRECIO,img:"img/mujer09.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con un lazo rosa dibujado a mano y firma en cursiva."},
+  {id:46,name:"Pink College",color:"Rosa",cat:"Letras",gender:"mujer",price:PRECIO,img:"img/mujer10.jpg",photo:true,desc:"Camiseta rosa con EXTRAORDINARY universitario, EST. 2024 y una estrella."},
+  {id:47,name:"Orbit E Black",color:"Negro",cat:"Logo E.",gender:"mujer",price:PRECIO,img:"img/mujer11.jpg",photo:true,desc:"Crop top negro con la E. en órbita rosa y la frase MORE THAN A BRAND."},
+  {id:48,name:"Girls Support Girls",color:"Blanco",cat:"Gráficos",gender:"mujer",price:PRECIO,img:"img/mujer12.jpg",photo:true,badge:"LIMITADO",desc:"Estampado en la espalda con EXTRAORDINARY en grafiti, lazo y código de barras. GIRLS SUPPORT GIRLS."},
+  {id:49,name:"Chrome E",color:"Negro",cat:"Logo E.",gender:"mujer",price:PRECIO,img:"img/mujer13.jpg",photo:true,badge:"TOP",desc:"Camiseta oversize negra con una E. rosa metálica grande y el nombre EXTRAORDINARY."},
+  {id:50,name:"Back Bow",color:"Blanco",cat:"Lazos",gender:"mujer",price:PRECIO,img:"img/mujer14.jpg",photo:true,desc:"Estampado en la espalda con EXTRAORDINARY universitario y un lazo rosa. DREAM BIG, LOOK AMAZING."},
+  {id:51,name:"Script Pink",color:"Rosa",cat:"Letras",gender:"mujer",price:PRECIO,img:"img/mujer15.jpg",photo:true,desc:"Crop top rosa con Extraordinary en cursiva y una estrella pequeña."},
+  {id:52,name:"Piping E",color:"Negro",cat:"Logo E.",gender:"mujer",price:PRECIO,img:"img/mujer16.jpg",photo:true,desc:"Crop top negro con costuras rosas y la E. de la marca en el pecho."},
+  {id:53,name:"Varsity Star",color:"Blanco",cat:"Letras",gender:"mujer",price:PRECIO,img:"img/mujer17.jpg",photo:true,desc:"Camiseta oversize blanca con EXTRAORDINARY universitario y una estrella negra."},
+  {id:54,name:"Butterfly",color:"Negro",cat:"Gráficos",gender:"mujer",price:PRECIO,img:"img/mujer18.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con una mariposa rosa entre estrellas y el nombre de la marca."},
+  {id:55,name:"Orbit E White",color:"Blanco",cat:"Logo E.",gender:"mujer",price:PRECIO,img:"img/mujer19.jpg",photo:true,desc:"Camiseta oversize blanca con la E. en órbita y EXTRAORDINARY."},
+  {id:56,name:"Pink Statement",color:"Rosa",cat:"Letras",gender:"mujer",price:PRECIO,img:"img/mujer20.jpg",photo:true,desc:"Camiseta oversize rosa con EXTRAORDINARY y la frase MORE THAN A BRAND."},
+  {id:57,name:"Tiny Bow",color:"Negro",cat:"Lazos",gender:"mujer",price:PRECIO,img:"img/mujer21.jpg",photo:true,desc:"Crop top negro con un pequeño lazo rosa en el pecho."},
+  {id:58,name:"Varsity Crop",color:"Blanco",cat:"Letras",gender:"mujer",price:PRECIO,img:"img/mujer22.jpg",photo:true,desc:"Crop top blanco con EXTRAORDINARY universitario y una estrella negra."},
+  {id:59,name:"Star Back",color:"Negro",cat:"Gráficos",gender:"mujer",price:PRECIO,img:"img/mujer23.jpg",photo:true,badge:"NUEVO",desc:"Estampado en la espalda con una estrella rosa desgastada, la E. y firma en cursiva."},
+  {id:60,name:"Sketch Bow White",color:"Blanco",cat:"Lazos",gender:"mujer",price:PRECIO,img:"img/mujer24.jpg",photo:true,desc:"Camiseta blanca con un lazo rosa dibujado y Extraordinary en cursiva."},
+  {id:61,name:"Extra Ordinary Pink",color:"Rosa",cat:"Letras",gender:"mujer",price:PRECIO,img:"img/mujer25.jpg",photo:true,badge:"TOP",desc:"Camiseta oversize rosa con EXTRA / ORDINARY grande y la frase GIRLS SUPPORT GIRLS."},
+  {id:62,name:"Stitch E",color:"Negro",cat:"Logo E.",gender:"mujer",price:PRECIO,img:"img/mujer26.jpg",photo:true,desc:"Camiseta negra con costuras rosas y la E. de la marca."},
+  {id:63,name:"Script Heart",color:"Blanco",cat:"Letras",gender:"mujer",price:PRECIO,img:"img/mujer27.jpg",photo:true,desc:"Camiseta oversize blanca con Extraordinary en cursiva grande y un corazón."},
+  {id:64,name:"Bow Black",color:"Negro",cat:"Lazos",gender:"mujer",price:PRECIO,img:"img/mujer28.jpg",photo:true,desc:"Camiseta oversize negra con un lazo rosa y estrellas sobre el nombre EXTRAORDINARY."},
   {id:25,name:"Silver Dragon",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art01.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con un dragón plateado en el costado, estrellas y la E. de la marca en el pecho."},
   {id:26,name:"Sakura Bloom",color:"Blanco",cat:"Diseños",price:PRECIO,img:"img/art02.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con ramas de cerezo en el costado y el nombre EXTRAORDINARY al frente."},
   {id:27,name:"Silver Flame",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art03.jpg",photo:true,badge:"TOP",desc:"Camiseta oversize negra con llamas plateadas en el costado y la E. en el pecho."},
@@ -54,7 +82,7 @@ const PRODUCTS = [
   {id:22,name:"Forest Badge",color:"Verde bosque",cat:"Estampados",price:PRECIO,desc:"Verde bosque con círculo verde lima, la E. y el nombre EXTRA al frente."},
   {id:23,name:"Navy Spine",color:"Azul marino",cat:"Estampados",price:PRECIO,desc:"Azul marino con el nombre EXTRAORDINARY en vertical y la E. en verde lima."},
   {id:24,name:"Lime Type",color:"Negro",cat:"Estampados",price:PRECIO,badge:"NUEVO",desc:"Negra con tipografía grande EXTRA / ORDINARY y la frase MORE THAN A BRAND."}
-].map(p=>({...p,img:p.img||`img/tee${String(p.id).padStart(2,"0")}.jpg`,sizes:SIZES,desc:p.desc||DESC[p.cat]}));
+].map(p=>({...p,img:p.img||`img/tee${String(p.id).padStart(2,"0")}.jpg`,sizes:p.gender==="mujer"?SIZES_W:SIZES,gender:p.gender||"hombre",desc:p.desc||DESC[p.cat]}));
 
 /* ====== ESTADO ====== */
 const prod=id=>PRODUCTS.find(p=>p.id===id);
@@ -67,23 +95,27 @@ $("#year").textContent=new Date().getFullYear();
 $("#waLink").href=$("#waLink2").href="https://wa.me/"+CONFIG.whatsapp;
 
 /* ====== CATÁLOGO ====== */
-let query="",sortBy="feat";
+let query="",sortBy="feat",gender="todo";
 const card=p=>`
   <article class="card" data-id="${p.id}" tabindex="0">
-    <div class="art"><img class="${p.photo?"ph":""}" src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="flag">${p.badge==="NUEVO"?"Lo último":p.badge==="TOP"?"Más vendido":p.badge==="LIMITADO"?"Edición limitada":p.badge}</span>`:""}</div>
+    <div class="art${p.photo?" tall":""}"><img class="${p.photo?"ph":""}" src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="flag">${p.badge==="NUEVO"?"Lo último":p.badge==="TOP"?"Más vendido":p.badge==="LIMITADO"?"Edición limitada":p.badge}</span>`:""}</div>
     <div class="info">${p.badge==="NUEVO"?'<div class="tag">Lo último</div>':p.badge==="TOP"?'<div class="tag">Más vendido</div>':'<div class="tag">&nbsp;</div>'}<h3>${p.name}</h3><div class="sub2">${p.cat} · ${p.color}</div><div class="price">${money(p.price)}</div></div>
   </article>`;
 function renderFilters(){
-  const cats=["Todo",...new Set(PRODUCTS.map(p=>p.cat))];
+  const cats=["Todo",...new Set(PRODUCTS.filter(p=>gender==="todo"||p.gender===gender).map(p=>p.cat))];
+  if(!cats.includes(filter))filter="Todo";
   $("#filters").innerHTML=cats.map(c=>`<button class="chip ${c===filter?"on":""}" data-c="${c}">${c}</button>`).join("");
 }
 function renderGrid(){
-  let list=PRODUCTS.filter(p=>(filter==="Todo"||p.cat===filter)&&(!query||(p.name+" "+p.color+" "+p.cat+" "+p.desc).toLowerCase().includes(query)));
+  let list=PRODUCTS.filter(p=>(gender==="todo"||p.gender===gender)&&(filter==="Todo"||p.cat===filter)&&(!query||(p.name+" "+p.color+" "+p.cat+" "+p.desc).toLowerCase().includes(query)));
   if(sortBy==="az")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
   if(sortBy==="za")list=[...list].sort((a,b)=>b.name.localeCompare(a.name));
   $("#grid").innerHTML=list.map(card).join("");
   $("#count").textContent=`(${list.length})`;$("#none").hidden=list.length>0;
 }
+function setGender(g,scroll){gender=g;document.querySelectorAll("#gender button").forEach(b=>b.classList.toggle("on",b.dataset.g===g));renderFilters();renderGrid();if(scroll)$("#tienda").scrollIntoView({behavior:"smooth"})}
+document.querySelectorAll("#gender button").forEach(b=>b.addEventListener("click",()=>setGender(b.dataset.g)));
+document.querySelectorAll("[data-gender]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();setGender(a.dataset.gender,true)}));
 function setFilter(c,scroll){filter=c;renderFilters();renderGrid();if(scroll)$("#tienda").scrollIntoView({behavior:"smooth"})}
 renderFilters();renderGrid();
 $("#filters").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c)setFilter(c.dataset.c)});
@@ -97,15 +129,18 @@ for(const id of ["#grid","#newRow"]){
 $("#newRow").innerHTML=[...PRODUCTS].sort((a,b)=>(b.badge?1:0)-(a.badge?1:0)||b.id-a.id).slice(0,10).map(card).join("");
 /* Compra por estilo */
 const TILES=[["Logo pecho",2],["Wordmark",5],["Vertical",10],["Espalda",12],["Estampados",16],["Diseños",25]];
-$("#tiles").innerHTML=TILES.map(([c,id])=>`<a class="tile" href="#tienda" data-go="${c}"><img src="${prod(id).img}" alt="${c}" loading="lazy"><span>${c}</span></a>`).join("");
-$("#tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t){e.preventDefault();setFilter(t.dataset.go,true)}});
+$("#tiles").innerHTML=`<a class="tile" href="#tienda" data-gender="mujer"><img src="img/mujer04.jpg" alt="Mujer" loading="lazy"><span>Mujer</span></a>`+TILES.map(([c,id])=>`<a class="tile" href="#tienda" data-go="${c}"><img src="${prod(id).img}" alt="${c}" loading="lazy"><span>${c}</span></a>`).join("");
+$("#tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;e.preventDefault();if(t.dataset.gender){setGender(t.dataset.gender,true)}else{setGender("todo");setFilter(t.dataset.go,true)}});
 /* Compra el look */
-$("#lookRow").innerHTML=PRODUCTS.filter(p=>p.photo).map(p=>`<div class="look-card" data-id="${p.id}"><img src="${p.img}" alt="Look ${p.name}" loading="lazy"><div class="lbl"><span>${p.name}</span><i>→</i></div></div>`).join("");
-$("#lookRow").addEventListener("click",e=>{const t=e.target.closest(".look-card");if(t)openProduct(+t.dataset.id)});
+const lookHTML=p=>`<div class="look-card" data-id="${p.id}"><img src="${p.img}" alt="Look ${p.name}" loading="lazy"><div class="lbl"><span>${p.name}</span><i>→</i></div></div>`;
+$("#lookRow").innerHTML=PRODUCTS.filter(p=>p.photo&&p.gender==="hombre").map(lookHTML).join("");
+$("#lookRowW").innerHTML=PRODUCTS.filter(p=>p.photo&&p.gender==="mujer").map(lookHTML).join("");
+for(const id of ["#lookRow","#lookRowW"])$(id).addEventListener("click",e=>{const t=e.target.closest(".look-card");if(t)openProduct(+t.dataset.id)});
 /* Carruseles */
 const scrollBy=(el,d)=>el.scrollBy({left:d*el.clientWidth*.8,behavior:"smooth"});
 $("#pv").onclick=()=>scrollBy($("#newRow"),-1);$("#nx").onclick=()=>scrollBy($("#newRow"),1);
 $("#lpv").onclick=()=>scrollBy($("#lookRow"),-1);$("#lnx").onclick=()=>scrollBy($("#lookRow"),1);
+$("#wpv").onclick=()=>scrollBy($("#lookRowW"),-1);$("#wnx").onclick=()=>scrollBy($("#lookRowW"),1);
 /* Hero: cambia de look cada 5 s */
 const slides=[...document.querySelectorAll(".slide")];let si=0,st;
 $("#dots").innerHTML=slides.map((_,i)=>`<button data-i="${i}" aria-label="Foto ${i+1}"></button>`).join("");

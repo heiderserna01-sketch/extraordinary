@@ -134,3 +134,12 @@ img.ph{object-position:50% 16%}
 .tiles{grid-template-columns:repeat(6,1fr)}
 @media(max-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}.slide{grid-template-columns:repeat(2,1fr)}.slide img:nth-child(n+3){display:none}}
+
+.gender{display:flex;gap:28px;margin:0 0 6px}
+.gender button{background:none;border:0;border-bottom:3px solid transparent;font:800 26px 'Barlow Condensed';text-transform:uppercase;padding:4px 0;cursor:pointer;color:#8a8a8a}
+.gender button.on,.gender button:hover{color:var(--ink);border-color:var(--ink)}
+.tiles{grid-template-columns:repeat(7,1fr)}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+.art.tall{aspect-ratio:4/5}

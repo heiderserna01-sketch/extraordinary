@@ -19,6 +19,7 @@
   <nav class="menu">
     <a href="#nuevo">Lo nuevo</a>
     <a href="#estilos">Estilos</a>
+    <a href="#tienda" data-gender="mujer">Mujer</a>
     <a href="#looks">Looks</a>
     <a href="#tienda">Camisetas</a>
     <a href="#nosotros">Nosotros</a>
@@ -32,7 +33,9 @@
 
 <section class="hero" id="hero">
   <div class="slide on"><img src="img/art01.jpg" alt="Modelo con camiseta Extraordinary"><img src="img/art02.jpg" alt="Modelo con camiseta Extraordinary"><img src="img/art03.jpg" alt="Modelo con camiseta Extraordinary"><img src="img/art04.jpg" alt="Modelo con camiseta Extraordinary"></div>
+  <div class="slide"><img src="img/mujer04.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/mujer13.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/mujer18.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/mujer28.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"></div>
   <div class="slide"><img src="img/art05.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/art06.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/art07.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/art08.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"></div>
+  <div class="slide"><img src="img/mujer02.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/mujer05.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/mujer07.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/mujer25.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"></div>
   <div class="slide"><img src="img/art09.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/art10.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/art11.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"><img src="img/art12.jpg" alt="Modelo con camiseta Extraordinary" loading="lazy"></div>
   <div class="hero-shade"></div>
   <div class="hero-in">
@@ -59,8 +62,14 @@
   <div class="scroller looks" id="lookRow"></div>
 </section>
 
+<section class="blk" id="looks-mujer">
+  <div class="blk-head"><h2>LOOKS MUJER</h2><div class="arrows"><button id="wpv" aria-label="Anterior">←</button><button id="wnx" aria-label="Siguiente">→</button></div></div>
+  <div class="scroller looks" id="lookRowW"></div>
+</section>
+
 <section class="blk" id="tienda">
   <div class="blk-head"><h2>TODAS LAS CAMISETAS <small id="count"></small></h2></div>
+  <div class="gender" id="gender"><button class="on" data-g="todo">Todo</button><button data-g="hombre">Hombre</button><button data-g="mujer">Mujer</button></div>
   <div class="bar">
     <div class="filters" id="filters"></div>
     <select id="sort" aria-label="Ordenar"><option value="feat">Destacados</option><option value="az">Nombre A–Z</option><option value="za">Nombre Z–A</option></select>
