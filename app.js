@@ -160,9 +160,34 @@ function renderGrid(){
   if(sortBy==="pd")list=[...list].sort((a,b)=>b.price-a.price||b.id-a.id);
   $("#grid").innerHTML=list.map(card).join("");
   $("#count").textContent=`(${list.length})`;$("#none").hidden=list.length>0;
+  renderActive();
   if($("#fShow"))$("#fShow").textContent=`Ver ${list.length} producto${list.length===1?"":"s"}`;
 }
-function setGender(g,scroll){gender=g;document.querySelectorAll("#gender button").forEach(b=>b.classList.toggle("on",b.dataset.g===g));renderFilters();renderGrid();if(scroll)$("#tienda").scrollIntoView({behavior:"smooth"})}
+function activeList(){
+  const L=[];
+  if(gender!=="todo")L.push(["g",gender==="mujer"?"Mujer":"Hombre"]);
+  if(filter!=="Todo")L.push(["c",filter]);
+  if(fSize)L.push(["s","Talla "+fSize]);
+  if(fColor)L.push(["k","Color "+fColor]);
+  if(fPrice)L.push(["p",{a:"Hasta $36.000",b:"$36.000 – $38.000",c:"Más de $38.000"}[fPrice]]);
+  if(query)L.push(["q","Búsqueda: "+query]);
+  return L;
+}
+function renderActive(){
+  const L=activeList(),el=$("#active");
+  el.innerHTML=L.length?L.map(([k,t])=>`<button type="button" class="af" data-k="${k}">${t} ✕</button>`).join("")+`<button type="button" class="clear" data-k="all">Limpiar todo</button>`:"";
+  const ob=$("#openFilters");if(ob)ob.textContent=L.length?`☰ Filtrar (${L.length})`:"☰ Filtrar";
+}
+function clearFilter(k){
+  if(k==="all"||k==="g"){gender="todo";document.querySelectorAll("#gender button").forEach(b=>b.classList.toggle("on",b.dataset.g==="todo"))}
+  if(k==="all"||k==="c")filter="Todo";
+  if(k==="all"||k==="s"){fSize="";$("#fSize").value=""}
+  if(k==="all"||k==="k"){fColor="";$("#fColor").value=""}
+  if(k==="all"||k==="p"){fPrice="";$("#fPrice").value=""}
+  if(k==="all"||k==="q"){query="";$("#q").value=""}
+  renderFilters();renderGrid();
+}
+function setGender(g,scroll){gender=g;filter="Todo";document.querySelectorAll("#gender button").forEach(b=>b.classList.toggle("on",b.dataset.g===g));renderFilters();renderGrid();if(scroll)$("#tienda").scrollIntoView({behavior:"smooth"})}
 document.querySelectorAll("#gender button").forEach(b=>b.addEventListener("click",()=>setGender(b.dataset.g)));
 document.querySelectorAll("[data-gender]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();setGender(a.dataset.gender,true)}));
 function setFilter(c,scroll){filter=c;renderFilters();renderGrid();if(scroll)$("#tienda").scrollIntoView({behavior:"smooth"})}
@@ -173,7 +198,7 @@ $("#fSize").innerHTML+=["XS","S","M","L","XL"].map(s=>`<option>${s}</option>`).j
 $("#fColor").innerHTML+=uniq(PRODUCTS.map(p=>p.color)).sort().map(c=>`<option>${c}</option>`).join("");
 const fMap={fSize:v=>fSize=v,fColor:v=>fColor=v,fPrice:v=>fPrice=v};
 for(const id in fMap)$("#"+id).addEventListener("change",e=>{fMap[id](e.target.value);renderGrid()});
-$("#fClear").onclick=()=>{fSize=fColor=fPrice="";query="";$("#q").value="";["fSize","fColor","fPrice"].forEach(i=>$("#"+i).value="");setFilter("Todo")};
+$("#fClear").onclick=()=>clearFilter("all");
 $("#filters").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c)setFilter(c.dataset.c)});
 const sug=document.createElement("div");sug.className="sug";sug.hidden=true;$("#q").parentElement.appendChild(sug);
 $("#q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderGrid();
@@ -191,8 +216,11 @@ const setFP=o=>{document.body.classList.toggle("fp-open",o);$("#burger").setAttr
 mq.addEventListener("change",placeFilters);placeFilters();
 $("#burger").addEventListener("click",()=>setFP(!document.body.classList.contains("fp-open")));
 $("#openFilters").onclick=()=>setFP(true);
-$("#fpOv").onclick=$("#fpX").onclick=$("#fShow").onclick=()=>setFP(false);
-$("#fpClear").onclick=()=>$("#fClear").click();
+const closeFP=()=>{setFP(false);setTimeout(()=>$("#tienda").scrollIntoView({behavior:"smooth"}),60)};
+$("#fpOv").onclick=$("#fpX").onclick=$("#fShow").onclick=closeFP;
+$("#active").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)clearFilter(b.dataset.k)});
+$("#noneClear").onclick=()=>clearFilter("all");
+$("#fpClear").onclick=()=>clearFilter("all");
 const goTop=e=>{e&&e.preventDefault();scrollTo({top:0,behavior:"smooth"})};
 $("#toTop").onclick=$("#footTop").onclick=goTop;
 addEventListener("scroll",()=>{$("#toTop").hidden=scrollY<700},{passive:true});
