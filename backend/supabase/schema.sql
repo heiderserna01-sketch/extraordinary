@@ -197,7 +197,12 @@ end $$;
 revoke all on function public.create_order(jsonb), public.validate_coupon(text,integer), public.cancel_order(uuid),
   public.coupon_discount(text,integer), public.get_setting(text,integer) from public;
 grant execute on function public.create_order(jsonb), public.validate_coupon(text,integer) to anon, authenticated;
-grant execute on function public.cancel_order(uuid), public.is_admin() to authenticated;
+grant execute on function public.cancel_order(uuid) to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+-- Supabase concede EXECUTE a anon/authenticated por defecto: cerrar funciones internas explícitamente.
+revoke execute on function public.coupon_discount(text,integer), public.get_setting(text,integer) from anon, authenticated;
+revoke execute on function public.cancel_order(uuid) from anon;
+-- is_admin() debe seguir ejecutable por anon: las políticas RLS de lectura lo evalúan con el rol del visitante.
 grant select on public.products, public.settings, public.stock_public to anon, authenticated;
 grant select on public.admins to authenticated;
 grant select, insert, update, delete on public.products, public.stock, public.coupons, public.settings, public.orders, public.order_items to authenticated;
