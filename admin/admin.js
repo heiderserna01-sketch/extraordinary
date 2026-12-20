@@ -7,7 +7,7 @@ const SIZES = ["S", "M", "L", "XL"], SIZES_W = ["XS", "S", "M", "L"];
 const STATUS = ["pendiente", "pagado", "enviado", "entregado", "cancelado"];
 let tt; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); }
 const view = $("#view");
-const TABS = [["reportes", "Reportes"], ["productos", "Productos"], ["inventario", "Inventario"], ["pedidos", "Pedidos"], ["clientes", "Clientes"], ["promos", "Promociones"], ["suscriptores", "Suscriptores"], ["config", "Configuración"]];
+const TABS = [["reportes", "Reportes"], ["productos", "Productos"], ["inventario", "Inventario"], ["pedidos", "Pedidos"], ["clientes", "Clientes"], ["promos", "Promociones"], ["suscriptores", "Suscriptores"], ["admins", "Administradores"], ["config", "Configuración"]];
 let tab = "reportes", cache = {};
 
 async function guard(fn) { try { return await fn(); } catch (e) { if (e.status === 401 || /JWT/i.test(e.message)) { SB.logout(); location.reload(); return; } toast("Error: " + e.message); console.error(e); } }
@@ -188,6 +188,22 @@ const VIEWS = {
     $("#csv").onclick = () => { const q = (v) => '"' + String(v).replace(/"/g, '""').replace(/^[=+\-@]/, "'$&") + '"';
       const blob = new Blob(["\ufeffcorreo,fecha\n" + ss.map((s) => q(s.email) + "," + q(s.created_at)).join("\n")], { type: "text/csv" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "suscriptores.csv"; a.click(); };
+  },
+
+  /* ===== ADMINISTRADORES ===== */
+  async admins() {
+    const as = await SB.rpc("list_admins");
+    view.innerHTML = `<h2>Administradores (${as.length})</h2>
+      <div class="panel"><table><thead><tr><th>Correo</th><th>Desde</th><th></th></tr></thead><tbody>${as.map((a) => `<tr><td>${esc(a.email)}${a.is_me ? ' <span class="pill">tú</span>' : ""}</td><td>${fdate(a.created_at)}</td><td>${a.is_me ? "" : `<button class="btn sm danger" data-r="${esc(a.user_id)}" data-m="${esc(a.email)}">Quitar acceso</button>`}</td></tr>`).join("")}</tbody></table></div>
+      <form class="panel form" id="af"><div class="full"><b>Agregar administrador</b><p>Crea una cuenta con acceso total al panel. Si el correo ya tiene cuenta, solo se le da acceso. Entrégale la contraseña por un canal privado y pídele que la cambie en Configuración.</p></div>
+        <label>Correo<input name="email" type="email" autocomplete="off" required></label>
+        <label>Contraseña temporal (mínimo 10 caracteres)<input name="pw" type="text" autocomplete="off" minlength="10"></label>
+        <div class="full"><button class="btn" type="submit">Agregar administrador</button></div></form>`;
+    $("#af").onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target), email = String(f.get("email")).trim(), pw = String(f.get("pw") || "");
+      guard(async () => { try { const r = await SB.rpc("create_admin", { p_email: email, p_password: pw }); toast(r === "creado" ? "Administrador creado ✓" : "Acceso concedido ✓"); go("admins"); }
+        catch (er) { const m = er.message || ""; if (/CLAVE_CORTA/.test(m)) return toast("La contraseña debe tener al menos 10 caracteres"); if (/CORREO_INVALIDO/.test(m)) return toast("Correo no válido"); throw er; } }); };
+    view.querySelector("tbody").onclick = (e) => { const b = e.target.closest("[data-r]"); if (!b) return;
+      guard(async () => { if (!confirm("¿Quitar el acceso de administrador a " + b.dataset.m + "?")) return; await SB.rpc("remove_admin", { p_user_id: b.dataset.r }); toast("Acceso retirado"); go("admins"); }); };
   },
 
   /* ===== CONFIGURACIÓN ===== */

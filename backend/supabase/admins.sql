@@ -1,0 +1,45 @@
+-- ===== Gestión de administradores (solo un admin puede usarlas) =====
+create extension if not exists pgcrypto with schema extensions;
+
+create or replace function public.list_admins()
+returns table(user_id uuid, email text, created_at timestamptz, is_me boolean)
+language plpgsql security definer set search_path = public, auth as $$
+begin
+  if not public.is_admin() then raise exception 'NO_AUTORIZADO'; end if;
+  return query select a.user_id, u.email::text, u.created_at, a.user_id = auth.uid()
+    from public.admins a join auth.users u on u.id = a.user_id order by u.created_at;
+end $$;
+
+create or replace function public.create_admin(p_email text, p_password text)
+returns text language plpgsql security definer set search_path = public, auth, extensions as $$
+declare v_email text := lower(btrim(p_email)); v_id uuid;
+begin
+  if not public.is_admin() then raise exception 'NO_AUTORIZADO'; end if;
+  if v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'CORREO_INVALIDO'; end if;
+  select id into v_id from auth.users where lower(email) = v_email;
+  if v_id is not null then
+    insert into public.admins(user_id) values (v_id) on conflict do nothing;
+    return 'existente';
+  end if;
+  if length(coalesce(p_password,'')) < 10 then raise exception 'CLAVE_CORTA'; end if;
+  v_id := gen_random_uuid();
+  insert into auth.users (instance_id,id,aud,role,email,encrypted_password,email_confirmed_at,
+    raw_app_meta_data,raw_user_meta_data,created_at,updated_at,confirmation_token,recovery_token,email_change,email_change_token_new)
+  values ('00000000-0000-0000-0000-000000000000',v_id,'authenticated','authenticated',v_email,
+    crypt(p_password, gen_salt('bf')),now(),'{"provider":"email","providers":["email"]}','{}',now(),now(),'','','','');
+  insert into auth.identities (id,user_id,provider_id,identity_data,provider,last_sign_in_at,created_at,updated_at)
+  values (gen_random_uuid(),v_id,v_id::text,jsonb_build_object('sub',v_id::text,'email',v_email,'email_verified',true),'email',now(),now(),now());
+  insert into public.admins(user_id) values (v_id);
+  return 'creado';
+end $$;
+
+create or replace function public.remove_admin(p_user_id uuid)
+returns void language plpgsql security definer set search_path = public, auth as $$
+begin
+  if not public.is_admin() then raise exception 'NO_AUTORIZADO'; end if;
+  if p_user_id = auth.uid() then raise exception 'NO_PUEDES_QUITARTE'; end if;
+  delete from public.admins where user_id = p_user_id;
+end $$;
+
+revoke all on function public.list_admins(), public.create_admin(text,text), public.remove_admin(uuid) from public, anon;
+grant execute on function public.list_admins(), public.create_admin(text,text), public.remove_admin(uuid) to authenticated;
