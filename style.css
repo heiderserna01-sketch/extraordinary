@@ -146,3 +146,5 @@ img.ph{object-position:50% 16%}
 
 .logo img{height:54px;width:auto;display:block}
 @media(max-width:640px){.logo img{height:44px}}
+
+.ig{display:grid;place-items:center;width:40px;height:40px;color:inherit}.ig:hover{color:var(--lime,#c6ff3d);background:#111;border-radius:50%}
