@@ -199,17 +199,17 @@ const VIEWS = {
 
   /* ===== ADMINISTRADORES ===== */
   async admins() {
-    const as = await SB.rpc("list_admins");
+    const as = await SB.rpc("list_admins"), sup = (as.find((a) => a.is_me) || {}).role === "super";
     view.innerHTML = `<h2>Administradores (${as.length})</h2>
-      <div class="panel"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Desde</th><th></th></tr></thead><tbody>${as.map((a) => `<tr><td><b>${esc(a.name || "—")}</b>${a.is_me ? ' <span class="pill">tú</span>' : ""}</td><td>${esc(a.email)}</td><td>${fdate(a.created_at)}</td><td class="row">${a.is_me ? "" : `<button class="btn sm ghost" data-p="${esc(a.user_id)}" data-m="${esc(a.name || a.email)}">Nueva contraseña</button>`}<button class="btn sm ghost" data-n="${esc(a.user_id)}" data-v="${esc(a.name || "")}">Editar nombre</button>${a.is_me ? "" : `<button class="btn sm danger" data-r="${esc(a.user_id)}" data-m="${esc(a.name || a.email)}">Quitar acceso</button>`}</td></tr>`).join("")}</tbody></table></div>
-      <form class="panel form" id="af"><div class="full"><b>Agregar administrador</b><p>Crea una cuenta con acceso total al panel. Si el correo ya tiene cuenta, solo se le da acceso. Entrégale la contraseña por un canal privado y pídele que la cambie en Configuración.</p></div>
+      <div class="panel"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Desde</th><th></th></tr></thead><tbody>${as.map((a) => `<tr><td><b>${esc(a.name || "—")}</b>${a.is_me ? ' <span class="pill">tú</span>' : ""}${a.role === "super" ? ' <span class="pill st-entregado">Súper admin</span>' : ""}</td><td>${esc(a.email)}</td><td>${fdate(a.created_at)}</td><td class="row">${!sup || a.is_me ? "" : `<button class="btn sm ghost" data-p="${esc(a.user_id)}" data-m="${esc(a.name || a.email)}">Nueva contraseña</button>`}${sup || a.is_me ? `<button class="btn sm ghost" data-n="${esc(a.user_id)}" data-v="${esc(a.name || "")}">Editar nombre</button>` : ""}${!sup || a.is_me ? "" : `<button class="btn sm danger" data-r="${esc(a.user_id)}" data-m="${esc(a.name || a.email)}">Quitar acceso</button>`}</td></tr>`).join("")}</tbody></table></div>
+      ${sup ? `<form class="panel form" id="af"><div class="full"><b>Agregar administrador</b><p>Crea una cuenta con acceso total al panel. Si el correo ya tiene cuenta, solo se le da acceso. Entrégale la contraseña por un canal privado y pídele que la cambie en Configuración.</p></div>
         <label>Nombre<input name="name" type="text" maxlength="60" autocomplete="off" placeholder="Ej: Ana Pérez" required></label>
         <label>Correo<input name="email" type="email" autocomplete="off" required></label>
         <label>Contraseña temporal (mínimo 10 caracteres, sin espacios)<input name="pw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" minlength="10" required></label>
-        <div class="full"><button class="btn" type="submit">Agregar administrador</button></div></form>`;
-    $("#af").onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target), email = String(f.get("email")).trim(), nm = String(f.get("name")).trim(), pw = String(f.get("pw") || "").trim();
+        <div class="full"><button class="btn" type="submit">Agregar administrador</button></div></form>` : `<div class="panel"><b>Solo el súper administrador puede agregar o quitar accesos.</b></div>`}`;
+    if (sup) $("#af").onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target), email = String(f.get("email")).trim(), nm = String(f.get("name")).trim(), pw = String(f.get("pw") || "").trim();
       guard(async () => { try { const r = await SB.rpc("create_admin", { p_email: email, p_password: pw, p_name: nm }); toast(r === "creado" ? "Administrador creado ✓" : "Acceso concedido ✓"); go("admins"); }
-        catch (er) { const m = er.message || ""; if (/CLAVE_CORTA/.test(m)) return toast("La contraseña debe tener al menos 10 caracteres"); if (/CORREO_INVALIDO/.test(m)) return toast("Correo no válido"); throw er; } }); };
+        catch (er) { const m = er.message || ""; if (/SOLO_SUPER_ADMIN/.test(m)) return toast("Solo el súper administrador puede hacer esto"); if (/CLAVE_CORTA/.test(m)) return toast("La contraseña debe tener al menos 10 caracteres"); if (/CORREO_INVALIDO/.test(m)) return toast("Correo no válido"); throw er; } }); };
     view.querySelector("tbody").onclick = (e) => {
       const n = e.target.closest("[data-n]");
       if (n) { const v = prompt("Nombre del administrador:", n.dataset.v); if (v === null) return;
