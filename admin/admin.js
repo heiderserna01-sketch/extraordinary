@@ -29,6 +29,7 @@ $("#out").onclick = () => { SB.logout(); location.reload(); };
 function start() {
   $("#login").hidden = true; $("#app").hidden = false;
   const s = SB.session(); if (s && s.user) $("#who").textContent = s.user.email;
+  guard(async () => { const me = (await SB.rpc("list_admins")).find((a) => a.is_me); if (me && me.name) $("#who").textContent = me.name; });
   $("#tabs").innerHTML = TABS.map(([k, l]) => `<button data-t="${k}">${l}</button>`).join("");
   $("#tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) go(b.dataset.t); };
   go("reportes");
@@ -200,15 +201,20 @@ const VIEWS = {
   async admins() {
     const as = await SB.rpc("list_admins");
     view.innerHTML = `<h2>Administradores (${as.length})</h2>
-      <div class="panel"><table><thead><tr><th>Correo</th><th>Desde</th><th></th></tr></thead><tbody>${as.map((a) => `<tr><td>${esc(a.email)}${a.is_me ? ' <span class="pill">tú</span>' : ""}</td><td>${fdate(a.created_at)}</td><td>${a.is_me ? "" : `<button class="btn sm danger" data-r="${esc(a.user_id)}" data-m="${esc(a.email)}">Quitar acceso</button>`}</td></tr>`).join("")}</tbody></table></div>
+      <div class="panel"><table><thead><tr><th>Nombre</th><th>Correo</th><th>Desde</th><th></th></tr></thead><tbody>${as.map((a) => `<tr><td><b>${esc(a.name || "—")}</b>${a.is_me ? ' <span class="pill">tú</span>' : ""}</td><td>${esc(a.email)}</td><td>${fdate(a.created_at)}</td><td class="row"><button class="btn sm ghost" data-n="${esc(a.user_id)}" data-v="${esc(a.name || "")}">Editar nombre</button>${a.is_me ? "" : `<button class="btn sm danger" data-r="${esc(a.user_id)}" data-m="${esc(a.name || a.email)}">Quitar acceso</button>`}</td></tr>`).join("")}</tbody></table></div>
       <form class="panel form" id="af"><div class="full"><b>Agregar administrador</b><p>Crea una cuenta con acceso total al panel. Si el correo ya tiene cuenta, solo se le da acceso. Entrégale la contraseña por un canal privado y pídele que la cambie en Configuración.</p></div>
+        <label>Nombre<input name="name" type="text" maxlength="60" autocomplete="off" placeholder="Ej: Ana Pérez" required></label>
         <label>Correo<input name="email" type="email" autocomplete="off" required></label>
         <label>Contraseña temporal (mínimo 10 caracteres)<input name="pw" type="text" autocomplete="off" minlength="10"></label>
         <div class="full"><button class="btn" type="submit">Agregar administrador</button></div></form>`;
-    $("#af").onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target), email = String(f.get("email")).trim(), pw = String(f.get("pw") || "");
-      guard(async () => { try { const r = await SB.rpc("create_admin", { p_email: email, p_password: pw }); toast(r === "creado" ? "Administrador creado ✓" : "Acceso concedido ✓"); go("admins"); }
+    $("#af").onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target), email = String(f.get("email")).trim(), nm = String(f.get("name")).trim(), pw = String(f.get("pw") || "");
+      guard(async () => { try { const r = await SB.rpc("create_admin", { p_email: email, p_password: pw, p_name: nm }); toast(r === "creado" ? "Administrador creado ✓" : "Acceso concedido ✓"); go("admins"); }
         catch (er) { const m = er.message || ""; if (/CLAVE_CORTA/.test(m)) return toast("La contraseña debe tener al menos 10 caracteres"); if (/CORREO_INVALIDO/.test(m)) return toast("Correo no válido"); throw er; } }); };
-    view.querySelector("tbody").onclick = (e) => { const b = e.target.closest("[data-r]"); if (!b) return;
+    view.querySelector("tbody").onclick = (e) => {
+      const n = e.target.closest("[data-n]");
+      if (n) { const v = prompt("Nombre del administrador:", n.dataset.v); if (v === null) return;
+        return guard(async () => { await SB.rpc("set_admin_name", { p_user_id: n.dataset.n, p_name: v }); toast("Nombre guardado ✓"); const me = as.find((a) => a.user_id === n.dataset.n); if (me && me.is_me) $("#who").textContent = v.trim() || me.email; go("admins"); }); }
+      const b = e.target.closest("[data-r]"); if (!b) return;
       guard(async () => { if (!confirm("¿Quitar el acceso de administrador a " + b.dataset.m + "?")) return; await SB.rpc("remove_admin", { p_user_id: b.dataset.r }); toast("Acceso retirado"); go("admins"); }); };
   },
 

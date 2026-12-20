@@ -237,25 +237,26 @@ create policy "products_img_admin" on storage.objects for all to authenticated
   using (bucket_id = 'products' and public.is_admin()) with check (bucket_id = 'products' and public.is_admin());
 -- ===== Gestión de administradores (solo un admin puede usarlas) =====
 create extension if not exists pgcrypto with schema extensions;
+alter table public.admins add column if not exists name text;
 
 create or replace function public.list_admins()
-returns table(user_id uuid, email text, created_at timestamptz, is_me boolean)
+returns table(user_id uuid, email text, name text, created_at timestamptz, is_me boolean)
 language plpgsql security definer set search_path = public, auth as $$
 begin
   if not public.is_admin() then raise exception 'NO_AUTORIZADO'; end if;
-  return query select a.user_id, u.email::text, u.created_at, a.user_id = auth.uid()
+  return query select a.user_id, u.email::text, a.name, u.created_at, a.user_id = auth.uid()
     from public.admins a join auth.users u on u.id = a.user_id order by u.created_at;
 end $$;
 
-create or replace function public.create_admin(p_email text, p_password text)
+create or replace function public.create_admin(p_email text, p_password text, p_name text default null)
 returns text language plpgsql security definer set search_path = public, auth, extensions as $$
-declare v_email text := lower(btrim(p_email)); v_id uuid;
+declare v_email text := lower(btrim(p_email)); v_id uuid; v_name text := nullif(left(btrim(coalesce(p_name,'')),60),'');
 begin
   if not public.is_admin() then raise exception 'NO_AUTORIZADO'; end if;
   if v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'CORREO_INVALIDO'; end if;
   select id into v_id from auth.users where lower(email) = v_email;
   if v_id is not null then
-    insert into public.admins(user_id) values (v_id) on conflict do nothing;
+    insert into public.admins(user_id,name) values (v_id,v_name) on conflict (user_id) do update set name = coalesce(excluded.name, public.admins.name);
     return 'existente';
   end if;
   if length(coalesce(p_password,'')) < 10 then raise exception 'CLAVE_CORTA'; end if;
@@ -266,8 +267,15 @@ begin
     crypt(p_password, gen_salt('bf')),now(),'{"provider":"email","providers":["email"]}','{}',now(),now(),'','','','');
   insert into auth.identities (id,user_id,provider_id,identity_data,provider,last_sign_in_at,created_at,updated_at)
   values (gen_random_uuid(),v_id,v_id::text,jsonb_build_object('sub',v_id::text,'email',v_email,'email_verified',true),'email',now(),now(),now());
-  insert into public.admins(user_id) values (v_id);
+  insert into public.admins(user_id,name) values (v_id,v_name);
   return 'creado';
+end $$;
+
+create or replace function public.set_admin_name(p_user_id uuid, p_name text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'NO_AUTORIZADO'; end if;
+  update public.admins set name = nullif(left(btrim(coalesce(p_name,'')),60),'') where user_id = p_user_id;
 end $$;
 
 create or replace function public.remove_admin(p_user_id uuid)
@@ -278,5 +286,5 @@ begin
   delete from public.admins where user_id = p_user_id;
 end $$;
 
-revoke all on function public.list_admins(), public.create_admin(text,text), public.remove_admin(uuid) from public, anon;
-grant execute on function public.list_admins(), public.create_admin(text,text), public.remove_admin(uuid) to authenticated;
+revoke all on function public.list_admins(), public.create_admin(text,text,text), public.set_admin_name(uuid,text), public.remove_admin(uuid) from public, anon;
+grant execute on function public.list_admins(), public.create_admin(text,text,text), public.set_admin_name(uuid,text), public.remove_admin(uuid) to authenticated;
