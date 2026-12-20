@@ -62,3 +62,12 @@ desde el panel para liberar las unidades. Si cambias precios en `app.js` y NO us
 - **Google Analytics 4**: pon tu ID (`G-XXXX`) en `store-config.js` → `XO_ANALYTICS.ga4`. Solo se carga si el visitante acepta cookies.
 - **Search Console**: pega la etiqueta de verificación en el comentario marcado en `index.html` y envía `sitemap.xml`.
 - **Boletín y precio tachado**: requieren volver a ejecutar el `schema.sql` actualizado en Supabase (tabla `subscribers`, columna `compare_price`). Los correos se ven en Admin → Suscriptores.
+
+## 4. Aviso por correo de nuevos suscriptores
+Un trigger de la base de datos llama a la Edge Function `notify-subscriber`, que envía un correo con Resend.
+1. Crea una cuenta gratis en resend.com **con el mismo correo que recibirá los avisos** (con el remitente de prueba
+   `onboarding@resend.dev` solo se puede enviar al correo de la cuenta de Resend).
+2. En Resend → API Keys → crea una llave. En Supabase → Edge Functions → **Secrets** crea:
+   `RESEND_API_KEY` (la llave) y `NOTIFY_EMAIL` (el correo que recibe los avisos). Nunca en GitHub ni en el chat.
+3. Cada suscripción nueva envía un correo y marca `subscribers.notified_at`. Si aún no hay secretos, el aviso no se
+   envía (la suscripción sí se guarda) y esa fila queda sin notificar.

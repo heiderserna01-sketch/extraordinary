@@ -309,3 +309,23 @@ end $$;
 
 revoke all on function public.is_super(), public.list_admins(), public.create_admin(text,text,text), public.set_admin_name(uuid,text), public.remove_admin(uuid), public.reset_admin_password(uuid,text) from public, anon;
 grant execute on function public.is_super(), public.list_admins(), public.create_admin(text,text,text), public.set_admin_name(uuid,text), public.remove_admin(uuid), public.reset_admin_password(uuid,text) to authenticated;
+
+-- ===== Aviso por correo de nuevos suscriptores (Edge Function notify-subscriber) =====
+create extension if not exists pg_net with schema extensions;
+alter table public.subscribers add column if not exists notified_at timestamptz;
+create or replace function public.notify_new_subscriber() returns trigger
+language plpgsql security definer set search_path = public, extensions as $$
+begin
+  begin
+    perform net.http_post(
+      url := 'https://llejdgbkqcfolyuwhzxs.supabase.co/functions/v1/notify-subscriber',
+      headers := '{"Content-Type":"application/json"}'::jsonb,
+      body := jsonb_build_object('id', new.id));
+  exception when others then null;
+  end;
+  return new;
+end $$;
+revoke all on function public.notify_new_subscriber() from public, anon, authenticated;
+drop trigger if exists trg_notify_new_subscriber on public.subscribers;
+create trigger trg_notify_new_subscriber after insert on public.subscribers
+  for each row execute function public.notify_new_subscriber();
