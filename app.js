@@ -123,10 +123,6 @@ const PRODUCTS = [
   {id:121,name:"Wine Mega E",color:"Vino",cat:"Clásicos",price:PRECIO,img:"img/art53.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize vino con la E. brújula grande al frente."},
   {id:122,name:"Green Mega E",color:"Verde",cat:"Clásicos",price:PRECIO,img:"img/art54.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize verde con la E. brújula grande al frente."},
   {id:123,name:"Purple Mega E",color:"Morado",cat:"Clásicos",price:PRECIO,img:"img/art55.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize morada con la E. brújula grande al frente."},
-  {id:1, name:"Navy Classic",    color:"Azul marino", cat:"Clásicos", price:PRECIO},
-  {id:2, name:"Olive Classic",   color:"Verde militar",cat:"Clásicos", price:PRECIO, badge:"NUEVO"},
-  {id:3, name:"Sand Classic",    color:"Beige",       cat:"Clásicos", price:PRECIO},
-  {id:4, name:"Burgundy Classic",color:"Vino",        cat:"Clásicos", price:PRECIO},
   {id:5, name:"Carbon Wordmark", color:"Carbón lavado",cat:"Wordmark",  price:PRECIO, badge:"TOP"},
   {id:6, name:"Steel Wordmark",  color:"Azul acero",  cat:"Wordmark",   price:PRECIO},
   {id:7, name:"Forest Wordmark", color:"Verde bosque",cat:"Wordmark",   price:PRECIO},
@@ -278,7 +274,7 @@ renderSections();
 $("#featRow").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)});
 $("#dpv").onclick=()=>scrollBy($("#featRow"),-1);$("#dnx").onclick=()=>scrollBy($("#featRow"),1);
 /* Compra por estilo */
-const TILES=[["Clásicos",2],["Wordmark",5],["Vertical",10],["Estampados",16],["Diseños",25]];
+const TILES=[["Clásicos",112],["Wordmark",5],["Vertical",10],["Estampados",16],["Diseños",25]];
 $("#tiles").innerHTML=`<a class="tile" href="#tienda" data-gender="mujer"><img src="img/t/mujer04.webp" alt="Mujer" loading="lazy" decoding="async"><span>Mujer</span></a>`+TILES.map(([c,id])=>`<a class="tile" href="#tienda" data-go="${c}"><img src="${thumb(prod(id).img)}" alt="${c}" loading="lazy" decoding="async"><span>${c}</span></a>`).join("");
 $("#tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;e.preventDefault();if(t.dataset.gender){setGender(t.dataset.gender,true)}else{setGender("todo");setFilter(t.dataset.go,true)}});
 /* Compra el look */
