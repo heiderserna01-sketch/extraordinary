@@ -28,24 +28,19 @@ con el catálogo de `app.js` y pedidos por WhatsApp.
 - **Panel** (`/admin/`): reportes, productos (con subida de fotos), inventario con alertas, pedidos (estados y
   cancelación), clientes (historial), cupones y configuración. Solo entran usuarios en la tabla `admins`.
 
-## 3. Pagos con Wompi (opcional) + confirmación automática
+## 3. Pagos con Wompi + confirmación automática (Edge Function de Supabase)
 Wompi **cobra una comisión por transacción** (confirma la tarifa vigente en wompi.co).
-1. Cuenta de comercio en Wompi → copia la **llave pública**, el **secreto de integridad** y el **secreto de eventos**.
-2. Despliega el Worker (Cloudflare, plan gratis):
-   ```bash
-   cd backend
-   npx wrangler login
-   npx wrangler secret put WOMPI_INTEGRITY_SECRET
-   npx wrangler secret put WOMPI_EVENTS_SECRET
-   npx wrangler secret put SUPABASE_SERVICE_KEY     # clave service_role de Supabase (solo aquí, nunca en GitHub)
-   # edita wrangler.toml: SUPABASE_URL = "https://TU-PROYECTO.supabase.co"
-   npx wrangler deploy
-   ```
-3. En `app.js → CONFIG.wompi` pon `publicKey`, `env` ("test" o "prod") y `signatureEndpoint` (la URL del Worker,
-   termina en `.workers.dev`, **sin** `/webhook`).
-4. En el panel de Wompi → Desarrolladores → **URL de eventos**: `https://TU-WORKER.workers.dev/webhook`.
+La función `supabase/functions/wompi/index.ts` ya está desplegada en el proyecto (rutas `/sign` y `/webhook`).
+1. Cuenta de comercio en Wompi → Desarrolladores: copia la **llave pública** (`pub_test_…` / `pub_prod_…`), el
+   **secreto de integridad** y el **secreto de eventos**.
+2. Supabase → Edge Functions → **Secrets**: crea `WOMPI_INTEGRITY_SECRET` y `WOMPI_EVENTS_SECRET`
+   (nunca en GitHub ni en el chat).
+3. En `app.js → CONFIG.wompi` pon `publicKey` y `env` ("test" o "prod"). `signatureEndpoint` ya apunta a la función.
+4. En Wompi → Desarrolladores → **URL de eventos**:
+   `https://llejdgbkqcfolyuwhzxs.supabase.co/functions/v1/wompi/webhook`
 5. Prueba primero con llaves de **pruebas**. Cuando un pago se aprueba, el webhook (verificando su firma y que el
    monto coincida) cambia el pedido a «pagado» sin intervención.
+(`wompi-worker.js` es una alternativa en Cloudflare; no hace falta usarla.)
 
 Notas: si un cliente abandona el pago de Wompi, su pedido queda «pendiente» y reserva el inventario; cancélalo
 desde el panel para liberar las unidades. Si cambias precios en `app.js` y NO usas Supabase, regenera `prices.json`.

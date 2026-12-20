@@ -3,8 +3,8 @@ const CONFIG = {
   whatsapp: "573242465945",   // 57 (Colombia) + tu número, sin + ni espacios
   freeShippingFrom: 200000,
   shippingCost: 12000,
-  // Wompi: se activa solo cuando completes estos 3 datos (ver backend/README.md)
-  wompi: { publicKey: "", env: "test", signatureEndpoint: "" }
+  // Wompi: se activa al poner la llave pública (publicKey). La firma y el webhook corren en la Edge Function «wompi» de Supabase.
+  wompi: { publicKey: "", env: "test", signatureEndpoint: "https://llejdgbkqcfolyuwhzxs.supabase.co/functions/v1/wompi/sign" }
 };
 
 /* ====== PRECIO ======
