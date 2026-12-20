@@ -136,7 +136,7 @@ let cart=[];try{cart=JSON.parse(localStorage.getItem("xo_cart2")||"[]")}catch(e)
 let filter="Todo",current=null,size=null;
 const save=()=>{try{localStorage.setItem("xo_cart2",JSON.stringify(cart))}catch(e){}};
 $("#year").textContent=new Date().getFullYear();
-$("#waLink").href=$("#waLink2").href=$("#waLink3").href=$("#waFab").href="https://wa.me/"+CONFIG.whatsapp;
+$("#waLink").href=$("#waLink2").href=$("#waLink4").href=$("#waLink3").href=$("#waFab").href="https://wa.me/"+CONFIG.whatsapp;
 
 /* ====== CATÁLOGO ====== */
 let query="",sortBy="feat",gender="todo",fSize="",fColor="",fPrice="";
@@ -179,8 +179,14 @@ $("#q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();r
   if(query&&!m.length)$("#tienda").scrollIntoView({behavior:"smooth"})});
 sug.addEventListener("click",e=>{const b=e.target.closest("button");if(b){sug.hidden=true;openProduct(+b.dataset.id)}});
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))sug.hidden=true});
-$("#burger").addEventListener("click",()=>{const o=document.body.classList.toggle("menu-open");$("#burger").setAttribute("aria-expanded",o)});
-document.querySelectorAll(".menu a").forEach(l=>l.addEventListener("click",()=>{document.body.classList.remove("menu-open");$("#burger").setAttribute("aria-expanded","false")}));
+const setMenu=o=>{document.body.classList.toggle("menu-open",o);$("#burger").setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":($("#pdp").hidden?"":"hidden")};
+$("#burger").addEventListener("click",()=>setMenu(!document.body.classList.contains("menu-open")));
+$("#menuClose").onclick=$("#menuOv").onclick=()=>setMenu(false);
+document.querySelectorAll(".menu a").forEach(l=>l.addEventListener("click",()=>setMenu(false)));
+const goTop=e=>{e&&e.preventDefault();setMenu(false);scrollTo({top:0,behavior:"smooth"})};
+$("#menuTop").onclick=$("#toTop").onclick=$("#footTop").onclick=goTop;
+addEventListener("scroll",()=>{$("#toTop").hidden=scrollY<700},{passive:true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open"))setMenu(false)});
 $("#sort").addEventListener("change",e=>{sortBy=e.target.value;renderGrid()});
 for(const id of ["#grid","#newRow"]){
   $(id).addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)});

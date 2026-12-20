@@ -212,3 +212,22 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45de
 #checkout .bad{border-color:#d30005;background:#fff6f6}
 .d-body{min-height:0}
 .d-foot{max-height:72vh;max-height:72dvh;overflow-y:auto;overscroll-behavior:contain}
+
+/* ===== Panel lateral móvil + volver arriba ===== */
+.menu-head,.menu-close,.menu-top,.menu-ov{display:none}
+@media(max-width:1000px){
+  .menu{display:flex!important;flex-direction:column;gap:0;position:fixed;top:0;bottom:0;left:0;width:min(320px,84vw);background:#fff;z-index:90;transform:translateX(-102%);transition:transform .32s cubic-bezier(.7,0,.2,1);overflow-y:auto;box-shadow:none;animation:none;border:0}
+  body.menu-open .menu{transform:none;box-shadow:12px 0 40px rgba(0,0,0,.28);position:fixed;top:0;left:0;right:auto;z-index:90;width:min(320px,84vw);animation:none}
+  .menu a{padding:16px 22px;border-top:1px solid #f0f0f0;font:700 20px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.04em}
+  .menu a:hover,.menu a:focus-visible{background:#f4f4f4}
+  .menu-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;position:sticky;top:0;background:#fff;z-index:1}
+  .menu-head img{height:40px}
+  .menu-close{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#f1f1f1;font-size:18px;cursor:pointer}
+  .menu-top{display:block;margin:auto 18px 20px;padding:14px;border:1px solid #111;border-radius:99px;background:#fff;font:700 15px 'Barlow';cursor:pointer;text-transform:uppercase}
+  .menu-ov{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:89;opacity:0;pointer-events:none;transition:opacity .3s}
+  body.menu-open .menu-ov{opacity:1;pointer-events:auto}
+  body.menu-open .wa-fab,body.menu-open .to-top{display:none}
+}
+.to-top{position:fixed;left:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:#111;color:#fff;display:grid;place-items:center;cursor:pointer;z-index:70;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .2s}
+.to-top[hidden]{display:none}.to-top:hover{transform:translateY(-3px)}
+.to-top-link{color:inherit;text-decoration:underline}
