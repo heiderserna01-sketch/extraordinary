@@ -267,3 +267,7 @@ body.fp-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)
 .consent[hidden]{display:none}.consent p{margin:0;flex:1 1 220px;font-size:14px}.consent .pill{padding:10px 18px;font-size:13px;margin-left:6px;background:#fff;color:#111;border:0}.consent .pill.dark{background:#c6ff3d}
 .pdp-sticky{display:none}
 @media(max-width:800px){.pdp-sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:57;background:#fff;border-top:1px solid #ddd;padding:10px 14px;gap:12px;align-items:center;justify-content:space-between}.pdp-sticky b{font-size:18px}.pdp-sticky .pill{padding:13px 20px;flex:none}.pdp{padding-bottom:70px}.pdp[hidden]+*,.pdp[hidden] .pdp-sticky{display:none}}
+/* Compra por estilo: 3 mosaicos con foto de modelo */
+.tiles{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}.tiles .tile:first-child{grid-column:1/-1;aspect-ratio:16/10}.tiles .tile:first-child img{object-position:center 30%}}

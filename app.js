@@ -274,7 +274,7 @@ renderSections();
 $("#featRow").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)});
 $("#dpv").onclick=()=>scrollBy($("#featRow"),-1);$("#dnx").onclick=()=>scrollBy($("#featRow"),1);
 /* Compra por estilo */
-const TILES=[["Clásicos",112],["Wordmark",5],["Vertical",10],["Estampados",16],["Diseños",25]];
+const TILES=[["Clásicos",112],["Diseños",25]];
 $("#tiles").innerHTML=`<a class="tile" href="#tienda" data-gender="mujer"><img src="img/t/mujer04.webp" alt="Mujer" loading="lazy" decoding="async"><span>Mujer</span></a>`+TILES.map(([c,id])=>`<a class="tile" href="#tienda" data-go="${c}"><img src="${thumb(prod(id).img)}" alt="${c}" loading="lazy" decoding="async"><span>${c}</span></a>`).join("");
 $("#tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;e.preventDefault();if(t.dataset.gender){setGender(t.dataset.gender,true)}else{setGender("todo");setFilter(t.dataset.go,true)}});
 /* Compra el look */
