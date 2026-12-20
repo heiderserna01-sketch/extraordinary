@@ -18,7 +18,7 @@ const PRECIOS_CAT = {"Estampados":37000,"Diseños":38000,"Bodys y tops":40000}; 
 /* ====== PRODUCTOS (una camiseta por imagen de img/teeNN.jpg) ====== */
 const SIZES = ["S","M","L","XL"], SIZES_W = ["XS","S","M","L"];
 const DESC = {
-  "Logo pecho":"Camiseta oversize 100% algodón premium con logo bordado en el pecho, etiqueta tejida en la manga y en el ruedo.",
+  "Clásicos":"Camiseta oversize clásica con la E. brújula de EXTRAORDINARY y etiqueta en la manga y en el ruedo.",
   "Wordmark":"Camiseta oversize con el logo y la palabra EXTRAORDINARY al frente. Tela suave, fresca y de alta durabilidad.",
   "Vertical":"Camiseta oversize con el logo vertical sobre el pecho. Hombro caído y corte boxy.",
   "Espalda":"Camiseta oversize con gran logo E. en la espalda. Una prenda que se nota desde cualquier lado."
@@ -108,10 +108,25 @@ const PRODUCTS = [
   {id:106,name:"Dragon Back",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art38.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con dragón en la espalda y GOOD VIBES ONLY."},
   {id:107,name:"Gothic Fire",color:"Blanco",cat:"Diseños",price:PRECIO,img:"img/art39.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con letras góticas y llamas negras."},
   {id:108,name:"Moon Storm",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art40.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con luna, tormenta y la E. brújula."},
-  {id:1, name:"Navy Classic",    color:"Azul marino", cat:"Logo pecho", price:PRECIO},
-  {id:2, name:"Olive Classic",   color:"Verde militar",cat:"Logo pecho", price:PRECIO, badge:"NUEVO"},
-  {id:3, name:"Sand Classic",    color:"Beige",       cat:"Logo pecho", price:PRECIO},
-  {id:4, name:"Burgundy Classic",color:"Vino",        cat:"Logo pecho", price:PRECIO},
+  {id:109,name:"Violet Core",color:"Morado",cat:"Clásicos",price:PRECIO,img:"img/art41.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize morada con la E. brújula pequeña en el pecho y etiqueta en la manga."},
+  {id:110,name:"Cream Compass",color:"Crema",cat:"Clásicos",price:PRECIO,img:"img/art42.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize crema con la E. brújula grande en la espalda."},
+  {id:111,name:"Navy Compass",color:"Azul marino",cat:"Clásicos",price:PRECIO,img:"img/art43.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize azul marino con la E. brújula grande en la espalda."},
+  {id:112,name:"Black Molde",color:"Negro",cat:"Clásicos",price:PRECIO,img:"img/art44.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con la E. brújula y EXTRAORDINARY en vertical, con la frase NO SIGAS EL MOLDE."},
+  {id:113,name:"Sand Molde",color:"Beige",cat:"Clásicos",price:PRECIO,img:"img/art45.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize beige con la E. brújula y EXTRAORDINARY en vertical, con la frase NO SIGAS EL MOLDE."},
+  {id:114,name:"Carbon Molde",color:"Gris oscuro",cat:"Clásicos",price:PRECIO,img:"img/art46.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize gris oscuro lavado con la E. brújula y EXTRAORDINARY en vertical."},
+  {id:115,name:"Cobalt Chest",color:"Azul claro",cat:"Clásicos",price:PRECIO,img:"img/art47.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize azul con la E. brújula pequeña en el pecho y etiqueta en la manga."},
+  {id:116,name:"Green Chest",color:"Verde",cat:"Clásicos",price:PRECIO,img:"img/art48.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize verde con la E. brújula pequeña en el pecho y etiqueta en la manga."},
+  {id:117,name:"Midnight Chest",color:"Azul oscuro",cat:"Clásicos",price:PRECIO,img:"img/art49.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize azul oscuro con la E. brújula pequeña en el pecho y etiqueta en la manga."},
+  {id:118,name:"White Chest",color:"Blanco",cat:"Clásicos",price:PRECIO,img:"img/art50.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con la E. brújula pequeña en el pecho y etiqueta en la manga."},
+  {id:119,name:"Wine Emblem",color:"Vino",cat:"Clásicos",price:PRECIO,img:"img/art51.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize vino con sello circular EXTRAORDINARY · NO SIGAS EL MOLDE en la espalda."},
+  {id:120,name:"Olive Emblem",color:"Verde militar",cat:"Clásicos",price:PRECIO,img:"img/art52.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize verde militar con sello circular EXTRAORDINARY · NO SIGAS EL MOLDE en la espalda."},
+  {id:121,name:"Wine Mega E",color:"Vino",cat:"Clásicos",price:PRECIO,img:"img/art53.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize vino con la E. brújula grande al frente."},
+  {id:122,name:"Green Mega E",color:"Verde",cat:"Clásicos",price:PRECIO,img:"img/art54.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize verde con la E. brújula grande al frente."},
+  {id:123,name:"Purple Mega E",color:"Morado",cat:"Clásicos",price:PRECIO,img:"img/art55.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize morada con la E. brújula grande al frente."},
+  {id:1, name:"Navy Classic",    color:"Azul marino", cat:"Clásicos", price:PRECIO},
+  {id:2, name:"Olive Classic",   color:"Verde militar",cat:"Clásicos", price:PRECIO, badge:"NUEVO"},
+  {id:3, name:"Sand Classic",    color:"Beige",       cat:"Clásicos", price:PRECIO},
+  {id:4, name:"Burgundy Classic",color:"Vino",        cat:"Clásicos", price:PRECIO},
   {id:5, name:"Carbon Wordmark", color:"Carbón lavado",cat:"Wordmark",  price:PRECIO, badge:"TOP"},
   {id:6, name:"Steel Wordmark",  color:"Azul acero",  cat:"Wordmark",   price:PRECIO},
   {id:7, name:"Forest Wordmark", color:"Verde bosque",cat:"Wordmark",   price:PRECIO},
@@ -149,7 +164,7 @@ const LOCAL=src=>/^img\/[^/]+\.jpg$/.test(src);
 const webp=src=>LOCAL(src)?src.replace(/\.jpg$/,".webp"):src;
 const thumb=src=>LOCAL(src)?src.replace("img/","img/t/").replace(/\.jpg$/,".webp"):src;
 /* URL amigable de producto (página estática generada por tools/build-seo.js; existe para ids <= STATIC_MAX) */
-const STATIC_MAX=108;
+const STATIC_MAX=123;
 const slug=p=>p.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+p.id;
 const priceHTML=p=>p.cmp&&p.cmp>p.price?`<s class="was">${money(p.cmp)}</s> ${money(p.price)} <em class="off">-${Math.round((1-p.price/p.cmp)*100)}%</em>`:money(p.price);
 /* Analítica (GA4) — solo si hay ID en store-config.js Y el visitante acepta */
@@ -263,7 +278,7 @@ renderSections();
 $("#featRow").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)});
 $("#dpv").onclick=()=>scrollBy($("#featRow"),-1);$("#dnx").onclick=()=>scrollBy($("#featRow"),1);
 /* Compra por estilo */
-const TILES=[["Logo pecho",2],["Wordmark",5],["Vertical",10],["Estampados",16],["Diseños",25]];
+const TILES=[["Clásicos",2],["Wordmark",5],["Vertical",10],["Estampados",16],["Diseños",25]];
 $("#tiles").innerHTML=`<a class="tile" href="#tienda" data-gender="mujer"><img src="img/t/mujer04.webp" alt="Mujer" loading="lazy" decoding="async"><span>Mujer</span></a>`+TILES.map(([c,id])=>`<a class="tile" href="#tienda" data-go="${c}"><img src="${thumb(prod(id).img)}" alt="${c}" loading="lazy" decoding="async"><span>${c}</span></a>`).join("");
 $("#tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;e.preventDefault();if(t.dataset.gender){setGender(t.dataset.gender,true)}else{setGender("todo");setFilter(t.dataset.go,true)}});
 /* Compra el look */
