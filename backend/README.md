@@ -59,3 +59,11 @@ desde el panel para liberar las unidades. Si cambias precios en `app.js` y NO us
 ## 5. Archivos
 `supabase/schema.sql` (tablas, RLS, funciones) · `supabase/seed.sql` (catálogo inicial) · `wompi-worker.js`,
 `wrangler.toml`, `prices.json` (Worker) · `../admin/` (panel) · `../sb.js` (cliente) · `../store-config.js`.
+
+## Fase 4 — SEO, analítica y conversión
+
+- **Imágenes**: tras añadir/cambiar fotos en `img/`, ejecuta `python3 tools/optimize-images.py` (genera `.webp` y miniaturas en `img/t/`).
+- **Páginas de producto y sitemap**: `NODE_PATH=$(npm root -g) node tools/build-seo.js` genera `producto/<slug>/index.html` (ids ≤ 108) y `sitemap.xml`. Repetir si cambia el catálogo. Los productos creados desde el admin (id ≥ 109) funcionan en `#/producto/ID` pero no tienen página estática hasta ampliar el script.
+- **Google Analytics 4**: pon tu ID (`G-XXXX`) en `store-config.js` → `XO_ANALYTICS.ga4`. Solo se carga si el visitante acepta cookies.
+- **Search Console**: pega la etiqueta de verificación en el comentario marcado en `index.html` y envía `sitemap.xml`.
+- **Boletín y precio tachado**: requieren volver a ejecutar el `schema.sql` actualizado en Supabase (tabla `subscribers`, columna `compare_price`). Los correos se ven en Admin → Suscriptores.

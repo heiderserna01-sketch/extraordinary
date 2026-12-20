@@ -25,7 +25,7 @@
     },
     logout() { sessionStorage.removeItem(TOK); },
     select(table, params) { return req("/rest/v1/" + table + "?" + qs(params), { headers: hdr() }); },
-    insert(table, rows) { return req("/rest/v1/" + table, { method: "POST", headers: hdr({ "Content-Type": "application/json", Prefer: "return=representation" }), body: JSON.stringify(rows) }); },
+    insert(table, rows, minimal) { return req("/rest/v1/" + table, { method: "POST", headers: hdr({ "Content-Type": "application/json", Prefer: minimal ? "return=minimal" : "return=representation" }), body: JSON.stringify(rows) }); },
     update(table, match, patch) { return req("/rest/v1/" + table + "?" + qs(match), { method: "PATCH", headers: hdr({ "Content-Type": "application/json", Prefer: "return=representation" }), body: JSON.stringify(patch) }); },
     upsert(table, rows, onConflict) { return req("/rest/v1/" + table + "?on_conflict=" + onConflict, { method: "POST", headers: hdr({ "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=representation" }), body: JSON.stringify(rows) }); },
     remove(table, match) { return req("/rest/v1/" + table + "?" + qs(match), { method: "DELETE", headers: hdr() }); },

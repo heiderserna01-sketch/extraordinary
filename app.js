@@ -144,10 +144,24 @@ $("#waLink").href=$("#waLink2").href=$("#waLink3").href=$("#waFab").href="https:
 
 /* ====== CATÁLOGO ====== */
 let query="",sortBy="feat",gender="todo",fSize="",fColor="",fPrice="";
+/* Imágenes: WebP (completa) y miniatura 400 px para listas. Las URLs externas (Supabase) se usan tal cual. */
+const LOCAL=src=>/^img\/[^/]+\.jpg$/.test(src);
+const webp=src=>LOCAL(src)?src.replace(/\.jpg$/,".webp"):src;
+const thumb=src=>LOCAL(src)?src.replace("img/","img/t/").replace(/\.jpg$/,".webp"):src;
+/* URL amigable de producto (página estática generada por tools/build-seo.js; existe para ids <= STATIC_MAX) */
+const STATIC_MAX=108;
+const slug=p=>p.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+p.id;
+const priceHTML=p=>p.cmp&&p.cmp>p.price?`<s class="was">${money(p.cmp)}</s> ${money(p.price)} <em class="off">-${Math.round((1-p.price/p.cmp)*100)}%</em>`:money(p.price);
+/* Analítica (GA4) — solo si hay ID en store-config.js Y el visitante acepta */
+const GA=(window.XO_ANALYTICS||{}).ga4;
+const consent=()=>{try{return localStorage.getItem("xo_consent")}catch(e){return null}};
+function loadGA(){if(!GA||window.__ga)return;window.__ga=1;const g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(GA);document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA,{anonymize_ip:true})}
+const track=(n,o)=>{if(window.gtag&&consent()==="yes")gtag("event",n,o)};
+const gaItem=p=>({item_id:String(p.id),item_name:p.name,item_category:p.cat,price:p.price});
 const card=p=>`
   <article class="card" data-id="${p.id}" tabindex="0">
-    <div class="art${p.photo?" tall":""}${soldOut(p)?" sold":""}"><img class="${p.photo?"ph":""}" src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="flag">${p.badge==="NUEVO"?"Lo último":p.badge==="TOP"?"Destacado":p.badge==="LIMITADO"?"Edición limitada":p.badge}</span>`:""}</div>
-    <div class="info">${p.badge==="NUEVO"?'<div class="tag">Lo último</div>':p.badge==="TOP"?'<div class="tag">Destacado</div>':'<div class="tag">&nbsp;</div>'}<h3>${p.name}</h3><div class="sub2">${p.cat} · ${p.color}</div><div class="price">${money(p.price)}</div></div>
+    <div class="art${p.photo?" tall":""}${soldOut(p)?" sold":""}"><img class="${p.photo?"ph":""}" src="${thumb(p.img)}" alt="${p.name} — camiseta ${p.color} ${p.gender==="mujer"?"de mujer ":""}EXTRAORDINARY" loading="lazy" decoding="async">${p.badge?`<span class="flag">${p.badge==="NUEVO"?"Lo último":p.badge==="TOP"?"Destacado":p.badge==="LIMITADO"?"Edición limitada":p.badge}</span>`:""}</div>
+    <div class="info">${p.badge==="NUEVO"?'<div class="tag">Lo último</div>':p.badge==="TOP"?'<div class="tag">Destacado</div>':'<div class="tag">&nbsp;</div>'}<h3>${p.name}</h3><div class="sub2">${p.cat} · ${p.color}</div><div class="price">${priceHTML(p)}</div></div>
   </article>`;
 const PR={a:p=>p.price<=36000,b:p=>p.price>36000&&p.price<=38000,c:p=>p.price>38000};
 // pass(p,skip): ¿el producto cumple todos los filtros (menos el indicado)? Sirve para contar resultados por opción.
@@ -212,7 +226,7 @@ $("#filters").addEventListener("click",e=>{const c=e.target.closest(".chip");if(
 const sug=document.createElement("div");sug.className="sug";sug.hidden=true;$("#q").parentElement.appendChild(sug);
 $("#q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderGrid();
   const m=query.length>1?PRODUCTS.filter(p=>(p.name+" "+p.color+" "+p.cat).toLowerCase().includes(query)).slice(0,6):[];
-  sug.innerHTML=m.map(p=>`<button type="button" data-id="${p.id}"><img src="${p.img}" alt=""><span>${p.name}<small>${p.cat} · ${p.color}</small></span><b>${money(p.price)}</b></button>`).join("");sug.hidden=!m.length;
+  sug.innerHTML=m.map(p=>`<button type="button" data-id="${p.id}"><img src="${thumb(p.img)}" alt=""><span>${p.name}<small>${p.cat} · ${p.color}</small></span><b>${money(p.price)}</b></button>`).join("");sug.hidden=!m.length;
   if(query&&!m.length)$("#tienda").scrollIntoView({behavior:"smooth"})});
 sug.addEventListener("click",e=>{const b=e.target.closest("button");if(b){sug.hidden=true;openProduct(+b.dataset.id)}});
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))sug.hidden=true});
@@ -250,10 +264,10 @@ $("#featRow").addEventListener("click",e=>{const c=e.target.closest(".card");if(
 $("#dpv").onclick=()=>scrollBy($("#featRow"),-1);$("#dnx").onclick=()=>scrollBy($("#featRow"),1);
 /* Compra por estilo */
 const TILES=[["Logo pecho",2],["Wordmark",5],["Vertical",10],["Estampados",16],["Diseños",25]];
-$("#tiles").innerHTML=`<a class="tile" href="#tienda" data-gender="mujer"><img src="img/mujer04.jpg" alt="Mujer" loading="lazy"><span>Mujer</span></a>`+TILES.map(([c,id])=>`<a class="tile" href="#tienda" data-go="${c}"><img src="${prod(id).img}" alt="${c}" loading="lazy"><span>${c}</span></a>`).join("");
+$("#tiles").innerHTML=`<a class="tile" href="#tienda" data-gender="mujer"><img src="img/t/mujer04.webp" alt="Mujer" loading="lazy" decoding="async"><span>Mujer</span></a>`+TILES.map(([c,id])=>`<a class="tile" href="#tienda" data-go="${c}"><img src="${thumb(prod(id).img)}" alt="${c}" loading="lazy" decoding="async"><span>${c}</span></a>`).join("");
 $("#tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;e.preventDefault();if(t.dataset.gender){setGender(t.dataset.gender,true)}else{setGender("todo");setFilter(t.dataset.go,true)}});
 /* Compra el look */
-const lookHTML=p=>`<div class="look-card" data-id="${p.id}"><img src="${p.img}" alt="Look ${p.name}" loading="lazy"><div class="lbl"><span>${p.name}</span><i>→</i></div></div>`;
+const lookHTML=p=>`<div class="look-card" data-id="${p.id}"><img src="${webp(p.img)}" alt="Look ${p.name} — EXTRAORDINARY" loading="lazy" decoding="async"><div class="lbl"><span>${p.name}</span><i>→</i></div></div>`;
 function renderLooks(){$("#lookRow").innerHTML=PRODUCTS.filter(p=>p.photo&&p.gender==="hombre").map(lookHTML).join("");
 $("#lookRowW").innerHTML=PRODUCTS.filter(p=>p.photo&&p.gender==="mujer").map(lookHTML).join("")}
 renderLooks();
@@ -275,14 +289,15 @@ showSlide(0);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)loop();
 /* Datos reales del producto: llénalos y aparecerán en la ficha. Vacío = no se muestra. */
 const DETALLES={material:"",cuidado:"",corte:"Oversize",guiaTallas:null}; // guiaTallas: [["S","ancho cm","largo cm"],…]
 let qty=1,fromSite=false;
-const pageURL=id=>location.origin+location.pathname+"#/producto/"+id;
+const baseURL=()=>location.origin+location.pathname.replace(/[^/]*$/,"");
+const pageURL=id=>{const p=prod(id);return p&&id<=STATIC_MAX?baseURL()+"producto/"+slug(p)+"/":baseURL()+"#/producto/"+id};
 function openProduct(id){fromSite=true;location.hash="#/producto/"+id}
 function showPdp(id){
   const p=prod(id);if(!p){location.hash="";return}
   current=p;size=null;qty=1;
-  $("#pImg").src=p.img;$("#pImg").alt=p.name+" — EXTRAORDINARY";$("#zoom").classList.remove("on");
+  $("#pImg").src=webp(p.img);$("#pImg").alt=p.name+" — EXTRAORDINARY";$("#zoom").classList.remove("on");
   $("#pCat").textContent=(p.cat+" · "+p.color).toUpperCase();$("#pName").textContent=p.name;
-  $("#pPrice").textContent=money(p.price);$("#pDesc").textContent=p.desc;$("#pErr").textContent="";$("#qVal").textContent=1;
+  $("#pPrice").innerHTML=priceHTML(p);$("#sPrice").innerHTML=priceHTML(p);$("#pDesc").textContent=p.desc;$("#pErr").textContent="";$("#qVal").textContent=1;
   const rows=[["Color",p.color],["Corte",DETALLES.corte],["Material",DETALLES.material],["Cuidado",DETALLES.cuidado]].filter(r=>r[1]);
   $("#pSpecs").innerHTML=rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   paintSizes();
@@ -291,9 +306,9 @@ function showPdp(id){
   $("#shWa").href="https://wa.me/?text="+encodeURIComponent(p.name+" — EXTRAORDINARY "+pageURL(p.id));
   const rel=PRODUCTS.filter(x=>x.id!==p.id&&x.gender===p.gender);
   const same=rel.filter(x=>x.cat===p.cat);$("#related").innerHTML=[...same,...rel.filter(x=>x.cat!==p.cat)].slice(0,4).map(card).join("");
-  document.title=p.name+" — EXTRAORDINARY";
+  document.title=p.name+" — EXTRAORDINARY";track("view_item",{currency:"COP",value:p.price,items:[gaItem(p)]});
   let ld=document.getElementById("ldp");if(!ld){ld=document.createElement("script");ld.type="application/ld+json";ld.id="ldp";document.head.appendChild(ld)}
-  ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product",name:p.name,description:p.desc,color:p.color,image:new URL(p.img,location.href).href,brand:{"@type":"Brand",name:"EXTRAORDINARY"},offers:{"@type":"Offer",priceCurrency:"COP",price:p.price,url:pageURL(p.id)}});
+  ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product",name:p.name,description:p.desc,color:p.color,image:new URL(p.img,location.href).href,url:pageURL(p.id),brand:{"@type":"Brand",name:"EXTRAORDINARY"},offers:{"@type":"Offer",priceCurrency:"COP",price:p.price,url:pageURL(p.id)}});
   $("#pdp").hidden=false;$("#pdp").scrollTop=0;document.body.style.overflow="hidden";
 }
 function hidePdp(){if($("#pdp").hidden)return;$("#pdp").hidden=true;document.body.style.overflow="";document.title="EXTRAORDINARY — More than a brand";document.getElementById("ldp")?.remove()}
@@ -311,7 +326,7 @@ function addCurrent(){
   if(!size){$("#pErr").textContent="Elige una talla para continuar.";$("#pSizes").scrollIntoView({block:"center",behavior:"smooth"});return false}
   const key=`${current.id}|${size}`,ex=cart.find(i=>i.key===key);
   ex?ex.qty=Math.min(10,ex.qty+qty):cart.push({key,id:current.id,size,qty});
-  save();renderCart();return true;
+  save();renderCart();track("add_to_cart",{currency:"COP",value:current.price*qty,items:[{...gaItem(current),quantity:qty}]});return true;
 }
 $("#pAdd").onclick=()=>{if(addCurrent()){toast("Agregado al carrito ✓");openCart()}};
 $("#pBuy").onclick=()=>{if(addCurrent()){openCart();$("#checkout").hidden=false;$("#goBtn").textContent="ENVIAR PEDIDO POR WHATSAPP"}};
@@ -329,7 +344,7 @@ function renderCart(){
   cart=cart.filter(i=>prod(i.id));
   $("#cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);
   $("#cartItems").innerHTML=cart.length?cart.map(i=>{const p=prod(i.id);return`
-   <div class="item"><img src="${p.img}" alt="">
+   <div class="item"><img src="${thumb(p.img)}" alt="">
    <div><h4>${p.name}</h4><small>${p.color} · Talla ${i.size}</small><br>
    <span class="qty"><button data-a="dec" data-k="${i.key}">−</button>${i.qty}<button data-a="inc" data-k="${i.key}">+</button></span></div>
    <div style="text-align:right"><b class="price">${money(p.price*i.qty)}</b><br><button class="rm" data-a="rm" data-k="${i.key}">Quitar</button></div></div>`}).join(""):`<div class="empty">Tu bolsa está vacía.<br>Elige algo extraordinario.</div>`;
@@ -360,7 +375,7 @@ const FIELDS=["#cName","#cPhone","#cMail","#cDep","#cCity","#cAddr"];
 FIELDS.forEach(f=>$(f).addEventListener("input",()=>$(f).classList.remove("bad")));
 $("#goBtn").onclick=async()=>{
   const co=$("#checkout");
-  if(co.hidden){co.hidden=false;$("#goBtn").textContent="ENVIAR PEDIDO POR WHATSAPP";return}
+  if(co.hidden){co.hidden=false;$("#goBtn").textContent="ENVIAR PEDIDO POR WHATSAPP";track("begin_checkout",{currency:"COP",value:totals().total,items:cart.map(i=>({...gaItem(prod(i.id)),quantity:i.qty}))});return}
   const v=id=>$(id).value.trim(),name=v("#cName"),phone=v("#cPhone").replace(/[\s-]/g,""),mail=v("#cMail"),dep=v("#cDep"),city=v("#cCity"),addr=v("#cAddr"),note=v("#cNote"),pay=v("#cPay");
   const bad=[];
   if(name.split(/\s+/).length<2)bad.push(["#cName","Escribe tu nombre y apellido."]);
@@ -386,6 +401,7 @@ $("#goBtn").onclick=async()=>{
   }
   const msg=`Hola EXTRAORDINARY! Quiero hacer este pedido:${ref?"\nPedido N°: "+ref:""}\n\n${lines.join("\n")}\n\nSubtotal: ${money(t.sub)}${t.disc?"\nDescuento: −"+money(t.disc):""}\nEnvío: ${t.ship?money(t.ship):"Gratis"}\nTOTAL: ${money(t.total)}\n\nMedio de pago: ${pay==="WOMPI"?"Wompi (en línea)":pay}\n\nNombre: ${name}\nTeléfono: ${phone}\nCorreo: ${mail}\nDepartamento: ${dep}\nCiudad: ${city}\nDirección: ${addr}${note?"\nNota: "+note:""}`;
   if(pay==="WOMPI"){payWompi({name,phone,mail,dep,city,addr,msg,lines,ref});return}
+  track("generate_lead",{currency:"COP",value:t.total,transaction_id:ref||undefined});
   const w=window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg),"_blank");
   if(!w){location.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg)}
   cart=[];cpn=null;save();renderCart();closeCart();toast("Abrimos WhatsApp para enviar tu pedido ✓");
@@ -406,13 +422,26 @@ $("#cApply").onclick=async()=>{
   try{const d=await SB.rpc("validate_coupon",{code,subtotal:t.sub});cpn={code,discount:d,sub:t.sub};renderCart();$("#cpMsg").textContent="Cupón aplicado: −"+money(d)+" ✓"}
   catch(e){cpn=null;renderCart();$("#cpMsg").textContent=orderError(e)}
 };
+/* Consentimiento de analítica */
+if(GA){if(consent()==="yes")loadGA();else if(!consent())$("#consent").hidden=false}
+$("#cYes").onclick=()=>{try{localStorage.setItem("xo_consent","yes")}catch(e){}$("#consent").hidden=true;loadGA()};
+$("#cNo").onclick=()=>{try{localStorage.setItem("xo_consent","no")}catch(e){}$("#consent").hidden=true};
+/* Suscripción a novedades (requiere Supabase; sin él se muestra el enlace a Instagram) */
+$("#nl").hidden=!SB.enabled();$("#nlAlt").hidden=SB.enabled();
+$("#nl").addEventListener("submit",async e=>{e.preventDefault();const m=$("#nlMail").value.trim(),b=e.target.querySelector("button");
+  if(!$("#nlOk").checked){$("#nlMsg").textContent="Debes aceptar el tratamiento de tus datos para suscribirte.";return}
+  b.disabled=true;
+  try{await SB.insert("subscribers",[{email:m,consent:true}],true);$("#nlMsg").textContent="¡Listo! Ya estás en la lista ✓";e.target.reset()}
+  catch(err){$("#nlMsg").textContent=err.status===409?"Ese correo ya estaba suscrito ✓":"No pudimos suscribirte. Revisa el correo e inténtalo de nuevo."}
+  b.disabled=false});
+$("#sAdd").onclick=()=>$("#pAdd").click();
 async function loadRemote(){
   if(!SB.enabled())return;
   try{
     const [rows,stk,st]=await Promise.all([SB.select("products",{select:"*",active:"eq.true",order:"id.asc"}),SB.select("stock_public",{select:"*"}),SB.select("settings",{select:"*"})]);
     if(!rows.length)return; // base vacía: se conserva el catálogo estático
     PRODUCTS.length=0;
-    rows.forEach(r=>PRODUCTS.push({id:r.id,name:r.name,color:r.color,cat:r.cat,gender:r.gender,price:r.price,img:r.img,photo:r.photo,badge:r.badge||undefined,desc:r.description||DESC[r.cat],sizes:r.gender==="mujer"?SIZES_W:SIZES}));
+    rows.forEach(r=>PRODUCTS.push({id:r.id,name:r.name,color:r.color,cat:r.cat,gender:r.gender,price:r.price,cmp:r.compare_price||undefined,img:r.img,photo:r.photo,badge:r.badge||undefined,desc:r.description||DESC[r.cat],sizes:r.gender==="mujer"?SIZES_W:SIZES}));
     for(const k in STOCK)delete STOCK[k];
     stk.forEach(x=>{(STOCK[x.product_id]=STOCK[x.product_id]||{})[x.size]=x.available});
     const S=Object.fromEntries(st.map(x=>[x.key,x.value]));

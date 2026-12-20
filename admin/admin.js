@@ -7,7 +7,7 @@ const SIZES = ["S", "M", "L", "XL"], SIZES_W = ["XS", "S", "M", "L"];
 const STATUS = ["pendiente", "pagado", "enviado", "entregado", "cancelado"];
 let tt; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); }
 const view = $("#view");
-const TABS = [["reportes", "Reportes"], ["productos", "Productos"], ["inventario", "Inventario"], ["pedidos", "Pedidos"], ["clientes", "Clientes"], ["promos", "Promociones"], ["config", "Configuración"]];
+const TABS = [["reportes", "Reportes"], ["productos", "Productos"], ["inventario", "Inventario"], ["pedidos", "Pedidos"], ["clientes", "Clientes"], ["promos", "Promociones"], ["suscriptores", "Suscriptores"], ["config", "Configuración"]];
 let tab = "reportes", cache = {};
 
 async function guard(fn) { try { return await fn(); } catch (e) { if (e.status === 401 || /JWT/i.test(e.message)) { SB.logout(); location.reload(); return; } toast("Error: " + e.message); console.error(e); } }
@@ -87,6 +87,7 @@ const VIEWS = {
         <label>Categoría<input name="cat" required value="${esc(v.cat)}"></label>
         <label>Género<select name="gender"><option ${v.gender === "hombre" ? "selected" : ""}>hombre</option><option ${v.gender === "mujer" ? "selected" : ""}>mujer</option></select></label>
         <label>Precio (COP)<input name="price" type="number" min="0" step="500" required value="${v.price}"></label>
+        <label>Precio anterior (opcional, para mostrar oferta)<input name="compare_price" type="number" min="0" step="500" value="${v.compare_price || ""}" placeholder="vacío = sin oferta"></label>
         <label>Etiqueta<select name="badge"><option value="">(ninguna)</option>${["NUEVO", "TOP", "LIMITADO"].map((b) => `<option ${v.badge === b ? "selected" : ""}>${b}</option>`).join("")}</select></label>
         <label class="full">Descripción<textarea name="description" rows="3">${esc(v.description)}</textarea></label>
         <label>Foto (archivo)<input type="file" name="file" accept="image/jpeg,image/png,image/webp"></label>
@@ -100,7 +101,8 @@ const VIEWS = {
         const f = new FormData(e.target); let img = f.get("img").trim(); const file = f.get("file");
         if (file && file.size) { if (file.size > 3e6) return toast("La foto pesa más de 3 MB"); img = await SB.upload(file, Date.now() + "-" + file.name.replace(/[^\w.-]/g, "_")); }
         if (!img) return toast("Falta la foto");
-        const row = { name: f.get("name").trim(), color: f.get("color").trim(), cat: f.get("cat").trim(), gender: f.get("gender"), price: +f.get("price"), badge: f.get("badge") || null, description: f.get("description").trim(), img, photo: f.get("photo") === "on", active: f.get("active") === "on" };
+        if (f.get("compare_price") && +f.get("compare_price") <= +f.get("price")) return toast("El precio anterior debe ser mayor al precio actual");
+        const row = { name: f.get("name").trim(), color: f.get("color").trim(), cat: f.get("cat").trim(), gender: f.get("gender"), price: +f.get("price"), compare_price: f.get("compare_price") ? +f.get("compare_price") : null, badge: f.get("badge") || null, description: f.get("description").trim(), img, photo: f.get("photo") === "on", active: f.get("active") === "on" };
         p ? await SB.update("products", { id: "eq." + p.id }, row) : await SB.insert("products", [row]);
         toast("Guardado ✓"); go("productos"); }); };
       $("#pform").scrollIntoView({ behavior: "smooth" });
@@ -176,6 +178,16 @@ const VIEWS = {
     view.onclick = (e) => { const t = e.target.closest("[data-t]"), d = e.target.closest("[data-d]");
       if (t) guard(async () => { await SB.update("coupons", { code: "eq." + t.dataset.t }, { active: t.dataset.a !== "true" }); go("promos"); });
       if (d) guard(async () => { if (confirm("¿Borrar el cupón " + d.dataset.d + "?")) { await SB.remove("coupons", { code: "eq." + d.dataset.d }); go("promos"); } }); };
+  },
+
+  /* ===== SUSCRIPTORES ===== */
+  async suscriptores() {
+    const ss = await SB.select("subscribers", { select: "*", order: "created_at.desc", limit: 10000 });
+    view.innerHTML = `<h2>Suscriptores (${ss.length})</h2><div class="row"><button class="btn sm" id="csv">Descargar CSV</button></div>
+      <div class="panel mt"><table><thead><tr><th>Correo</th><th>Fecha</th></tr></thead><tbody>${ss.map((s) => `<tr><td>${esc(s.email)}</td><td>${fdate(s.created_at)}</td></tr>`).join("") || '<tr><td colspan="2">Aún no hay suscriptores.</td></tr>'}</tbody></table></div>`;
+    $("#csv").onclick = () => { const q = (v) => '"' + String(v).replace(/"/g, '""').replace(/^[=+\-@]/, "'$&") + '"';
+      const blob = new Blob(["\ufeffcorreo,fecha\n" + ss.map((s) => q(s.email) + "," + q(s.created_at)).join("\n")], { type: "text/csv" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "suscriptores.csv"; a.click(); };
   },
 
   /* ===== CONFIGURACIÓN ===== */
