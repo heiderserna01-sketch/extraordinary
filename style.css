@@ -143,3 +143,6 @@ img.ph{object-position:50% 16%}
 @media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}}
 
 .art.tall{aspect-ratio:4/5}
+
+.logo img{height:54px;width:auto;display:block}
+@media(max-width:640px){.logo img{height:44px}}
