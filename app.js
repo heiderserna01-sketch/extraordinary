@@ -178,7 +178,12 @@ function renderGrid(){
   if(sortBy==="new")list=[...list].sort((a,b)=>b.id-a.id);
   if(sortBy==="pa")list=[...list].sort((a,b)=>a.price-b.price||b.id-a.id);
   if(sortBy==="pd")list=[...list].sort((a,b)=>b.price-a.price||b.id-a.id);
-  $("#grid").innerHTML=list.map(card).join("");
+  const g=$("#grid");
+  if(gender==="todo"){
+    // "Todo": un bloque por género (Hombre / Mujer), cada uno con su encabezado
+    g.classList.add("grouped");
+    g.innerHTML=[["hombre","Hombre"],["mujer","Mujer"]].map(([k,t])=>{const L=list.filter(p=>p.gender===k);return L.length?`<section class="gblock"><div class="gh"><h3>${t} <small>(${L.length})</small></h3><button type="button" class="gh-link" data-g="${k}">Ver solo ${t.toLowerCase()} →</button></div><div class="grid">${L.map(card).join("")}</div></section>`:""}).join("");
+  }else{g.classList.remove("grouped");g.innerHTML=list.map(card).join("")}
   $("#count").textContent=`(${list.length})`;$("#none").hidden=list.length>0;
   renderFilters();renderFacets();renderActive();
   if($("#fShow"))$("#fShow").textContent=`Ver ${list.length} producto${list.length===1?"":"s"}`;
@@ -209,6 +214,7 @@ function clearFilter(k){
 }
 function setGender(g,scroll){gender=g;filter="Todo";if(!PRODUCTS.some(p=>pass(p)))fSize=fColor=fPrice="";document.querySelectorAll("#gender button").forEach(b=>b.classList.toggle("on",b.dataset.g===g));renderFilters();renderGrid();if(scroll)$("#tienda").scrollIntoView({behavior:"smooth"})}
 document.querySelectorAll("#gender button").forEach(b=>b.addEventListener("click",()=>setGender(b.dataset.g)));
+$("#grid").addEventListener("click",e=>{const b=e.target.closest(".gh-link");if(b)setGender(b.dataset.g)});
 document.querySelectorAll("[data-gender]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();setGender(a.dataset.gender,true)}));
 function setFilter(c,scroll){filter=c;renderFilters();renderGrid();if(scroll)$("#tienda").scrollIntoView({behavior:"smooth"})}
 renderFilters();renderGrid();

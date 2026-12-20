@@ -271,3 +271,12 @@ body.fp-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)
 .tiles{grid-template-columns:repeat(3,1fr)}
 @media(max-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}.tiles .tile:first-child{grid-column:1/-1;aspect-ratio:16/10}.tiles .tile:first-child img{object-position:center 30%}}
+
+/* Catálogo "Todo": bloques por género */
+.grid.grouped{display:block}
+.gblock+.gblock{margin-top:44px}
+.gh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid #111}
+.gh h3{margin:0;font:800 30px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.02em}
+.gh h3 small{font:600 15px 'Barlow',sans-serif;color:#777;letter-spacing:0}
+.gh-link{background:none;border:0;font:600 14px inherit;font-family:inherit;color:#111;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0;white-space:nowrap}
+@media(max-width:640px){.gh h3{font-size:24px}.gblock+.gblock{margin-top:32px}.gh-link{font-size:13px}}
