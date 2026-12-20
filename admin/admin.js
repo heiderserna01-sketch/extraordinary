@@ -33,7 +33,13 @@ function start() {
   $("#tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) go(b.dataset.t); };
   go("reportes");
 }
-function go(t) { tab = t; document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === t)); view.innerHTML = "<p>Cargando…</p>"; guard(() => VIEWS[t]()); }
+const side = () => $("#side");
+function menu(open) { side().classList.toggle("open", open); $("#scrim").classList.toggle("show", open); document.body.classList.toggle("noscroll", open); $("#burger").setAttribute("aria-expanded", open); }
+$("#burger").onclick = () => menu(!side().classList.contains("open"));
+$("#scrim").onclick = () => menu(false);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") menu(false); });
+window.matchMedia("(min-width:900px)").addEventListener("change", (m) => { if (m.matches) menu(false); });
+function go(t) { tab = t; menu(false); const lb = TABS.find((x) => x[0] === t); $("#curtab").textContent = lb ? lb[1] : ""; document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === t)); view.innerHTML = "<p>Cargando…</p>"; guard(() => VIEWS[t]()); }
 
 const getProducts = async () => (cache.products = await SB.select("products", { select: "*", order: "id.asc" }));
 const getStock = async () => (cache.stock = await SB.select("stock", { select: "*" }));
