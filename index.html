@@ -22,27 +22,20 @@
 <div class="util"><span>Colombia</span><nav><a href="#ayuda">Ayuda</a><a href="#ayuda">Envíos</a><a href="#" id="waLink">WhatsApp</a><a href="https://www.instagram.com/extraordinar.y_/" target="_blank" rel="noopener">Instagram</a></nav></div>
 
 <header class="nav">
+  <button class="burger" id="burger" aria-label="Abrir filtros" aria-expanded="false"><span></span><span></span><span></span></button>
   <a href="#" class="logo" aria-label="EXTRAORDINARY — No sigas el molde"><img src="img/logo.png" alt="EXTRAORDINARY — No sigas el molde"></a>
-  <nav class="menu" id="sidePanel" aria-label="Menú principal">
-    <div class="menu-head"><img src="img/logo.png" alt="EXTRAORDINARY"><button class="menu-close" id="menuClose" type="button" aria-label="Cerrar menú">✕</button></div>
+  <nav class="menu" aria-label="Menú principal">
     <a href="#nuevo">Lo nuevo</a>
-    <a href="#destacados">Destacados</a>
     <a href="#estilos">Estilos</a>
-    <a href="#tienda" data-gender="hombre">Hombre</a>
     <a href="#tienda" data-gender="mujer">Mujer</a>
     <a href="#looks">Looks</a>
-    <a href="#tienda">Todas las camisetas</a>
-    <a href="#filosofia">Filosofía</a>
-    <a href="#nosotros">Envíos y pagos</a>
+    <a href="#tienda">Camisetas</a>
+    <a href="#nosotros">Nosotros</a>
     <a href="https://www.instagram.com/extraordinar.y_/" target="_blank" rel="noopener">Instagram</a>
-    <a href="#" id="waLink4" target="_blank" rel="noopener">WhatsApp</a>
-    <button class="menu-top" id="menuTop" type="button">↑ Volver arriba</button>
   </nav>
-  <div class="menu-ov" id="menuOv"></div>
   <div class="nav-r">
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar" autocomplete="off"></label>
     <a class="ig" href="https://www.instagram.com/extraordinar.y_/" target="_blank" rel="noopener" aria-label="Instagram @extraordinar.y_"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
     <button class="bag" id="openCart" aria-label="Abrir bolsa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 016 0"/></svg><span id="cartCount">0</span></button>
   </div>
 </header>
@@ -90,7 +83,8 @@
 </section>
 
 <section class="blk" id="tienda">
-  <div class="blk-head"><h2>TODAS LAS CAMISETAS <small id="count"></small></h2></div>
+  <div class="blk-head"><h2>TODAS LAS CAMISETAS <small id="count"></small></h2><button class="filter-btn" id="openFilters" type="button">☰ Filtrar</button></div>
+  <div id="gSlot"></div>
   <div class="gender" id="gender"><button class="on" data-g="todo">Todo</button><button data-g="hombre">Hombre</button><button data-g="mujer">Mujer</button></div>
   <div class="bar">
     <div class="filters" id="filters"></div>
@@ -186,6 +180,12 @@
     <button class="pill dark full" id="goBtn">Finalizar pedido</button>
     <p class="small">Tu pedido se envía por WhatsApp y ahí confirmamos el pago y el envío. No se cobra nada en línea.</p>
   </div>
+</aside>
+<div class="fp-ov" id="fpOv"></div>
+<aside class="fpanel" id="fpanel" aria-label="Filtros" aria-hidden="true">
+  <div class="fp-head"><h3>FILTROS</h3><button class="fp-x" id="fpX" type="button" aria-label="Cerrar filtros">✕</button></div>
+  <div class="fp-body" id="fpBody"></div>
+  <div class="fp-foot"><button class="pill dark full" id="fShow" type="button">Ver productos</button><button class="clear" id="fpClear" type="button">Limpiar filtros</button></div>
 </aside>
 <div class="toast" id="toast"></div>
 <script src="app.js"></script>

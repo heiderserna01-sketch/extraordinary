@@ -138,7 +138,7 @@ let cart=[];try{cart=JSON.parse(localStorage.getItem("xo_cart2")||"[]")}catch(e)
 let filter="Todo",current=null,size=null;
 const save=()=>{try{localStorage.setItem("xo_cart2",JSON.stringify(cart))}catch(e){}};
 $("#year").textContent=new Date().getFullYear();
-$("#waLink").href=$("#waLink2").href=$("#waLink4").href=$("#waLink3").href=$("#waFab").href="https://wa.me/"+CONFIG.whatsapp;
+$("#waLink").href=$("#waLink2").href=$("#waLink3").href=$("#waFab").href="https://wa.me/"+CONFIG.whatsapp;
 
 /* ====== CATÁLOGO ====== */
 let query="",sortBy="feat",gender="todo",fSize="",fColor="",fPrice="";
@@ -160,6 +160,7 @@ function renderGrid(){
   if(sortBy==="pd")list=[...list].sort((a,b)=>b.price-a.price||b.id-a.id);
   $("#grid").innerHTML=list.map(card).join("");
   $("#count").textContent=`(${list.length})`;$("#none").hidden=list.length>0;
+  if($("#fShow"))$("#fShow").textContent=`Ver ${list.length} producto${list.length===1?"":"s"}`;
 }
 function setGender(g,scroll){gender=g;document.querySelectorAll("#gender button").forEach(b=>b.classList.toggle("on",b.dataset.g===g));renderFilters();renderGrid();if(scroll)$("#tienda").scrollIntoView({behavior:"smooth"})}
 document.querySelectorAll("#gender button").forEach(b=>b.addEventListener("click",()=>setGender(b.dataset.g)));
@@ -181,14 +182,21 @@ $("#q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();r
   if(query&&!m.length)$("#tienda").scrollIntoView({behavior:"smooth"})});
 sug.addEventListener("click",e=>{const b=e.target.closest("button");if(b){sug.hidden=true;openProduct(+b.dataset.id)}});
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))sug.hidden=true});
-const setMenu=o=>{document.body.classList.toggle("menu-open",o);$("#burger").setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":($("#pdp").hidden?"":"hidden")};
-$("#burger").addEventListener("click",()=>setMenu(!document.body.classList.contains("menu-open")));
-$("#menuClose").onclick=$("#menuOv").onclick=()=>setMenu(false);
-document.querySelectorAll(".menu a").forEach(l=>l.addEventListener("click",()=>setMenu(false)));
-const goTop=e=>{e&&e.preventDefault();setMenu(false);scrollTo({top:0,behavior:"smooth"})};
-$("#menuTop").onclick=$("#toTop").onclick=$("#footTop").onclick=goTop;
+/* Panel lateral: SOLO filtros (en celular/tablet). Los controles se mueven al panel y vuelven en escritorio. */
+const mq=matchMedia("(max-width:1000px)");
+const movers=[$("#gender"),document.querySelector("#tienda .bar"),document.querySelector("#tienda .adv")];
+const homes=movers.map(n=>{const c=document.createComment("slot");n.parentNode.insertBefore(c,n);return c});
+function placeFilters(){movers.forEach((n,i)=>mq.matches?$("#fpBody").appendChild(n):homes[i].after(n));if(!mq.matches)setFP(false)}
+const setFP=o=>{document.body.classList.toggle("fp-open",o);$("#burger").setAttribute("aria-expanded",o);$("#fpanel").setAttribute("aria-hidden",!o);document.body.style.overflow=o?"hidden":($("#pdp").hidden?"":"hidden")};
+mq.addEventListener("change",placeFilters);placeFilters();
+$("#burger").addEventListener("click",()=>setFP(!document.body.classList.contains("fp-open")));
+$("#openFilters").onclick=()=>setFP(true);
+$("#fpOv").onclick=$("#fpX").onclick=$("#fShow").onclick=()=>setFP(false);
+$("#fpClear").onclick=()=>$("#fClear").click();
+const goTop=e=>{e&&e.preventDefault();scrollTo({top:0,behavior:"smooth"})};
+$("#toTop").onclick=$("#footTop").onclick=goTop;
 addEventListener("scroll",()=>{$("#toTop").hidden=scrollY<700},{passive:true});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open"))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("fp-open"))setFP(false)});
 $("#sort").addEventListener("change",e=>{sortBy=e.target.value;renderGrid()});
 for(const id of ["#grid","#newRow"]){
   $(id).addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)});
