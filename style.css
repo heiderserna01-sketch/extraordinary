@@ -249,3 +249,7 @@ body.fp-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)
 .af{border:0;background:#111;color:#fff;border-radius:99px;padding:7px 14px;font:600 13px 'Barlow';cursor:pointer}
 .af:hover{background:#333}
 .none .clear{margin-left:8px}
+
+.art.sold img{filter:grayscale(1);opacity:.55}.art.sold::after{content:"Agotado";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#111;color:#fff;padding:8px 16px;font:700 14px 'Barlow';letter-spacing:.08em;text-transform:uppercase}
+.sz[disabled]{color:#aaa;background:#f4f4f4;text-decoration:line-through;cursor:not-allowed}.sz small{display:block;font:500 10px 'Barlow';text-decoration:none}
+.cp{display:flex;gap:8px;margin-top:4px}.cp input{flex:1;margin:0!important;text-transform:uppercase}.cp button{border:0;background:#111;color:#fff;border-radius:8px;padding:0 16px;font:700 14px 'Barlow';cursor:pointer}

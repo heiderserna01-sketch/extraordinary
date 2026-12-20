@@ -134,6 +134,8 @@ const PRODUCTS = [
 const prod=id=>PRODUCTS.find(p=>p.id===id);
 const $=s=>document.querySelector(s);
 const money=n=>"$"+n.toLocaleString("es-CO");
+/* Disponibilidad por talla (solo si hay Supabase): STOCK[id][talla]=false => agotada */
+const STOCK={};const sizeOK=(id,sz)=>!(STOCK[id]&&STOCK[id][sz]===false);const soldOut=p=>p.sizes.every(z=>!sizeOK(p.id,z));
 let cart=[];try{cart=JSON.parse(localStorage.getItem("xo_cart2")||"[]")}catch(e){}
 let filter="Todo",current=null,size=null;
 const save=()=>{try{localStorage.setItem("xo_cart2",JSON.stringify(cart))}catch(e){}};
@@ -144,7 +146,7 @@ $("#waLink").href=$("#waLink2").href=$("#waLink3").href=$("#waFab").href="https:
 let query="",sortBy="feat",gender="todo",fSize="",fColor="",fPrice="";
 const card=p=>`
   <article class="card" data-id="${p.id}" tabindex="0">
-    <div class="art${p.photo?" tall":""}"><img class="${p.photo?"ph":""}" src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="flag">${p.badge==="NUEVO"?"Lo último":p.badge==="TOP"?"Destacado":p.badge==="LIMITADO"?"Edición limitada":p.badge}</span>`:""}</div>
+    <div class="art${p.photo?" tall":""}${soldOut(p)?" sold":""}"><img class="${p.photo?"ph":""}" src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="flag">${p.badge==="NUEVO"?"Lo último":p.badge==="TOP"?"Destacado":p.badge==="LIMITADO"?"Edición limitada":p.badge}</span>`:""}</div>
     <div class="info">${p.badge==="NUEVO"?'<div class="tag">Lo último</div>':p.badge==="TOP"?'<div class="tag">Destacado</div>':'<div class="tag">&nbsp;</div>'}<h3>${p.name}</h3><div class="sub2">${p.cat} · ${p.color}</div><div class="price">${money(p.price)}</div></div>
   </article>`;
 function renderFilters(){
@@ -231,9 +233,12 @@ for(const id of ["#grid","#newRow"]){
   $(id).addEventListener("keydown",e=>{if(e.key==="Enter"){const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)}});
 }
 /* Lo último */
+function renderSections(){
 $("#newRow").innerHTML=[...PRODUCTS].sort((a,b)=>(b.badge?1:0)-(a.badge?1:0)||b.id-a.id).slice(0,10).map(card).join("");
 /* Destacados (selección de la marca) */
 $("#featRow").innerHTML=PRODUCTS.filter(p=>p.badge==="TOP").map(card).join("");
+}
+renderSections();
 $("#featRow").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)});
 $("#dpv").onclick=()=>scrollBy($("#featRow"),-1);$("#dnx").onclick=()=>scrollBy($("#featRow"),1);
 /* Compra por estilo */
@@ -242,8 +247,9 @@ $("#tiles").innerHTML=`<a class="tile" href="#tienda" data-gender="mujer"><img s
 $("#tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;e.preventDefault();if(t.dataset.gender){setGender(t.dataset.gender,true)}else{setGender("todo");setFilter(t.dataset.go,true)}});
 /* Compra el look */
 const lookHTML=p=>`<div class="look-card" data-id="${p.id}"><img src="${p.img}" alt="Look ${p.name}" loading="lazy"><div class="lbl"><span>${p.name}</span><i>→</i></div></div>`;
-$("#lookRow").innerHTML=PRODUCTS.filter(p=>p.photo&&p.gender==="hombre").map(lookHTML).join("");
-$("#lookRowW").innerHTML=PRODUCTS.filter(p=>p.photo&&p.gender==="mujer").map(lookHTML).join("");
+function renderLooks(){$("#lookRow").innerHTML=PRODUCTS.filter(p=>p.photo&&p.gender==="hombre").map(lookHTML).join("");
+$("#lookRowW").innerHTML=PRODUCTS.filter(p=>p.photo&&p.gender==="mujer").map(lookHTML).join("")}
+renderLooks();
 for(const id of ["#lookRow","#lookRowW"])$(id).addEventListener("click",e=>{const t=e.target.closest(".look-card");if(t)openProduct(+t.dataset.id)});
 /* Carruseles */
 const scrollBy=(el,d)=>el.scrollBy({left:d*el.clientWidth*.8,behavior:"smooth"});
@@ -291,8 +297,8 @@ $("#crumbs").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)re
 $("#related").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openProduct(+c.dataset.id)});
 $("#zoom").addEventListener("click",e=>{$("#zoom").classList.toggle("on");const r=$("#zoom").getBoundingClientRect();$("#pImg").style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%"});
 $("#zoom").addEventListener("mousemove",e=>{if(!$("#zoom").classList.contains("on"))return;const r=$("#zoom").getBoundingClientRect();$("#pImg").style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%"});
-function paintSizes(){$("#pSizes").innerHTML=current.sizes.map(s=>`<button class="sz ${s===size?"on":""}" data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join("")}
-$("#pSizes").addEventListener("click",e=>{const b=e.target.closest(".sz");if(b){size=b.dataset.s;$("#pErr").textContent="";paintSizes()}});
+function paintSizes(){$("#pSizes").innerHTML=current.sizes.map(s=>`<button class="sz ${s===size?"on":""}" data-s="${s}" aria-pressed="${s===size}" ${sizeOK(current.id,s)?"":"disabled title=\"Agotada\""}>${s}${sizeOK(current.id,s)?"":"<small>agotada</small>"}</button>`).join("")}
+$("#pSizes").addEventListener("click",e=>{const b=e.target.closest(".sz:not([disabled])");if(b){size=b.dataset.s;$("#pErr").textContent="";paintSizes()}});
 $("#qDec").onclick=()=>{qty=Math.max(1,qty-1);$("#qVal").textContent=qty};$("#qInc").onclick=()=>{qty=Math.min(10,qty+1);$("#qVal").textContent=qty};
 function addCurrent(){
   if(!size){$("#pErr").textContent="Elige una talla para continuar.";$("#pSizes").scrollIntoView({block:"center",behavior:"smooth"});return false}
@@ -305,10 +311,12 @@ $("#pBuy").onclick=()=>{if(addCurrent()){openCart();$("#checkout").hidden=false;
 $("#shCopy").onclick=async()=>{try{await navigator.clipboard.writeText(pageURL(current.id));toast("Enlace copiado ✓")}catch(e){toast("No se pudo copiar. Copia la dirección del navegador.")}};
 
 /* ====== BOLSA ====== */
+let cpn=null; // {code,discount,sub}: cupón validado por el servidor para ese subtotal
 function totals(){
   const sub=cart.reduce((s,i)=>s+prod(i.id).price*i.qty,0);
+  const disc=cpn&&cpn.sub===sub?cpn.discount:0;
   const ship=sub===0||sub>=CONFIG.freeShippingFrom?0:CONFIG.shippingCost;
-  return{sub,ship,total:sub+ship};
+  return{sub,ship,disc,total:sub-disc+ship};
 }
 function renderCart(){
   cart=cart.filter(i=>prod(i.id));
@@ -321,6 +329,8 @@ function renderCart(){
   $("#goBtn").disabled=!cart.length;$("#goBtn").style.opacity=cart.length?1:.4;
   const t=totals(),left=CONFIG.freeShippingFrom-t.sub;
   $("#subtotal").textContent=money(t.sub);$("#shipping").textContent=t.ship?money(t.ship):"Gratis";$("#total").textContent=money(t.total);
+  $("#discRow").hidden=!t.disc;$("#discount").textContent="−"+money(t.disc);
+  if(cpn&&cpn.sub!==t.sub){cpn=null;$("#cpMsg").textContent="Tu carrito cambió: vuelve a aplicar el cupón."}
   $("#shipBar").innerHTML=t.sub===0?"":(left>0?`Te faltan ${money(left)} para envío gratis`:"¡Tienes envío gratis!")+`<i><u style="width:${Math.min(100,t.sub/CONFIG.freeShippingFrom*100)}%"></u></i>`;
 }
 $("#cartItems").addEventListener("click",e=>{
@@ -341,7 +351,7 @@ const WOMPI_ON=!!(CONFIG.wompi&&CONFIG.wompi.publicKey&&CONFIG.wompi.signatureEn
 if(WOMPI_ON)$("#cPay").insertAdjacentHTML("afterbegin",'<option value="WOMPI">Pagar en línea (tarjeta, PSE, Nequi) — Wompi</option>');
 const FIELDS=["#cName","#cPhone","#cMail","#cDep","#cCity","#cAddr"];
 FIELDS.forEach(f=>$(f).addEventListener("input",()=>$(f).classList.remove("bad")));
-$("#goBtn").onclick=()=>{
+$("#goBtn").onclick=async()=>{
   const co=$("#checkout");
   if(co.hidden){co.hidden=false;$("#goBtn").textContent="ENVIAR PEDIDO POR WHATSAPP";return}
   const v=id=>$(id).value.trim(),name=v("#cName"),phone=v("#cPhone").replace(/[\s-]/g,""),mail=v("#cMail"),dep=v("#cDep"),city=v("#cCity"),addr=v("#cAddr"),note=v("#cNote"),pay=v("#cPay");
@@ -355,19 +365,60 @@ $("#goBtn").onclick=()=>{
   FIELDS.forEach(f=>$(f).classList.toggle("bad",bad.some(b=>b[0]===f)));
   if(bad.length){$("#cErr").textContent=bad[0][1];$(bad[0][0]).focus();return}
   $("#cErr").textContent="";
-  const t=totals();
+  let t=totals(),ref=null;
   const lines=cart.map(i=>{const p=prod(i.id);return`• ${i.qty}x ${p.name} (${p.color}, talla ${i.size}) — ${money(p.price*i.qty)}`});
-  const msg=`Hola EXTRAORDINARY! Quiero hacer este pedido:\n\n${lines.join("\n")}\n\nSubtotal: ${money(t.sub)}\nEnvío: ${t.ship?money(t.ship):"Gratis"}\nTOTAL: ${money(t.total)}\n\nMedio de pago: ${pay}\n\nNombre: ${name}\nTeléfono: ${phone}\nCorreo: ${mail}\nDepartamento: ${dep}\nCiudad: ${city}\nDirección: ${addr}${note?"\nNota: "+note:""}`;
-  if(pay==="WOMPI"){payWompi({name,phone,mail,dep,city,addr,msg,lines});return}
+  if(SB.enabled()){
+    // El pedido se registra en el servidor: precios, inventario y cupón se validan allí.
+    const btn=$("#goBtn"),txt=btn.textContent;btn.disabled=true;btn.textContent="REGISTRANDO PEDIDO…";
+    ref="EXTRA-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+    try{
+      const r=await SB.rpc("create_order",{p:{reference:ref,name,phone,email:mail,dep,city,address:addr,note,pay_method:pay==="WOMPI"?"Wompi":pay,coupon:cpn&&cpn.sub===t.sub?cpn.code:"",items:cart.map(i=>({id:i.id,size:i.size,qty:i.qty}))}});
+      t={sub:r.subtotal,ship:r.shipping,disc:r.discount,total:r.total};
+    }catch(e){$("#cErr").textContent=orderError(e);btn.disabled=false;btn.textContent=txt;if(/AGOTADO/.test(e.message))loadRemote();return}
+    btn.disabled=false;btn.textContent=txt;
+  }
+  const msg=`Hola EXTRAORDINARY! Quiero hacer este pedido:${ref?"\nPedido N°: "+ref:""}\n\n${lines.join("\n")}\n\nSubtotal: ${money(t.sub)}${t.disc?"\nDescuento: −"+money(t.disc):""}\nEnvío: ${t.ship?money(t.ship):"Gratis"}\nTOTAL: ${money(t.total)}\n\nMedio de pago: ${pay==="WOMPI"?"Wompi (en línea)":pay}\n\nNombre: ${name}\nTeléfono: ${phone}\nCorreo: ${mail}\nDepartamento: ${dep}\nCiudad: ${city}\nDirección: ${addr}${note?"\nNota: "+note:""}`;
+  if(pay==="WOMPI"){payWompi({name,phone,mail,dep,city,addr,msg,lines,ref});return}
   const w=window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg),"_blank");
   if(!w){location.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg)}
-  cart=[];save();renderCart();closeCart();toast("Abrimos WhatsApp para enviar tu pedido ✓");
+  cart=[];cpn=null;save();renderCart();closeCart();toast("Abrimos WhatsApp para enviar tu pedido ✓");
 };
+function orderError(e){
+  const m=e.message||"";
+  if(m.includes("AGOTADO:"))return "Se agotó "+m.split("AGOTADO:")[1].trim()+". Actualizamos la disponibilidad: ajusta tu carrito.";
+  if(m.includes("CUPON_MINIMO"))return "El cupón requiere una compra mínima de "+money(+m.split("CUPON_MINIMO:")[1]||0)+".";
+  if(m.includes("CUPON_INVALIDO"))return "Ese cupón no es válido o ya venció.";
+  if(m.includes("PRODUCTO_NO_DISPONIBLE"))return "Un producto de tu carrito ya no está disponible.";
+  return "No pudimos registrar tu pedido. Revisa tus datos o inténtalo de nuevo.";
+}
+$("#cpWrap").hidden=!SB.enabled();
+$("#cApply").onclick=async()=>{
+  const code=$("#cCoupon").value.trim().toUpperCase(),t=totals();
+  if(!code){$("#cpMsg").textContent="Escribe un código.";return}
+  if(!t.sub){$("#cpMsg").textContent="Tu bolsa está vacía.";return}
+  try{const d=await SB.rpc("validate_coupon",{code,subtotal:t.sub});cpn={code,discount:d,sub:t.sub};renderCart();$("#cpMsg").textContent="Cupón aplicado: −"+money(d)+" ✓"}
+  catch(e){cpn=null;renderCart();$("#cpMsg").textContent=orderError(e)}
+};
+async function loadRemote(){
+  if(!SB.enabled())return;
+  try{
+    const [rows,stk,st]=await Promise.all([SB.select("products",{select:"*",active:"eq.true",order:"id.asc"}),SB.select("stock_public",{select:"*"}),SB.select("settings",{select:"*"})]);
+    if(!rows.length)return; // base vacía: se conserva el catálogo estático
+    PRODUCTS.length=0;
+    rows.forEach(r=>PRODUCTS.push({id:r.id,name:r.name,color:r.color,cat:r.cat,gender:r.gender,price:r.price,img:r.img,photo:r.photo,badge:r.badge||undefined,desc:r.description||DESC[r.cat],sizes:r.gender==="mujer"?SIZES_W:SIZES}));
+    for(const k in STOCK)delete STOCK[k];
+    stk.forEach(x=>{(STOCK[x.product_id]=STOCK[x.product_id]||{})[x.size]=x.available});
+    const S=Object.fromEntries(st.map(x=>[x.key,x.value]));
+    if(+S.free_shipping_from)CONFIG.freeShippingFrom=+S.free_shipping_from;
+    if(S.shipping_cost!==undefined&&S.shipping_cost!=="")CONFIG.shippingCost=+S.shipping_cost;
+    renderFilters();renderGrid();renderSections();renderLooks();renderCart();route();
+  }catch(e){console.warn("Catálogo remoto no disponible; se usa el catálogo estático.",e)}
+}
 async function payWompi(d){
   const btn=$("#goBtn");btn.disabled=true;const txt=btn.textContent;btn.textContent="PREPARANDO PAGO…";
   try{
-    const reference="EXTRA-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
-    const r=await fetch(CONFIG.wompi.signatureEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference,items:cart.map(i=>({id:i.id,qty:i.qty}))})});
+    const reference=d.ref||("EXTRA-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase());
+    const r=await fetch(CONFIG.wompi.signatureEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d.ref?{reference}:{reference,items:cart.map(i=>({id:i.id,qty:i.qty}))})});
     if(!r.ok)throw new Error("firma "+r.status);
     const sg=await r.json();
     localStorage.setItem("xo_pending",JSON.stringify({reference,env:CONFIG.wompi.env,amount:sg.amountInCents,msg:d.msg.replace("Quiero hacer este pedido:","Pedido PAGADO en línea con Wompi (ref. "+reference+"):"),ts:Date.now()}));
@@ -377,5 +428,5 @@ async function payWompi(d){
     location.href="https://checkout.wompi.co/p/?"+q.toString();
   }catch(e){$("#cErr").textContent="No pudimos iniciar el pago en línea. Intenta de nuevo o elige otro medio de pago.";btn.disabled=false;btn.textContent=txt}
 }
-renderCart();route();
+renderCart();route();loadRemote();
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}

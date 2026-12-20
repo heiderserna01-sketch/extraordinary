@@ -4,4 +4,8 @@ compatibility_date = "2024-11-01"
 
 [vars]
 ALLOWED_ORIGIN = "https://heiderserna01-sketch.github.io"
-# El secreto de integridad NO va aquí. Se guarda con:  npx wrangler secret put WOMPI_INTEGRITY_SECRET
+SUPABASE_URL = ""   # https://TU-PROYECTO.supabase.co
+# Los secretos NO van aquí. Se guardan con:
+#   npx wrangler secret put WOMPI_INTEGRITY_SECRET
+#   npx wrangler secret put WOMPI_EVENTS_SECRET
+#   npx wrangler secret put SUPABASE_SERVICE_KEY
