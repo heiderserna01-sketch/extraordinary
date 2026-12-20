@@ -67,17 +67,17 @@ const PRODUCTS = [
   {id:63,name:"Script Heart",color:"Blanco",cat:"Letras",gender:"mujer",price:PRECIO,img:"img/mujer27.jpg",photo:true,desc:"Camiseta oversize blanca con Extraordinary en cursiva grande y un corazón."},
   {id:64,name:"Bow Black",color:"Negro",cat:"Lazos",gender:"mujer",price:PRECIO,img:"img/mujer28.jpg",photo:true,desc:"Camiseta oversize negra con un lazo rosa y estrellas sobre el nombre EXTRAORDINARY."},
   {id:25,name:"Silver Dragon",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art01.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con un dragón plateado en el costado, estrellas y la E. de la marca en el pecho."},
-  {id:26,name:"Sakura Bloom",color:"Blanco",cat:"Diseños",price:PRECIO,img:"img/art02.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con ramas de cerezo en el costado y el nombre EXTRAORDINARY al frente."},
+  {id:26,name:"Sakura Bloom",color:"Blanco",cat:"Gráficos",gender:"mujer",price:PRECIO,img:"img/art02.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con ramas de cerezo en el costado y el nombre EXTRAORDINARY al frente."},
   {id:27,name:"Silver Flame",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art03.jpg",photo:true,badge:"TOP",desc:"Camiseta oversize negra con llamas plateadas en el costado y la E. en el pecho."},
-  {id:28,name:"Ink Dragon",color:"Blanco",cat:"Diseños",price:PRECIO,img:"img/art04.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con un dragón negro al frente y el nombre EXTRAORDINARY en vertical sobre la manga."},
-  {id:29,name:"Butterfly Star",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art05.jpg",photo:true,desc:"Camiseta oversize negra con una mariposa plateada entre estrellas y la E. de la marca."},
+  {id:28,name:"Ink Dragon",color:"Blanco",cat:"Gráficos",gender:"mujer",price:PRECIO,img:"img/art04.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con un dragón negro al frente y el nombre EXTRAORDINARY en vertical sobre la manga."},
+  {id:29,name:"Butterfly Star",color:"Negro",cat:"Gráficos",gender:"mujer",price:PRECIO,img:"img/art05.jpg",photo:true,desc:"Camiseta oversize negra con una mariposa plateada entre estrellas y la E. de la marca."},
   {id:30,name:"Ink Splash",color:"Blanco",cat:"Diseños",price:PRECIO,img:"img/art06.jpg",photo:true,desc:"Camiseta oversize blanca con salpicadura de tinta negra en el costado y el nombre al frente."},
-  {id:31,name:"Red Dragon",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art07.jpg",photo:true,badge:"TOP",desc:"Camiseta oversize negra con un dragón rojo y plateado entre nubes. Detalle de manga en estrella."},
+  {id:31,name:"Red Dragon",color:"Negro",cat:"Gráficos",gender:"mujer",price:PRECIO,img:"img/art07.jpg",photo:true,badge:"TOP",desc:"Camiseta oversize negra con un dragón rojo y plateado entre nubes. Detalle de manga en estrella."},
   {id:32,name:"Angel Statue",color:"Blanco",cat:"Diseños",price:PRECIO,img:"img/art08.jpg",photo:true,badge:"LIMITADO",desc:"Camiseta oversize blanca con una estatua de ángel en tonos grises y el nombre en vertical."},
   {id:33,name:"Storm",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art09.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con rayos plateados y el nombre EXTRAORDINARY en letra gótica."},
-  {id:34,name:"Black Rose",color:"Blanco",cat:"Diseños",price:PRECIO,img:"img/art10.jpg",photo:true,desc:"Camiseta oversize blanca con rosas negras que suben por la manga y la E. en el pecho."},
+  {id:34,name:"Black Rose",color:"Blanco",cat:"Gráficos",gender:"mujer",price:PRECIO,img:"img/art10.jpg",photo:true,desc:"Camiseta oversize blanca con rosas negras que suben por la manga y la E. en el pecho."},
   {id:35,name:"Crimson Serpent",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art11.jpg",photo:true,badge:"TOP",desc:"Camiseta oversize negra con una serpiente roja y plateada, rosas y el nombre en vertical."},
-  {id:36,name:"Chrome Flames",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art12.jpg",photo:true,desc:"Camiseta oversize negra con llamas plateadas en la parte baja y el nombre en la manga."},
+  {id:36,name:"Chrome Flames",color:"Negro",cat:"Gráficos",gender:"mujer",price:PRECIO,img:"img/art12.jpg",photo:true,desc:"Camiseta oversize negra con llamas plateadas en la parte baja y el nombre en la manga."},
   {id:81,name:"Compass Night",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art13.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con la E. brújula y NO SIGAS EL MOLDE en el pecho."},
   {id:82,name:"Dragon Sleeve",color:"Blanco",cat:"Diseños",price:PRECIO,img:"img/art14.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con dragón negro y EXTRAORDINARY en la manga."},
   {id:83,name:"Gothic Flames",color:"Negro",cat:"Diseños",price:PRECIO,img:"img/art15.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con letras góticas, llamas plateadas en las mangas y CREATE YOUR LEGACY."},
@@ -116,8 +116,6 @@ const PRODUCTS = [
   {id:8, name:"Lilac Wordmark",  color:"Lila",        cat:"Wordmark",   price:PRECIO, badge:"NUEVO"},
   {id:9, name:"Cream Vertical",  color:"Crema",       cat:"Vertical",   price:PRECIO},
   {id:10,name:"Black Vertical",  color:"Negro",       cat:"Vertical",   price:PRECIO, badge:"TOP"},
-  {id:11,name:"Sand Back Print", color:"Beige",       cat:"Espalda",    price:PRECIO},
-  {id:12,name:"Olive Back Print",color:"Verde militar",cat:"Espalda",   price:PRECIO, badge:"LIMITADO"},
   {id:13,name:"Black Mega E",color:"Negro",cat:"Estampados",price:PRECIO,badge:"NUEVO",desc:"Camiseta oversize negra con la E. gigante al frente y el nombre EXTRAORDINARY debajo."},
   {id:14,name:"Cloud Tagline",color:"Crema",cat:"Estampados",price:PRECIO,desc:"Crema con el logo y la frase MORE THAN A BRAND en el pecho. Minimalista y limpia."},
   {id:15,name:"Sport Stripe",color:"Azul marino",cat:"Estampados",price:PRECIO,badge:"NUEVO",desc:"Azul marino con el nombre y una franja verde lima atravesando el pecho."},
@@ -174,7 +172,7 @@ for(const id of ["#grid","#newRow"]){
 /* Lo último */
 $("#newRow").innerHTML=[...PRODUCTS].sort((a,b)=>(b.badge?1:0)-(a.badge?1:0)||b.id-a.id).slice(0,10).map(card).join("");
 /* Compra por estilo */
-const TILES=[["Logo pecho",2],["Wordmark",5],["Vertical",10],["Espalda",12],["Estampados",16],["Diseños",25]];
+const TILES=[["Logo pecho",2],["Wordmark",5],["Vertical",10],["Estampados",16],["Diseños",25]];
 $("#tiles").innerHTML=`<a class="tile" href="#tienda" data-gender="mujer"><img src="img/mujer04.jpg" alt="Mujer" loading="lazy"><span>Mujer</span></a>`+TILES.map(([c,id])=>`<a class="tile" href="#tienda" data-go="${c}"><img src="${prod(id).img}" alt="${c}" loading="lazy"><span>${c}</span></a>`).join("");
 $("#tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;e.preventDefault();if(t.dataset.gender){setGender(t.dataset.gender,true)}else{setGender("todo");setFilter(t.dataset.go,true)}});
 /* Compra el look */
