@@ -7,12 +7,8 @@ const CONFIG = {
   wompi: { publicKey: "", env: "test", signatureEndpoint: "https://llejdgbkqcfolyuwhzxs.supabase.co/functions/v1/wompi/sign" }
 };
 
-/* ====== PRECIO ======
-   Costo: docena $200.000 + logo y bolsa $40.000 = $240.000 -> $20.000 por camisa.
-   Los precios van entre 35.000 y 40.000 (costo por camisa: 20.000). */
-const COSTO_DOCENA = 200000, PERSONALIZACION = 40000, GANANCIA = 40000;
-const COSTO = (COSTO_DOCENA + PERSONALIZACION) / 12; // 20.000 por camisa
-const PRECIO = 35000; // precio base (entre 35.000 y 40.000)
+/* ====== PRECIO ====== */
+const PRECIO = 35000; // precio base
 const PRECIOS_CAT = {"Estampados":37000,"Diseños":38000,"Bodys y tops":40000}; // el resto usa PRECIO
 
 /* ====== PRODUCTOS (una camiseta por imagen de img/teeNN.jpg) ====== */
@@ -131,6 +127,7 @@ const $=s=>document.querySelector(s);
 const money=n=>"$"+n.toLocaleString("es-CO");
 /* Disponibilidad por talla (solo si hay Supabase): STOCK[id][talla]=false => agotada */
 const STOCK={};const sizeOK=(id,sz)=>!(STOCK[id]&&STOCK[id][sz]===false);const soldOut=p=>p.sizes.every(z=>!sizeOK(p.id,z));
+const MAX_QTY=10;
 let cart=[];try{cart=JSON.parse(localStorage.getItem("xo_cart2")||"[]")}catch(e){}
 let filter="Todo",current=null,size=null;
 const save=()=>{try{localStorage.setItem("xo_cart2",JSON.stringify(cart))}catch(e){}};
@@ -343,6 +340,7 @@ function totals(){
 }
 function renderCart(){
   cart=cart.filter(i=>prod(i.id));
+  cart.forEach(i=>i.qty=Math.min(MAX_QTY,i.qty)); // el servidor rechaza más de 10 por renglón
   $("#cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);
   $("#cartItems").innerHTML=cart.length?cart.map(i=>{const p=prod(i.id);return`
    <div class="item"><img src="${thumb(p.img)}" alt="">
@@ -359,7 +357,7 @@ function renderCart(){
 $("#cartItems").addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;
   const i=cart.find(x=>x.key===b.dataset.k);if(!i)return;
-  if(b.dataset.a==="inc")i.qty++;if(b.dataset.a==="dec")i.qty--;
+  if(b.dataset.a==="inc"){if(i.qty>=MAX_QTY){toast("Máximo "+MAX_QTY+" unidades por talla");return}i.qty++}if(b.dataset.a==="dec")i.qty--;
   if(b.dataset.a==="rm"||i.qty<=0)cart=cart.filter(x=>x!==i);
   save();renderCart();
 });
