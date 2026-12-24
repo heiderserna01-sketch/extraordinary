@@ -23,7 +23,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
         { "@type": "ListItem", position: 3, name: x.name, item: url }] },
     ];
     const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
+<link rel="icon" href="../../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../../img/icon-192.png"><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="product"><meta property="og:site_name" content="EXTRAORDINARY"><meta property="og:locale" content="es_CO"><meta property="og:title" content="${esc(x.name)} — EXTRAORDINARY"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}">
 <meta property="product:price:amount" content="${x.price}"><meta property="product:price:currency" content="COP"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
