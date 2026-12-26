@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://heiderserna01-sketch.github.io/extraordinary/"><meta property="og:image" content="https://heiderserna01-sketch.github.io/extraordinary/img/art01.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EXTRAORDINARY","slogan":"More than a brand","url":"https://heiderserna01-sketch.github.io/extraordinary/","sameAs":["https://www.instagram.com/extraordinar.y_/"],"areaServed":"CO"}</script>
-<link rel="stylesheet" href="style.css?v=1797739976">
+<link rel="stylesheet" href="style.css?v=1798323100">
 </head>
 <body>
 
@@ -126,7 +126,7 @@
   <form id="nl" hidden>
     <input id="nlMail" type="email" required placeholder="tucorreo@ejemplo.com" autocomplete="email" aria-label="Correo electrónico">
     <button class="pill white" type="submit">Suscribirme</button>
-    <label class="nl-ok"><input type="checkbox" id="nlOk"> Autorizo el tratamiento de mis datos para recibir novedades de EXTRAORDINARY (Ley 1581 de 2012).</label>
+    <label class="nl-ok"><input type="checkbox" id="nlOk"> Autorizo el tratamiento de mis datos para recibir novedades de EXTRAORDINARY (Ley 1581 de 2012). <a href="privacidad.html" target="_blank">Ver política de datos</a></label>
     <p id="nlMsg" role="status"></p>
   </form>
   <a id="nlAlt" class="pill white" href="https://www.instagram.com/extraordinar.y_/" target="_blank" rel="noopener">Síguenos en Instagram</a>
@@ -138,9 +138,11 @@
     <div class="foot-cols">
       <div><h4>Tienda</h4><a href="#nuevo">Lo nuevo</a><a href="#estilos">Estilos</a><a href="#tienda">Camisetas</a></div>
       <div><h4>Ayuda</h4><a href="#nosotros">Envíos y pagos</a><a href="#" id="waLink3">Cambios y tallas (WhatsApp)</a></div>
+      <div><h4>Legal</h4><a href="privacidad.html">Política de datos</a><a href="terminos.html">Términos y condiciones</a><a href="cambios.html">Cambios, retracto y garantía</a><a href="https://sedeelectronica.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio (SIC)</a></div>
       <div><h4>Contacto</h4><a href="#" id="waLink2">WhatsApp</a><a href="https://www.instagram.com/extraordinar.y_/" target="_blank" rel="noopener">Instagram @extraordinar.y_</a></div>
     </div>
   </div>
+  <p class="seller">Heider Estiven Serna Valencia<span data-id></span> · Cra. 41 # 84-37, Medellín · 300 146 0044 · <a href="mailto:newextraordinary26@gmail.com">newextraordinary26@gmail.com</a></p>
   <p class="copy"><a href="#" id="footTop" class="to-top-link">↑ Volver arriba</a> · © <span id="year"></span> EXTRAORDINARY · Colombia</p>
 </footer>
 
@@ -198,6 +200,8 @@
       <label id="cpWrap" hidden>Cupón de descuento<span class="cp"><input id="cCoupon" placeholder="Código" autocapitalize="characters"><button id="cApply" type="button">Aplicar</button></span></label>
       <p id="cpMsg" class="small" role="status"></p>
       <label>Medio de pago<select id="cPay"><option>Contraentrega</option><option>Transferencia bancaria</option><option>Nequi</option><option>Daviplata</option></select></label>
+      <p class="eta">Entrega: 1 a 24 horas hábiles.</p>
+      <label class="accept"><input type="checkbox" id="cOk"><span>Acepto los <a href="terminos.html" target="_blank">términos y condiciones</a> y autorizo el tratamiento de mis datos según la <a href="privacidad.html" target="_blank">política de datos</a>.</span></label>
       <p id="cErr" class="err" role="alert"></p>
     </div>
     <button class="pill dark full" id="goBtn">Finalizar pedido</button>
@@ -212,8 +216,9 @@
 </aside>
 <div class="consent" id="consent" hidden role="dialog" aria-label="Preferencias de analítica"><p>Usamos Google Analytics para medir visitas y mejorar la tienda. ¿Aceptas?</p><div><button id="cYes" class="pill dark" type="button">Aceptar</button><button id="cNo" class="pill" type="button">Rechazar</button></div></div>
 <div class="toast" id="toast"></div>
-<script src="store-config.js?v=1797739976"></script>
+<script src="store-config.js?v=1798323100"></script>
+<script>document.querySelectorAll("[data-id]").forEach(e=>{if(window.XO_ID)e.textContent=", identificación "+window.XO_ID})</script>
 <script src="sb.js?v=1797739976"></script>
-<script src="app.js?v=1798322900"></script>
+<script src="app.js?v=1798323100"></script>
 </body>
 </html>

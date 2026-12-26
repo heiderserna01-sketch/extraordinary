@@ -280,3 +280,6 @@ body.fp-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)
 .gh h3 small{font:600 15px 'Barlow',sans-serif;color:#777;letter-spacing:0}
 .gh-link{background:none;border:0;font:600 14px inherit;font-family:inherit;color:#111;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0;white-space:nowrap}
 @media(max-width:640px){.gh h3{font-size:24px}.gblock+.gblock{margin-top:32px}.gh-link{font-size:13px}}
+/* Datos del vendedor y aceptación de términos */
+.seller{margin-top:40px;color:#bdbdbd;font-size:13px}.seller a{text-decoration:underline}.seller+.copy{margin-top:16px}
+#checkout label.accept{display:flex;gap:8px;align-items:flex-start;font-weight:500;line-height:1.4}#checkout label.accept input{width:auto;margin:2px 0 0;padding:0;flex:none}#checkout label.accept input.bad{outline:2px solid #d30005}#checkout label.accept a{text-decoration:underline}.eta{font-size:13px;margin:8px 0 0}

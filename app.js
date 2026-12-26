@@ -373,7 +373,7 @@ const DEP="Antioquia",MUNICIPIOS=["Medellín","Bello","Itagüí","Envigado","Sab
 $("#cCity").innerHTML+=MUNICIPIOS.map(m=>`<option>${m}</option>`).join("");
 const WOMPI_ON=!!(CONFIG.wompi&&CONFIG.wompi.publicKey&&CONFIG.wompi.signatureEndpoint);
 if(WOMPI_ON)$("#cPay").insertAdjacentHTML("afterbegin",'<option value="WOMPI">Pagar en línea (tarjeta, PSE, Nequi) — Wompi</option>');
-const FIELDS=["#cName","#cPhone","#cMail","#cCity","#cAddr"];
+const FIELDS=["#cName","#cPhone","#cMail","#cCity","#cAddr","#cOk"];
 FIELDS.forEach(f=>$(f).addEventListener("input",()=>$(f).classList.remove("bad")));
 $("#cCity").addEventListener("change",renderCart);
 $("#goBtn").onclick=async()=>{
@@ -386,6 +386,7 @@ $("#goBtn").onclick=async()=>{
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))bad.push(["#cMail","Escribe un correo válido."]);
   if(!MUNICIPIOS.includes(city))bad.push(["#cCity","Selecciona el municipio."]);
   if(addr.length<6)bad.push(["#cAddr","Escribe la dirección completa."]);
+  if(!$("#cOk").checked)bad.push(["#cOk","Marca la casilla para aceptar los términos y la política de datos."]);
   FIELDS.forEach(f=>$(f).classList.toggle("bad",bad.some(b=>b[0]===f)));
   if(bad.length){$("#cErr").textContent=bad[0][1];$(bad[0][0]).focus();return}
   $("#cErr").textContent="";
@@ -396,12 +397,12 @@ $("#goBtn").onclick=async()=>{
     const btn=$("#goBtn"),txt=btn.textContent;btn.disabled=true;btn.textContent="REGISTRANDO PEDIDO…";
     ref="EXTRA-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
     try{
-      const r=await SB.rpc("create_order",{p:{reference:ref,name,phone,email:mail,dep,city,address:addr,note,pay_method:pay==="WOMPI"?"Wompi":pay,coupon:cpn&&cpn.sub===t.sub?cpn.code:"",items:cart.map(i=>({id:i.id,size:i.size,qty:i.qty}))}});
+      const r=await SB.rpc("create_order",{p:{reference:ref,name,phone,email:mail,dep,city,address:addr,note,accept:true,pay_method:pay==="WOMPI"?"Wompi":pay,coupon:cpn&&cpn.sub===t.sub?cpn.code:"",items:cart.map(i=>({id:i.id,size:i.size,qty:i.qty}))}});
       t={sub:r.subtotal,ship:r.shipping,disc:r.discount,total:r.total};
     }catch(e){$("#cErr").textContent=orderError(e);btn.disabled=false;btn.textContent=txt;if(/AGOTADO/.test(e.message))loadRemote();return}
     btn.disabled=false;btn.textContent=txt;
   }
-  const msg=`Hola EXTRAORDINARY! Quiero hacer este pedido:${ref?"\nPedido N°: "+ref:""}\n\n${lines.join("\n")}\n\nSubtotal: ${money(t.sub)}${t.disc?"\nDescuento: −"+money(t.disc):""}\nEnvío: ${t.ship?money(t.ship):"Gratis"}\nTOTAL: ${money(t.total)}\n\nMedio de pago: ${pay==="WOMPI"?"Wompi (en línea)":pay}\n\nNombre: ${name}\nTeléfono: ${phone}\nCorreo: ${mail}\nDepartamento: ${dep}\nCiudad: ${city}\nDirección: ${addr}${note?"\nNota: "+note:""}`;
+  const msg=`Hola EXTRAORDINARY! Quiero hacer este pedido:${ref?"\nPedido N°: "+ref:""}\n\n${lines.join("\n")}\n\nSubtotal: ${money(t.sub)}${t.disc?"\nDescuento: −"+money(t.disc):""}\nEnvío: ${t.ship?money(t.ship):"Gratis"}\nTOTAL: ${money(t.total)}\n\nMedio de pago: ${pay==="WOMPI"?"Wompi (en línea)":pay}\n\nNombre: ${name}\nTeléfono: ${phone}\nCorreo: ${mail}\nDepartamento: ${dep}\nCiudad: ${city}\nDirección: ${addr}${note?"\nNota: "+note:""}\n\nAcepto los términos y la política de datos.`;
   if(pay==="WOMPI"){payWompi({name,phone,mail,dep,city,addr,msg,lines,ref});return}
   track("generate_lead",{currency:"COP",value:t.total,transaction_id:ref||undefined});
   const w=window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg),"_blank");
