@@ -366,22 +366,22 @@ function closeCart(){$("#drawer").classList.remove("open");$("#overlay").hidden=
 $("#openCart").onclick=openCart;$("#closeCart").onclick=closeCart;$("#overlay").onclick=closeCart;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#drawer").classList.contains("open")&&!$("#pdp").hidden)$("#pdpClose").click();closeCart()}});
 
-const DEPS=["Amazonas","Antioquia","Arauca","Atlántico","Bogotá D.C.","Bolívar","Boyacá","Caldas","Caquetá","Casanare","Cauca","Cesar","Chocó","Córdoba","Cundinamarca","Guainía","Guaviare","Huila","La Guajira","Magdalena","Meta","Nariño","Norte de Santander","Putumayo","Quindío","Risaralda","San Andrés y Providencia","Santander","Sucre","Tolima","Valle del Cauca","Vaupés","Vichada"];
-$("#cDep").innerHTML+=DEPS.map(d=>`<option>${d}</option>`).join("");
+// Solo se entrega en el Valle de Aburrá (Antioquia).
+const DEP="Antioquia",MUNICIPIOS=["Medellín","Bello","Itagüí","Envigado","Sabaneta","La Estrella","Caldas","Copacabana","Girardota","Barbosa"];
+$("#cCity").innerHTML+=MUNICIPIOS.map(m=>`<option>${m}</option>`).join("");
 const WOMPI_ON=!!(CONFIG.wompi&&CONFIG.wompi.publicKey&&CONFIG.wompi.signatureEndpoint);
 if(WOMPI_ON)$("#cPay").insertAdjacentHTML("afterbegin",'<option value="WOMPI">Pagar en línea (tarjeta, PSE, Nequi) — Wompi</option>');
-const FIELDS=["#cName","#cPhone","#cMail","#cDep","#cCity","#cAddr"];
+const FIELDS=["#cName","#cPhone","#cMail","#cCity","#cAddr"];
 FIELDS.forEach(f=>$(f).addEventListener("input",()=>$(f).classList.remove("bad")));
 $("#goBtn").onclick=async()=>{
   const co=$("#checkout");
   if(co.hidden){co.hidden=false;$("#goBtn").textContent="ENVIAR PEDIDO POR WHATSAPP";track("begin_checkout",{currency:"COP",value:totals().total,items:cart.map(i=>({...gaItem(prod(i.id)),quantity:i.qty}))});return}
-  const v=id=>$(id).value.trim(),name=v("#cName"),phone=v("#cPhone").replace(/[\s-]/g,""),mail=v("#cMail"),dep=v("#cDep"),city=v("#cCity"),addr=v("#cAddr"),note=v("#cNote"),pay=v("#cPay");
+  const v=id=>$(id).value.trim(),name=v("#cName"),phone=v("#cPhone").replace(/[\s-]/g,""),mail=v("#cMail"),dep=DEP,city=v("#cCity"),addr=v("#cAddr"),note=v("#cNote"),pay=v("#cPay");
   const bad=[];
   if(name.split(/\s+/).length<2)bad.push(["#cName","Escribe tu nombre y apellido."]);
   if(!/^(\+?57)?3\d{9}$/.test(phone))bad.push(["#cPhone","Escribe un celular colombiano válido (10 dígitos, empieza por 3)."]);
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))bad.push(["#cMail","Escribe un correo válido."]);
-  if(!dep)bad.push(["#cDep","Selecciona el departamento."]);
-  if(city.length<2)bad.push(["#cCity","Escribe la ciudad."]);
+  if(!MUNICIPIOS.includes(city))bad.push(["#cCity","Selecciona el municipio."]);
   if(addr.length<6)bad.push(["#cAddr","Escribe la dirección completa."]);
   FIELDS.forEach(f=>$(f).classList.toggle("bad",bad.some(b=>b[0]===f)));
   if(bad.length){$("#cErr").textContent=bad[0][1];$(bad[0][0]).focus();return}

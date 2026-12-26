@@ -14,7 +14,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
   for (const x of items) {
     const url = SITE + "producto/" + x.slug + "/", img = SITE + x.img, hash = "../../#/producto/" + x.id;
     const title = `${x.name} — Camiseta ${x.color} ${x.gender === "mujer" ? "de mujer" : "oversize"} | EXTRAORDINARY`;
-    const desc = `${x.desc} Envíos a toda Colombia. Precio: $${x.price.toLocaleString("es-CO")} COP.`.slice(0, 300);
+    const desc = `${x.desc} Envíos en el Valle de Aburrá. Precio: $${x.price.toLocaleString("es-CO")} COP.`.slice(0, 300);
     const ld = [
       { "@context": "https://schema.org", "@type": "Product", name: x.name, description: x.desc, color: x.color, category: x.cat, image: img, url, brand: { "@type": "Brand", name: "EXTRAORDINARY" }, offers: { "@type": "Offer", priceCurrency: "COP", price: x.price, url } },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
