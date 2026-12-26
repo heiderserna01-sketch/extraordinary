@@ -332,10 +332,12 @@ $("#shCopy").onclick=async()=>{try{await navigator.clipboard.writeText(pageURL(c
 
 /* ====== BOLSA ====== */
 let cpn=null; // {code,discount,sub}: cupón validado por el servidor para ese subtotal
+// Envío gratis en Medellín (misma regla que create_order en el servidor)
+const inMedellin=()=>$("#cCity").value==="Medellín";
 function totals(){
   const sub=cart.reduce((s,i)=>s+prod(i.id).price*i.qty,0);
   const disc=cpn&&cpn.sub===sub?cpn.discount:0;
-  const ship=sub===0||sub>=CONFIG.freeShippingFrom?0:CONFIG.shippingCost;
+  const ship=sub===0||inMedellin()||sub>=CONFIG.freeShippingFrom?0:CONFIG.shippingCost;
   return{sub,ship,disc,total:sub-disc+ship};
 }
 function renderCart(){
@@ -352,7 +354,7 @@ function renderCart(){
   $("#subtotal").textContent=money(t.sub);$("#shipping").textContent=t.ship?money(t.ship):"Gratis";$("#total").textContent=money(t.total);
   $("#discRow").hidden=!t.disc;$("#discount").textContent="−"+money(t.disc);
   if(cpn&&cpn.sub!==t.sub){cpn=null;$("#cpMsg").textContent="Tu carrito cambió: vuelve a aplicar el cupón."}
-  $("#shipBar").innerHTML=t.sub===0?"":(left>0?`Te faltan ${money(left)} para envío gratis`:"¡Tienes envío gratis!")+`<i><u style="width:${Math.min(100,t.sub/CONFIG.freeShippingFrom*100)}%"></u></i>`;
+  $("#shipBar").innerHTML=t.sub===0?"":(inMedellin()?"¡Envío gratis en Medellín!":left>0?`Envío gratis en Medellín. En otros municipios te faltan ${money(left)}`:"¡Tienes envío gratis!")+`<i><u style="width:${inMedellin()?100:Math.min(100,t.sub/CONFIG.freeShippingFrom*100)}%"></u></i>`;
 }
 $("#cartItems").addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;
@@ -373,6 +375,7 @@ const WOMPI_ON=!!(CONFIG.wompi&&CONFIG.wompi.publicKey&&CONFIG.wompi.signatureEn
 if(WOMPI_ON)$("#cPay").insertAdjacentHTML("afterbegin",'<option value="WOMPI">Pagar en línea (tarjeta, PSE, Nequi) — Wompi</option>');
 const FIELDS=["#cName","#cPhone","#cMail","#cCity","#cAddr"];
 FIELDS.forEach(f=>$(f).addEventListener("input",()=>$(f).classList.remove("bad")));
+$("#cCity").addEventListener("change",renderCart);
 $("#goBtn").onclick=async()=>{
   const co=$("#checkout");
   if(co.hidden){co.hidden=false;$("#goBtn").textContent="ENVIAR PEDIDO POR WHATSAPP";track("begin_checkout",{currency:"COP",value:totals().total,items:cart.map(i=>({...gaItem(prod(i.id)),quantity:i.qty}))});return}

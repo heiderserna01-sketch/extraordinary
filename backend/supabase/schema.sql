@@ -153,7 +153,8 @@ begin
     sub := sub + pr.price * n;
   end loop;
 
-  ship := case when sub >= public.get_setting('free_shipping_from', 200000) then 0 else public.get_setting('shipping_cost', 12000) end;
+  -- envío gratis en Medellín; en los demás municipios, desde free_shipping_from
+  ship := case when trim(p->>'city') = 'Medellín' or sub >= public.get_setting('free_shipping_from', 200000) then 0 else public.get_setting('shipping_cost', 12000) end;
   if cpn is not null then disc := public.coupon_discount(cpn, sub); end if;
   tot := sub - disc + ship;
 
