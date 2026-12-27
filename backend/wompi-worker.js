@@ -6,7 +6,7 @@
 //        POST /webhook (Wompi avisa el resultado del pago; marca el pedido como «pagado»)
 import PRICES from "./prices.json";
 
-const FREE_SHIPPING_FROM = 200000, SHIPPING = 12000; // mantener igual que CONFIG en app.js
+const SHIPPING = 12000; // mantener igual que CONFIG en app.js
 
 const hex = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))]
   .map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -55,7 +55,7 @@ export default {
         if (!price || !Number.isInteger(qty) || qty < 1 || qty > 10) return out({ error: "Producto inválido" }, 400);
         sub += price * qty;
       }
-      total = sub + (sub >= FREE_SHIPPING_FROM ? 0 : SHIPPING);
+      total = sub + SHIPPING;
     }
     const amountInCents = total * 100;
     const signature = await hex(`${reference}${amountInCents}COP${env.WOMPI_INTEGRITY_SECRET}`);

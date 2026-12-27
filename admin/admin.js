@@ -224,7 +224,7 @@ const VIEWS = {
   /* ===== CONFIGURACIÓN ===== */
   async config() {
     const S = await getSettings();
-    const F = [["business_name", "Nombre comercial"], ["whatsapp", "WhatsApp (con 57, sin +)"], ["instagram", "Instagram (URL)"], ["free_shipping_from", "Envío gratis desde (COP)"], ["shipping_cost", "Costo de envío (COP)"], ["low_stock_threshold", "Alerta de inventario bajo (unidades)"]];
+    const F = [["business_name", "Nombre comercial"], ["whatsapp", "WhatsApp (con 57, sin +)"], ["instagram", "Instagram (URL)"], ["shipping_cost", "Costo de envío (COP)"], ["low_stock_threshold", "Alerta de inventario bajo (unidades)"]];
     view.innerHTML = `<h2>Configuración</h2><form class="panel form" id="sf">${F.map(([k, l]) => `<label>${l}<input name="${k}" value="${esc(S[k] ?? "")}"></label>`).join("")}<div class="full"><button class="btn" type="submit">Guardar</button></div></form>
       <form class="panel form" id="pf"><div class="full"><b>Cambiar contraseña</b></div>
         <label>Contraseña actual<input name="cur" type="password" autocomplete="current-password" required></label>

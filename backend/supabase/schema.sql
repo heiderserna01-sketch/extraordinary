@@ -155,8 +155,8 @@ begin
     sub := sub + pr.price * n;
   end loop;
 
-  -- envío gratis en Medellín; en los demás municipios, desde free_shipping_from
-  ship := case when trim(p->>'city') = 'Medellín' or sub >= public.get_setting('free_shipping_from', 200000) then 0 else public.get_setting('shipping_cost', 12000) end;
+  -- envío gratis en Medellín; los demás municipios pagan shipping_cost
+  ship := case when trim(p->>'city') = 'Medellín' then 0 else public.get_setting('shipping_cost', 12000) end;
   if cpn is not null then disc := public.coupon_discount(cpn, sub); end if;
   tot := sub - disc + ship;
 
@@ -229,7 +229,7 @@ grant insert on public.subscribers to anon;
 grant select, insert, update, delete on public.subscribers to authenticated;
 
 insert into public.settings(key,value) values
-  ('free_shipping_from','200000'),('shipping_cost','12000'),('business_name','EXTRAORDINARY'),
+  ('shipping_cost','12000'),('business_name','EXTRAORDINARY'),
   ('whatsapp','573242465945'),('instagram','https://www.instagram.com/extraordinar.y_/'),('low_stock_threshold','3')
 on conflict (key) do nothing;
 

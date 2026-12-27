@@ -1,7 +1,6 @@
 /* ====== CONFIGURA TU TIENDA ====== */
 const CONFIG = {
   whatsapp: "573242465945",   // 57 (Colombia) + tu número, sin + ni espacios
-  freeShippingFrom: 200000,
   shippingCost: 12000,
   // Wompi: se activa al poner la llave pública (publicKey). La firma y el webhook corren en la Edge Function «wompi» de Supabase.
   wompi: { publicKey: "", env: "test", signatureEndpoint: "https://llejdgbkqcfolyuwhzxs.supabase.co/functions/v1/wompi/sign" }
@@ -337,7 +336,7 @@ const inMedellin=()=>$("#cCity").value==="Medellín";
 function totals(){
   const sub=cart.reduce((s,i)=>s+prod(i.id).price*i.qty,0);
   const disc=cpn&&cpn.sub===sub?cpn.discount:0;
-  const ship=sub===0||inMedellin()||sub>=CONFIG.freeShippingFrom?0:CONFIG.shippingCost;
+  const ship=sub===0||inMedellin()?0:CONFIG.shippingCost;
   return{sub,ship,disc,total:sub-disc+ship};
 }
 function renderCart(){
@@ -350,11 +349,11 @@ function renderCart(){
    <span class="qty"><button data-a="dec" data-k="${i.key}">−</button>${i.qty}<button data-a="inc" data-k="${i.key}">+</button></span></div>
    <div style="text-align:right"><b class="price">${money(p.price*i.qty)}</b><br><button class="rm" data-a="rm" data-k="${i.key}">Quitar</button></div></div>`}).join(""):`<div class="empty">Tu bolsa está vacía.<br>Elige algo extraordinario.</div>`;
   $("#goBtn").disabled=!cart.length;$("#goBtn").style.opacity=cart.length?1:.4;
-  const t=totals(),left=CONFIG.freeShippingFrom-t.sub;
+  const t=totals();
   $("#subtotal").textContent=money(t.sub);$("#shipping").textContent=t.ship?money(t.ship):"Gratis";$("#total").textContent=money(t.total);
   $("#discRow").hidden=!t.disc;$("#discount").textContent="−"+money(t.disc);
   if(cpn&&cpn.sub!==t.sub){cpn=null;$("#cpMsg").textContent="Tu carrito cambió: vuelve a aplicar el cupón."}
-  $("#shipBar").innerHTML=t.sub===0?"":(inMedellin()?"¡Envío gratis en Medellín!":left>0?`Envío gratis en Medellín. En otros municipios te faltan ${money(left)}`:"¡Tienes envío gratis!")+`<i><u style="width:${inMedellin()?100:Math.min(100,t.sub/CONFIG.freeShippingFrom*100)}%"></u></i>`;
+  $("#shipBar").textContent=t.sub===0?"":inMedellin()?"¡Envío gratis en Medellín!":"Envío gratis en Medellín.";
 }
 $("#cartItems").addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;
@@ -448,7 +447,6 @@ async function loadRemote(){
     for(const k in STOCK)delete STOCK[k];
     stk.forEach(x=>{(STOCK[x.product_id]=STOCK[x.product_id]||{})[x.size]=x.available});
     const S=Object.fromEntries(st.map(x=>[x.key,x.value]));
-    if(+S.free_shipping_from)CONFIG.freeShippingFrom=+S.free_shipping_from;
     if(S.shipping_cost!==undefined&&S.shipping_cost!=="")CONFIG.shippingCost=+S.shipping_cost;
     renderFilters();renderGrid();renderSections();renderLooks();renderCart();route();
   }catch(e){console.warn("Catálogo remoto no disponible; se usa el catálogo estático.",e)}
