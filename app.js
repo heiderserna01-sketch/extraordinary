@@ -113,11 +113,43 @@ const PRODUCTS = [
   {id:116,name:"Green Chest",color:"Verde",cat:"Clásicos",price:PRECIO,img:"img/art48.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize verde con la E. brújula pequeña en el pecho y etiqueta en la manga."},
   {id:117,name:"Midnight Chest",color:"Azul oscuro",cat:"Clásicos",price:PRECIO,img:"img/art49.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize azul oscuro con la E. brújula pequeña en el pecho y etiqueta en la manga."},
   {id:118,name:"White Chest",color:"Blanco",cat:"Clásicos",price:PRECIO,img:"img/art50.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con la E. brújula pequeña en el pecho y etiqueta en la manga."},
-  {id:119,name:"Wine Emblem",color:"Vino",cat:"Clásicos",price:PRECIO,img:"img/art51.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize vino con sello circular EXTRAORDINARY · NO SIGAS EL MOLDE en la espalda."},
-  {id:120,name:"Olive Emblem",color:"Verde militar",cat:"Clásicos",price:PRECIO,img:"img/art52.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize verde militar con sello circular EXTRAORDINARY · NO SIGAS EL MOLDE en la espalda."},
+  {id:119,name:"Wine Emblem",color:"Vino",cat:"Clásicos",price:PRECIO,img:"img/art82.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize vino con la E. brújula pequeña al frente y el logo EXTRAORDINARY · NO SIGAS EL MOLDE en la espalda."},
+  {id:120,name:"Olive Emblem",color:"Verde militar",cat:"Clásicos",price:PRECIO,img:"img/art83.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize verde militar con la E. brújula pequeña al frente y el logo EXTRAORDINARY · NO SIGAS EL MOLDE en la espalda."},
   {id:121,name:"Wine Mega E",color:"Vino",cat:"Clásicos",price:PRECIO,img:"img/art53.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize vino con la E. brújula grande al frente."},
   {id:122,name:"Green Mega E",color:"Verde",cat:"Clásicos",price:PRECIO,img:"img/art54.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize verde con la E. brújula grande al frente."},
   {id:123,name:"Purple Mega E",color:"Morado",cat:"Clásicos",price:PRECIO,img:"img/art55.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize morada con la E. brújula grande al frente."},
+  {id:124,name:"Sand Chest",color:"Beige",cat:"Clásicos",price:PRECIO,img:"img/art56.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize beige con la E. brújula pequeña en el pecho."},
+  {id:125,name:"Purple Chest",color:"Morado",cat:"Clásicos",price:PRECIO,img:"img/art57.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize morada con la E. brújula pequeña en el pecho."},
+  {id:126,name:"Black Chest",color:"Negro",cat:"Clásicos",price:PRECIO,img:"img/art58.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con la E. brújula pequeña en el pecho."},
+  {id:127,name:"Black Red Chest",color:"Negro",cat:"Clásicos",price:PRECIO,img:"img/art59.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con la E. brújula pequeña en el pecho, estampado en rojo."},
+  {id:128,name:"Olive Chest",color:"Verde militar",cat:"Clásicos",price:PRECIO,img:"img/art60.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize verde militar con la E. brújula pequeña en el pecho."},
+  {id:129,name:"Wine Chest",color:"Vino",cat:"Clásicos",price:PRECIO,img:"img/art61.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize vino con la E. brújula pequeña en el pecho."},
+  {id:130,name:"White Compass",color:"Blanco",cat:"Clásicos",price:PRECIO,img:"img/art62.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con la E. brújula grande en la espalda."},
+  {id:131,name:"Purple Compass",color:"Morado",cat:"Clásicos",price:PRECIO,img:"img/art63.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize morada con la E. brújula grande en la espalda."},
+  {id:132,name:"Black Compass",color:"Negro",cat:"Clásicos",price:PRECIO,img:"img/art64.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con la E. brújula grande en la espalda."},
+  {id:133,name:"Black Red Compass",color:"Negro",cat:"Clásicos",price:PRECIO,img:"img/art65.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con la E. brújula grande en la espalda, estampado en rojo."},
+  {id:134,name:"Olive Compass",color:"Verde militar",cat:"Clásicos",price:PRECIO,img:"img/art66.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize verde militar con la E. brújula grande en la espalda."},
+  {id:135,name:"Wine Compass",color:"Vino",cat:"Clásicos",price:PRECIO,img:"img/art67.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize vino con la E. brújula grande en la espalda."},
+  {id:136,name:"Navy Mega E",color:"Azul marino",cat:"Clásicos",price:PRECIO,img:"img/art68.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize azul marino con la E. brújula grande al frente."},
+  {id:137,name:"Sand Mega E",color:"Beige",cat:"Clásicos",price:PRECIO,img:"img/art69.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize beige con la E. brújula grande al frente."},
+  {id:138,name:"White Mega E",color:"Blanco",cat:"Clásicos",price:PRECIO,img:"img/art70.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con la E. brújula grande al frente."},
+  {id:139,name:"Black Mega E",color:"Negro",cat:"Clásicos",price:PRECIO,img:"img/art71.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con la E. brújula grande al frente."},
+  {id:140,name:"Black Red Mega E",color:"Negro",cat:"Clásicos",price:PRECIO,img:"img/art72.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con la E. brújula grande al frente, estampado en rojo."},
+  {id:141,name:"Olive Mega E",color:"Verde militar",cat:"Clásicos",price:PRECIO,img:"img/art73.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize verde militar con la E. brújula grande al frente."},
+  {id:142,name:"Sky Molde",color:"Azul claro",cat:"Clásicos",price:PRECIO,img:"img/art74.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize azul claro con la E. brújula y EXTRAORDINARY en vertical, con la frase NO SIGAS EL MOLDE."},
+  {id:143,name:"Navy Molde",color:"Azul marino",cat:"Clásicos",price:PRECIO,img:"img/art75.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize azul marino con la E. brújula y EXTRAORDINARY en vertical, con la frase NO SIGAS EL MOLDE."},
+  {id:144,name:"Sand Red Molde",color:"Beige",cat:"Clásicos",price:PRECIO,img:"img/art76.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize beige con la E. brújula y EXTRAORDINARY en vertical, con la frase NO SIGAS EL MOLDE, estampado en rojo."},
+  {id:145,name:"White Molde",color:"Blanco",cat:"Clásicos",price:PRECIO,img:"img/art77.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con la E. brújula y EXTRAORDINARY en vertical, con la frase NO SIGAS EL MOLDE."},
+  {id:146,name:"Purple Molde",color:"Morado",cat:"Clásicos",price:PRECIO,img:"img/art78.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize morada con la E. brújula y EXTRAORDINARY en vertical, con la frase NO SIGAS EL MOLDE."},
+  {id:147,name:"Black Red Molde",color:"Negro",cat:"Clásicos",price:PRECIO,img:"img/art79.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con la E. brújula y EXTRAORDINARY en vertical, con la frase NO SIGAS EL MOLDE, estampado en rojo."},
+  {id:148,name:"Olive Molde",color:"Verde militar",cat:"Clásicos",price:PRECIO,img:"img/art80.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize verde militar con la E. brújula y EXTRAORDINARY en vertical, con la frase NO SIGAS EL MOLDE."},
+  {id:149,name:"Wine Molde",color:"Vino",cat:"Clásicos",price:PRECIO,img:"img/art81.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize vino con la E. brújula y EXTRAORDINARY en vertical, con la frase NO SIGAS EL MOLDE."},
+  {id:150,name:"Black Emblem",color:"Negro",cat:"Clásicos",price:PRECIO,img:"img/art84.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con la E. brújula pequeña al frente y el logo EXTRAORDINARY · NO SIGAS EL MOLDE en la espalda."},
+  {id:151,name:"Black Red Emblem",color:"Negro",cat:"Clásicos",price:PRECIO,img:"img/art85.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize negra con la E. brújula pequeña al frente y el logo EXTRAORDINARY · NO SIGAS EL MOLDE en la espalda, estampado en rojo."},
+  {id:152,name:"White Emblem",color:"Blanco",cat:"Clásicos",price:PRECIO,img:"img/art86.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize blanca con la E. brújula pequeña al frente y el logo EXTRAORDINARY · NO SIGAS EL MOLDE en la espalda."},
+  {id:153,name:"Sand Emblem",color:"Beige",cat:"Clásicos",price:PRECIO,img:"img/art87.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize beige con la E. brújula pequeña al frente y el logo EXTRAORDINARY · NO SIGAS EL MOLDE en la espalda."},
+  {id:154,name:"Navy Emblem",color:"Azul marino",cat:"Clásicos",price:PRECIO,img:"img/art88.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize azul marino con la E. brújula pequeña al frente y el logo EXTRAORDINARY · NO SIGAS EL MOLDE en la espalda."},
+  {id:155,name:"Purple Emblem",color:"Morado",cat:"Clásicos",price:PRECIO,img:"img/art89.jpg",photo:true,badge:"NUEVO",desc:"Camiseta oversize morada con la E. brújula pequeña al frente y el logo EXTRAORDINARY · NO SIGAS EL MOLDE en la espalda."},
 ].map(p=>({...p,price:p.gender==="mujer"&&p.cat!=="Bodys y tops"?38000:(PRECIOS_CAT[p.cat]||PRECIO),img:p.img||`img/tee${String(p.id).padStart(2,"0")}.jpg`,sizes:p.gender==="mujer"?SIZES_W:SIZES,gender:p.gender||"hombre",desc:p.desc||DESC[p.cat]}));
 
 /* ====== ESTADO ====== */
@@ -140,7 +172,7 @@ const LOCAL=src=>/^img\/[^/]+\.jpg$/.test(src);
 const webp=src=>LOCAL(src)?src.replace(/\.jpg$/,".webp"):src;
 const thumb=src=>LOCAL(src)?src.replace("img/","img/t/").replace(/\.jpg$/,".webp"):src;
 /* URL amigable de producto (página estática generada por tools/build-seo.js; existe para ids <= STATIC_MAX) */
-const STATIC_MAX=123;
+const STATIC_MAX=155;
 const slug=p=>p.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+p.id;
 const priceHTML=p=>p.cmp&&p.cmp>p.price?`<s class="was">${money(p.cmp)}</s> ${money(p.price)} <em class="off">-${Math.round((1-p.price/p.cmp)*100)}%</em>`:money(p.price);
 /* Analítica (GA4) — solo si hay ID en store-config.js Y el visitante acepta */
@@ -289,10 +321,19 @@ let qty=1,fromSite=false;
 const baseURL=()=>location.origin+location.pathname.replace(/[^/]*$/,"");
 const pageURL=id=>{const p=prod(id);return p&&id<=STATIC_MAX?baseURL()+"producto/"+slug(p)+"/":baseURL()+"#/producto/"+id};
 function openProduct(id){fromSite=true;location.hash="#/producto/"+id}
+/* Camisetas con estampado por los dos lados: la foto principal es la espalda y aquí va el frente. */
+const FRENTE={119:"img/art82-frente.jpg",120:"img/art83-frente.jpg",150:"img/art84-frente.jpg",151:"img/art85-frente.jpg",152:"img/art86-frente.jpg",153:"img/art87-frente.jpg",154:"img/art88-frente.jpg",155:"img/art89-frente.jpg"};
+function paintViews(p){
+  const box=$("#pViews"),f=FRENTE[p.id];box.hidden=!f||!LOCAL(p.img);if(box.hidden){box.innerHTML="";return}
+  const v=[["Espalda",p.img],["Frente",f]];
+  box.innerHTML=v.map(([t,src],i)=>`<button type="button" class="${i?"":"on"}" data-src="${webp(src)}" aria-pressed="${!i}"><img src="${thumb(src)}" alt=""><span>${t}</span></button>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{box.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});$("#zoom").classList.remove("on");$("#pImg").src=b.dataset.src;$("#pImg").alt=p.name+" — "+b.textContent.trim().toLowerCase()});
+}
 function showPdp(id){
   const p=prod(id);if(!p){location.hash="";return}
   current=p;size=null;qty=1;
   $("#pImg").src=webp(p.img);$("#pImg").alt=p.name+" — EXTRAORDINARY";$("#zoom").classList.remove("on");
+  paintViews(p);
   $("#pCat").textContent=(p.cat+" · "+p.color).toUpperCase();$("#pName").textContent=p.name;
   $("#pPrice").innerHTML=priceHTML(p);$("#sPrice").innerHTML=priceHTML(p);$("#pDesc").textContent=p.desc;$("#pErr").textContent="";$("#qVal").textContent=1;
   const rows=[["Color",p.color],["Corte",DETALLES.corte],["Material",DETALLES.material],["Cuidado",DETALLES.cuidado]].filter(r=>r[1]);
