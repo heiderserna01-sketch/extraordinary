@@ -283,3 +283,5 @@ body.fp-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)
 /* Datos del vendedor y aceptación de términos */
 .seller{margin-top:40px;color:#bdbdbd;font-size:13px}.seller a{text-decoration:underline}.seller+.copy{margin-top:16px}
 #checkout label.accept{display:flex;gap:8px;align-items:flex-start;font-weight:500;line-height:1.4}#checkout label.accept input{width:auto;margin:2px 0 0;padding:0;flex:none}#checkout label.accept input.bad{outline:2px solid #d30005}#checkout label.accept a{text-decoration:underline}.eta{font-size:13px;margin:8px 0 0}
+/* Dragon Sun: sin etiqueta sobre la foto para no tapar el nombre del estampado */
+.card[data-id="91"] .flag{display:none}.card[data-id="91"] img.ph{object-position:50% 55%}
