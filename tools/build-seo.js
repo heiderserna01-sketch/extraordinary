@@ -3,7 +3,7 @@
    Volver a ejecutar si cambias el catálogo (las páginas de productos eliminados hay que borrarlas a mano). */
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
-const ROOT = path.resolve(__dirname, ".."), SITE = "https://heiderserna01-sketch.github.io/extraordinary/";
+const ROOT = path.resolve(__dirname, ".."), SITE = "https://tienda.newextraordinary.workers.dev/";
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
