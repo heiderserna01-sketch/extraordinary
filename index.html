@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
 <!-- Search Console: pega aquí la etiqueta de verificación que te da Google, p. ej. <meta name="google-site-verification" content="..."> -->
 <link rel="canonical" href="https://tienda.newextraordinary.workers.dev/">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:site_name" content="EXTRAORDINARY">
@@ -259,5 +260,6 @@
 <script src="sb.js?v=1797739976"></script>
 <script src="app.js?v=1798570000"></script>
 <script>document.querySelectorAll(".js-wa").forEach(a=>a.href="https://wa.me/"+CONFIG.whatsapp)</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));</script>
 </body>
 </html>
