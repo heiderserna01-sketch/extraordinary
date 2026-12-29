@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://tienda.newextraordinary.workers.dev/"><meta property="og:image" content="https://tienda.newextraordinary.workers.dev/img/art01.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"EXTRAORDINARY","slogan":"More than a brand","url":"https://tienda.newextraordinary.workers.dev/","sameAs":["https://www.instagram.com/extraordinar.y_/"],"areaServed":"CO"}</script>
-<link rel="stylesheet" href="style.css?v=1798560000">
+<link rel="stylesheet" href="style.css?v=1798570200">
 </head>
 <body>
 
@@ -38,6 +38,7 @@
   <div class="nav-r">
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar" autocomplete="off"></label>
     <a class="ig" href="https://www.instagram.com/extraordinar.y_/" target="_blank" rel="noopener" aria-label="Instagram @extraordinar.y_"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    <button class="bag" id="openFavs" type="button" aria-label="Ver favoritos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-8-4.9-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6.1-8 11-8 11z"/></svg><span id="favCount">0</span></button>
     <button class="bag" id="openCart" aria-label="Abrir bolsa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 016 0"/></svg><span id="cartCount">0</span></button>
   </div>
 </header>
@@ -209,6 +210,7 @@
       <p id="pErr" class="err" role="alert"></p>
       <div class="pdp-cta"><button class="pill dark full" id="pAdd">Agregar al carrito</button><button class="pill lime full" id="pBuy">Comprar ahora</button></div>
       <ul class="trust"><li>Envíos en el Valle de Aburrá</li><li>Envío gratis en Medellín</li><li>Pagas al recibir (contraentrega)</li></ul>
+      <button type="button" class="pfav" id="pFav" data-fav=""><span>♡</span> Favorito</button>
       <div class="share"><span>Compartir:</span><a id="shWa" target="_blank" rel="noopener" href="#">WhatsApp</a><button id="shCopy" type="button">Copiar enlace</button></div>
     </div>
   </div>
@@ -255,7 +257,7 @@
 <script src="store-config.js?v=1798323100"></script>
 <script>document.querySelectorAll("[data-id]").forEach(e=>{if(window.XO_ID)e.textContent=", identificación "+window.XO_ID})</script>
 <script src="sb.js?v=1797739976"></script>
-<script src="app.js?v=1798390000"></script>
+<script src="app.js?v=1798570000"></script>
 <script>document.querySelectorAll(".js-wa").forEach(a=>a.href="https://wa.me/"+CONFIG.whatsapp)</script>
 </body>
 </html>
